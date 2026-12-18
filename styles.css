@@ -1,0 +1,264 @@
+/* ==========================================================================
+   SIMORRIS UIN SU Medan — Design System (CSS Tokens & Base Layer)
+   Single Source of Truth for Colors, Typography, Spacing, Radius & Motion
+   ========================================================================== */
+
+:root {
+  /* --- 1. Brand Colors (RGB Triplets for Alpha Modifiers) --- */
+  --color-primary-rgb: 79 70 229;               /* #4F46E5 */
+  --color-on-primary-rgb: 255 255 255;          /* #FFFFFF */
+  --color-primary-container-rgb: 238 242 255;   /* #EEF2FF */
+  --color-on-primary-container-rgb: 55 48 163;  /* #3730A3 */
+
+  --color-secondary-rgb: 3 105 161;             /* #0369A1 */
+  --color-on-secondary-rgb: 255 255 255;        /* #FFFFFF */
+  --color-secondary-container-rgb: 224 242 254; /* #E0F2FE */
+  --color-on-secondary-container-rgb: 7 89 133; /* #075985 */
+
+  --color-tertiary-rgb: 194 65 12;              /* #C2410C */
+  --color-on-tertiary-rgb: 255 255 255;         /* #FFFFFF */
+  --color-tertiary-container-rgb: 255 247 237;  /* #FFF7ED */
+  --color-on-tertiary-container-rgb: 154 52 18; /* #9A3412 */
+
+  /* --- 2. Semantic Status Colors --- */
+  --color-success-rgb: 4 120 87;                /* #047857 */
+  --color-on-success-rgb: 255 255 255;          /* #FFFFFF */
+  --color-success-container-rgb: 236 253 245;   /* #ECFDF5 */
+  --color-on-success-container-rgb: 6 95 70;    /* #065F46 */
+
+  --color-warning-rgb: 180 83 9;                /* #B45309 */
+  --color-on-warning-rgb: 255 255 255;          /* #FFFFFF */
+  --color-warning-container-rgb: 255 251 235;   /* #FFFBEB */
+  --color-on-warning-container-rgb: 146 64 14;  /* #92400E */
+
+  --color-error-rgb: 220 38 38;                 /* #DC2626 */
+  --color-on-error-rgb: 255 255 255;            /* #FFFFFF */
+  --color-error-container-rgb: 254 242 242;     /* #FEF2F2 */
+  --color-on-error-container-rgb: 153 27 27;    /* #991B1B */
+
+  /* --- 3. Neutral, Surface & Elevation Hierarchy --- */
+  --color-background-rgb: 248 250 252;                /* #F8FAFC */
+  --color-on-background-rgb: 15 23 42;                /* #0F172A */
+  --color-surface-rgb: 248 250 252;                   /* #F8FAFC */
+  --color-surface-dim-rgb: 226 232 240;               /* #E2E8F0 */
+  --color-surface-bright-rgb: 255 255 255;            /* #FFFFFF */
+  --color-surface-container-lowest-rgb: 255 255 255;  /* #FFFFFF */
+  --color-surface-container-low-rgb: 241 245 249;     /* #F1F5F9 */
+  --color-surface-container-rgb: 226 232 240;         /* #E2E8F0 */
+  --color-surface-container-high-rgb: 203 213 225;    /* #CBD5E1 */
+  --color-surface-container-highest-rgb: 148 163 184; /* #94A3B8 */
+  --color-on-surface-rgb: 15 23 42;                   /* #0F172A */
+  --color-surface-variant-rgb: 226 232 240;           /* #E2E8F0 */
+  --color-on-surface-variant-rgb: 71 85 105;          /* #475569 */
+  --color-outline-rgb: 100 116 139;                   /* #64748B */
+  --color-outline-variant-rgb: 226 232 240;           /* #E2E8F0 */
+  --color-inverse-surface-rgb: 15 23 42;              /* #0F172A */
+  --color-inverse-on-surface-rgb: 248 250 252;        /* #F8FAFC */
+  --color-inverse-primary-rgb: 165 180 252;           /* #A5B4FC */
+
+  /* --- Resolved Semantic Color Aliases (for direct CSS usage) --- */
+  --color-primary: rgb(var(--color-primary-rgb));
+  --color-on-primary: rgb(var(--color-on-primary-rgb));
+  --color-primary-container: rgb(var(--color-primary-container-rgb));
+  --color-on-primary-container: rgb(var(--color-on-primary-container-rgb));
+
+  --color-secondary: rgb(var(--color-secondary-rgb));
+  --color-on-secondary: rgb(var(--color-on-secondary-rgb));
+  --color-secondary-container: rgb(var(--color-secondary-container-rgb));
+  --color-on-secondary-container: rgb(var(--color-on-secondary-container-rgb));
+
+  --color-tertiary: rgb(var(--color-tertiary-rgb));
+  --color-on-tertiary: rgb(var(--color-on-tertiary-rgb));
+  --color-tertiary-container: rgb(var(--color-tertiary-container-rgb));
+  --color-on-tertiary-container: rgb(var(--color-on-tertiary-container-rgb));
+
+  --color-success: rgb(var(--color-success-rgb));
+  --color-on-success: rgb(var(--color-on-success-rgb));
+  --color-success-container: rgb(var(--color-success-container-rgb));
+  --color-on-success-container: rgb(var(--color-on-success-container-rgb));
+
+  --color-warning: rgb(var(--color-warning-rgb));
+  --color-on-warning: rgb(var(--color-on-warning-rgb));
+  --color-warning-container: rgb(var(--color-warning-container-rgb));
+  --color-on-warning-container: rgb(var(--color-on-warning-container-rgb));
+
+  --color-error: rgb(var(--color-error-rgb));
+  --color-on-error: rgb(var(--color-on-error-rgb));
+  --color-error-container: rgb(var(--color-error-container-rgb));
+  --color-on-error-container: rgb(var(--color-on-error-container-rgb));
+
+  --color-background: rgb(var(--color-background-rgb));
+  --color-on-background: rgb(var(--color-on-background-rgb));
+  --color-surface: rgb(var(--color-surface-rgb));
+  --color-surface-dim: rgb(var(--color-surface-dim-rgb));
+  --color-surface-bright: rgb(var(--color-surface-bright-rgb));
+  --color-surface-container-lowest: rgb(var(--color-surface-container-lowest-rgb));
+  --color-surface-container-low: rgb(var(--color-surface-container-low-rgb));
+  --color-surface-container: rgb(var(--color-surface-container-rgb));
+  --color-surface-container-high: rgb(var(--color-surface-container-high-rgb));
+  --color-surface-container-highest: rgb(var(--color-surface-container-highest-rgb));
+  --color-on-surface: rgb(var(--color-on-surface-rgb));
+  --color-surface-variant: rgb(var(--color-surface-variant-rgb));
+  --color-on-surface-variant: rgb(var(--color-on-surface-variant-rgb));
+  --color-outline: rgb(var(--color-outline-rgb));
+  --color-outline-variant: rgb(var(--color-outline-variant-rgb));
+  --color-inverse-surface: rgb(var(--color-inverse-surface-rgb));
+  --color-inverse-on-surface: rgb(var(--color-inverse-on-surface-rgb));
+  --color-inverse-primary: rgb(var(--color-inverse-primary-rgb));
+
+  /* --- 4. Typography --- */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-display-lg: 36px;
+  --text-display-lg-mobile: 28px;
+  --text-headline-lg: 24px;
+  --text-headline-md: 20px;
+  --text-title-lg: 16px;
+  --text-title-md: 14px;
+  --text-body-lg: 15px;
+  --text-body-md: 14px;
+  --text-body-sm: 12px;
+  --text-label-lg: 14px;
+  --text-label-md: 12px;
+  --text-label-sm: 12px;
+  --text-mono-md: 13px;
+  --text-mono-sm: 12px;
+
+  /* --- 5. Spacing & Layout --- */
+  --space-gutter-xs: 4px;
+  --space-gutter-sm: 8px;
+  --space-gutter-md: 16px;
+  --space-gutter-lg: 24px;
+  --space-gutter-xl: 32px;
+  --space-section: 32px;
+  --space-page-margin: 24px;
+
+  /* --- 6. Border Radius --- */
+  --radius-sm: 6px;
+  --radius-default: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* --- 7. Motion --- */
+  --duration-state-change: 120ms;
+  --duration-surface-enter: 200ms;
+  --duration-surface-exit: 150ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* ==========================================================================
+   Base Layer & Accessibility Defaults
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  color: var(--color-on-surface);
+  background-color: var(--color-surface);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-container-low);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-container-high);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* ==========================================================================
+   Design System Semantic Primitives (Reusable outside Tailwind utilities)
+   ========================================================================== */
+
+.ds-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+}
+
+.ds-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-gutter-sm);
+  padding: 8px 14px;
+  border-radius: var(--radius-default);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-label);
+  font-size: var(--text-label-lg);
+  font-weight: 500;
+  transition: background-color var(--duration-state-change) var(--ease-state-change);
+}
+
+.ds-btn-primary:hover {
+  background-color: var(--color-on-primary-container);
+}
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-label);
+  font-size: var(--text-label-sm);
+  font-weight: 600;
+}
+
+.ds-badge-primary {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.ds-badge-success {
+  background-color: var(--color-success-container);
+  color: var(--color-on-success-container);
+}
+
+.ds-badge-warning {
+  background-color: var(--color-warning-container);
+  color: var(--color-on-warning-container);
+}
+
+.ds-badge-error {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
