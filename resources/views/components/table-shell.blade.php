@@ -19,7 +19,7 @@
     </div>
 
     <div class="overflow-x-auto">
-        <table id="{{ $id }}" {{ $attributes->class(['display stripe w-full']) }}>
+        <table id="{{ $id }}" {{ $attributes->class(['row-border w-full']) }}>
             <caption class="sr-only">{{ $caption }}</caption>
             {{ $slot }}
         </table>

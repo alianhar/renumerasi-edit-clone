@@ -53,10 +53,23 @@ table.dataTable tbody td {
     padding: 0.875rem 0.75rem;
     vertical-align: middle;
     border-top: 1px solid var(--color-outline-variant);
+    background-color: #ffffff;
 }
 
-table.dataTable.stripe > tbody > tr:nth-child(odd) > * {
-    background-color: transparent;
+/* Hapus seluruh shading abu-abu bawaan DataTables (stripe, order-column, hover memakai inset box-shadow). */
+table.dataTable > tbody > tr > *,
+table.dataTable.stripe > tbody > tr:nth-child(odd) > *,
+table.dataTable.display > tbody > tr:nth-child(odd) > *,
+table.dataTable.order-column > tbody tr > .sorting_1,
+table.dataTable.order-column > tbody tr > .sorting_2,
+table.dataTable.order-column > tbody tr > .sorting_3,
+table.dataTable.display > tbody tr > .sorting_1,
+table.dataTable.display > tbody tr > .sorting_2,
+table.dataTable.display > tbody tr > .sorting_3,
+table.dataTable.hover > tbody > tr:hover > *,
+table.dataTable.display > tbody > tr:hover > * {
+    box-shadow: none !important;
+    background-color: #ffffff;
 }
 
 table.dataTable td.dt-type-numeric,
