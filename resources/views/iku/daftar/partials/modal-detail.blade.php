@@ -5,6 +5,11 @@
     </div>
 
     <div class="ds-modal__footer">
+        <a data-detail-unit href="#"
+            class="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-md border border-surface-container-high bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+            <x-lucide-building-2 class="w-5 h-5" aria-hidden="true" />
+            <span>Target per unit kerja</span>
+        </a>
         <a data-detail-edit hidden href="#"
             class="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-md border border-surface-container-high bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
             <x-lucide-pencil class="w-5 h-5" aria-hidden="true" />

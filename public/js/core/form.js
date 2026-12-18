@@ -58,6 +58,8 @@
         el.checked = Boolean(value);
       } else if (el.type === 'radio') {
         el.checked = String(el.value) === String(value);
+      } else if (el.hasAttribute('data-numeric')) {
+        el.value = App.format.fromRaw(value);
       } else {
         el.value = value === null || value === undefined ? '' : value;
       }
@@ -115,6 +117,9 @@
   function values(form) {
     var data = {};
     fields(form).forEach(function (el) {
+      if (el.disabled) {
+        return; // seperti form biasa: kolom nonaktif tidak ikut dikirim
+      }
       var list = arrayName(el.name);
 
       if (list) {

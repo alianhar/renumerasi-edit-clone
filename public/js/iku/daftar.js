@@ -59,8 +59,8 @@
           searchable: false,
           render: function (id) {
             return terkunci
-              ? App.table.actions(id, ['view'])
-              : App.table.actions(id, ['view', 'edit', 'delete'], { edit: fill(urls.urlEdit, id) });
+              ? App.table.actions(id, ['view', 'simulasi'])
+              : App.table.actions(id, ['view', 'realisasi', 'edit', 'delete'], { edit: fill(urls.urlEdit, id) });
           }
         }
       ]
@@ -81,6 +81,7 @@
     var modalDetail = document.getElementById('modal-detail');
     var bodyDetail = modalDetail.querySelector('[data-detail-body]');
     var linkUbah = modalDetail.querySelector('[data-detail-edit]');
+    var linkUnit = modalDetail.querySelector('[data-detail-unit]');
 
     function daftar(items) {
       if (!items || !items.length) {
@@ -164,6 +165,7 @@
         .done(function (response) {
           var d = response.data;
           bodyDetail.innerHTML = renderDetail(d);
+          linkUnit.href = fill(urls.urlUnit, d.id);
           if (!terkunci) {
             linkUbah.href = fill(urls.urlEdit, d.id);
             linkUbah.hidden = false;
@@ -172,6 +174,119 @@
         .fail(function (xhr) {
           bodyDetail.innerHTML = '<p class="px-4 py-3 rounded-md bg-error-container text-on-error-container font-body text-body-md" role="alert">' +
             esc(App.ajax.messageFrom(xhr, 'Detail IKU gagal dimuat.')) + '</p>';
+        });
+    });
+
+    // ---------- Realisasi & simulasi ----------
+    var modalR = document.getElementById('modal-realisasi');
+    var formR = modalR.querySelector('[data-form-realisasi]');
+    var hasil = modalR.querySelector('[data-hasil]');
+    var idR = null;
+    var satuanR = '';
+    var elR = function (nama) {
+      return modalR.querySelector('[data-r="' + nama + '"]');
+    };
+
+    function tampilHasil(d) {
+      var capaian = d.capaian;
+      hasil.hidden = false;
+      hasil.querySelector('[data-hasil-angka]').textContent = capaian === null ? 'Belum dapat dihitung' : App.format.persen(capaian);
+      hasil.querySelector('[data-hasil-bar]').style.width = capaian === null ? '0%' : Math.min(100, Math.max(0, capaian)) + '%';
+
+      var teks = 'Realisasi ' + App.format.nilai(d.realisasi, satuanR) + ' dibandingkan target ' + App.format.nilai(d.target, satuanR) +
+        (d.target_dari_skenario ? ' (target simulasi). ' : '. ') + d.rumus + '.';
+      if (capaian === null) {
+        teks += ' Capaian belum dapat dihitung karena target kosong atau nol (atau realisasi nol pada IKU "semakin kecil semakin baik").';
+      } else if (capaian > 100) {
+        teks += ' Capaian melampaui target.';
+      }
+      hasil.querySelector('[data-hasil-teks]').textContent = teks;
+
+      var catatan = hasil.querySelector('[data-hasil-catatan]');
+      catatan.textContent = d.catatan_rumus || '';
+      catatan.classList.toggle('hidden', !d.catatan_rumus);
+    }
+
+    $(root).on('click', '[data-action="realisasi"], [data-action="simulasi"]', function () {
+      idR = this.dataset.id;
+      App.form.reset(formR);
+      hasil.hidden = true;
+      elR('kode').textContent = '';
+      elR('indikator').textContent = 'Memuat…';
+      App.modal.open(modalR, { title: terkunci ? 'Simulasi Capaian' : 'Realisasi dan Simulasi', trigger: this });
+
+      $.ajax({ url: fill(urls.urlShow, idR), method: 'GET', dataType: 'json', globalError: false })
+        .done(function (response) {
+          var d = response.data;
+          satuanR = d.satuan;
+          elR('kode').textContent = d.kode_iku;
+          elR('indikator').textContent = d.indikator;
+          elR('target').textContent = App.format.nilai(d.target, d.satuan);
+          elR('tersimpan').textContent = App.format.nilai(d.realisasi, d.satuan);
+          elR('rumus').textContent = d.rumus_capaian;
+          elR('catatan-rumus').textContent = d.catatan_rumus || '';
+          elR('catatan-rumus').classList.toggle('hidden', !d.catatan_rumus);
+          elR('formula').textContent = d.formula_perhitungan || 'Belum diisi.';
+          formR.elements.updated_at.value = d.updated_at;
+          formR.elements.realisasi.value = App.format.fromRaw(d.realisasi);
+          formR.elements.catatan.value = d.catatan || '';
+          App.modal.markClean(modalR);
+        })
+        .fail(function (xhr) {
+          elR('indikator').textContent = App.ajax.messageFrom(xhr, 'Data IKU gagal dimuat.');
+        });
+    });
+
+    // Hitung capaian (simulasi): tidak menyimpan apa pun.
+    $(modalR).on('click', '[data-action="hitung"]', function () {
+      var tombol = this;
+      var realisasi = App.format.parseInput(formR.elements.realisasi.value);
+
+      App.form.clearErrors(formR);
+      if (realisasi === '') {
+        App.form.showErrors(formR, { realisasi: ['Isi angka realisasi yang ingin dihitung.'] });
+        return;
+      }
+
+      tombol.disabled = true;
+      App.ajax.send(fill(urls.urlSimulasi, idR), 'POST', {
+        realisasi: realisasi,
+        target: App.format.parseInput(formR.elements.target_simulasi.value) || null
+      })
+        .done(function (response) {
+          tampilHasil(response.data);
+        })
+        .fail(function (xhr) {
+          if (xhr.status === 422) {
+            var galat = xhr.responseJSON.errors || {};
+            if (galat.target) {
+              galat.target_simulasi = galat.target;
+              delete galat.target;
+            }
+            App.form.showErrors(formR, galat);
+          }
+        })
+        .always(function () {
+          tombol.disabled = false;
+        });
+    });
+
+    // Simpan realisasi.
+    $(formR).on('submit', function (event) {
+      event.preventDefault();
+      App.form.submit(formR, { url: fill(urls.urlRealisasi, idR), method: 'PUT' })
+        .then(function (response) {
+          return App.modal.close(modalR, { force: true }).then(function () {
+            App.notify.success(response.message);
+            list.reload();
+          });
+        })
+        .catch(function (xhr) {
+          // Data sudah diubah orang lain: tutup dan muat ulang daftar.
+          if (xhr && (xhr.status === 409 || xhr.status === 404)) {
+            App.modal.close(modalR, { force: true });
+            list.reload();
+          }
         });
     });
 

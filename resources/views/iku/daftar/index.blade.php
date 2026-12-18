@@ -9,7 +9,10 @@
         data-url-show="{{ route('iku.daftar.show', ['iku' => '__ID__']) }}"
         data-url-edit="{{ route('iku.daftar.edit', ['iku' => '__ID__']) }}"
         data-url-item="{{ route('iku.daftar.update', ['iku' => '__ID__']) }}"
-        data-url-salin="{{ route('iku.daftar.salin') }}">
+        data-url-salin="{{ route('iku.daftar.salin') }}"
+        data-url-simulasi="{{ route('iku.daftar.simulasi', ['iku' => '__ID__']) }}"
+        data-url-realisasi="{{ route('iku.daftar.realisasi', ['iku' => '__ID__']) }}"
+        data-url-unit="{{ route('iku.unit.index', ['iku' => '__ID__']) }}">
 
         <x-page-header title="Daftar IKU"
             description="Indikator Kinerja Utama untuk tahun anggaran yang dipilih di bagian atas halaman. Ganti tahun lewat tombol tahun di pojok kiri atas."
@@ -81,6 +84,7 @@
 
 @push('modals')
     @include('iku.daftar.partials.modal-detail')
+    @include('iku.daftar.partials.modal-realisasi')
     @unless ($tahun->terkunci)
         @include('iku.daftar.partials.modal-salin')
     @endunless

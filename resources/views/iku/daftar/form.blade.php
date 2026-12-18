@@ -168,7 +168,7 @@
                     </x-form.field>
                 </div>
 
-                <x-form.field name="catatan" label="Catatan" helper="Opsional. Catatan internal untuk IKU ini.">
+                <x-form.field name="catatan" label="Catatan" helper="Opsional. Catatan untuk IKU pada tahun ini; juga tampil di isian realisasi dan dikosongkan saat IKU disalin ke tahun lain.">
                     <textarea id="catatan" name="catatan" rows="3" maxlength="2000"
                         class="ds-input" aria-describedby="catatan-helper catatan-error">{{ $v('catatan') }}</textarea>
                 </x-form.field>
