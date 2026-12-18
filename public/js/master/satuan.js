@@ -25,13 +25,13 @@
       columns: [
         { data: 'nama_satuan', render: App.table.text },
         { data: 'keterangan', render: App.table.text, defaultContent: '' },
-        {
-          data: 'jumlah_iku',
-          className: 'ds-num dt-body-left',
-          render: function (n) {
-            return n + ' IKU';
-          }
-        },
+        // {
+        //   data: 'jumlah_iku',
+        //   className: 'ds-num dt-body-left',
+        //   render: function (n) {
+        //     return n + ' IKU';
+        //   }
+        // },
         {
           data: 'id',
           orderable: false,

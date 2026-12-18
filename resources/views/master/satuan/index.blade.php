@@ -21,7 +21,7 @@
                 <tr>
                     <th>Nama Satuan</th>
                     <th>Keterangan</th>
-                    <th>Dipakai di IKU</th>
+                    {{-- <th>Dipakai di IKU</th> --}}
                     <th>Aksi</th>
                 </tr>
             </thead>
