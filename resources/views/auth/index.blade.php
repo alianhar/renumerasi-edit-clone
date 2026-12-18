@@ -59,7 +59,7 @@
             <div class="panel__main">
                 <div class="login">
                     <h1 class="login__title">Masuk ke SIMONRASI</h1>
-                    <p class="login__hint">Gunakan NIP atau username akun Anda.</p>
+                    <p class="login__hint">Gunakan username atau email akun Anda.</p>
 
                     {{-- Pesan dari server; ditampilkan lewat SweetAlert2 oleh auth.js --}}
                     <div id="auth-flash" hidden
@@ -70,7 +70,7 @@
                         @csrf
 
                         <div class="field">
-                            <label class="field__label" for="login">NIP atau username</label>
+                            <label class="field__label" for="login">Username atau email</label>
                             <div class="field__control">
                                 <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 <input
@@ -79,7 +79,7 @@
                                     id="login"
                                     name="login"
                                     value="{{ old('login') }}"
-                                    placeholder="Masukkan NIP atau username"
+                                    placeholder="Masukkan username atau email"
                                     autocomplete="username"
                                     autocapitalize="none"
                                     spellcheck="false"

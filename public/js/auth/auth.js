@@ -116,7 +116,7 @@
     var firstInvalid = null;
 
     if (!loginInput.value) {
-      problems.push('NIP atau username belum diisi.');
+      problems.push('Username atau email belum diisi.');
       loginInput.setAttribute('aria-invalid', 'true');
       firstInvalid = loginInput;
     }

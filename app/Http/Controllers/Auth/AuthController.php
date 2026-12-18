@@ -3,33 +3,31 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
-class LoginController extends Controller
+class AuthController extends Controller
 {
     /**
-     * Handle an incoming authentication request.
+     * Tampilkan halaman masuk.
      */
-    public function store(Request $request): RedirectResponse
+    public function create(): View
     {
-        $credentials = $request->validate([
-            'login' => ['required', 'string', 'max:255'],
-            'password' => ['required', 'string'],
-            'remember' => ['nullable', 'boolean'],
-        ], [
-            'login.required' => 'NIP atau username belum diisi.',
-            'login.string' => 'NIP atau username tidak valid.',
-            'login.max' => 'NIP atau username maksimal 255 karakter.',
-            'password.required' => 'Kata sandi belum diisi.',
-            'password.string' => 'Kata sandi tidak valid.',
-            'remember.boolean' => 'Pilihan ingat saya tidak valid.',
-        ]);
+        return view('auth.index');
+    }
 
+    /**
+     * Proses percobaan masuk dengan username atau email.
+     */
+    public function store(LoginRequest $request): RedirectResponse
+    {
+        $credentials = $request->validated();
         $login = trim($credentials['login']);
         $throttleKey = Str::transliterate(Str::lower($login).'|'.$request->ip());
 
@@ -50,7 +48,7 @@ class LoginController extends Controller
             RateLimiter::hit($throttleKey);
 
             throw ValidationException::withMessages([
-                'login' => 'NIP/username atau kata sandi salah.',
+                'login' => 'Username/email atau kata sandi salah.',
             ]);
         }
 
@@ -61,7 +59,7 @@ class LoginController extends Controller
     }
 
     /**
-     * Destroy an authenticated session.
+     * Keluarkan pengguna dari sesi aktif.
      */
     public function destroy(Request $request): RedirectResponse
     {
