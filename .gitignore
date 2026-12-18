@@ -27,4 +27,4 @@ Homestead.yaml
 Thumbs.db
 .htaccess
 index.html
-AGENTS.md
+.claude/settings.local.json
