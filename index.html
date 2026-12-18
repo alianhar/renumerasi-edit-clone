@@ -1,0 +1,2206 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard &amp; Profil Pegawai — SIMORRIS UIN SU Medan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="app.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+
+    <div id="mobile-backdrop" hidden class="fixed inset-0 z-40 bg-on-surface/40 lg:hidden"></div>
+
+    <!-- Shared Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-3 px-2 py-2 border-b border-outline-variant">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>
+            </div>
+            <div class="sidebar-label min-w-0">
+              <p class="font-headline text-title-lg text-on-surface leading-tight">SIMORRIS</p>
+              <p class="font-label text-label-sm text-on-surface-variant uppercase">UIN SU MEDAN</p>
+            </div>
+          </div>
+          <button id="mobile-close" type="button" aria-label="Tutup menu navigasi" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+
+        <nav aria-label="Menu Utama" class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <p class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-surface-variant uppercase">E-SKP &amp; Kepegawaian</p>
+            <a href="#dashboard" data-nav="dashboard" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-primary font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>
+              <span class="sidebar-label">Dashboard &amp; Profil</span>
+            </a>
+            <a href="#data-atasan" data-nav="data-atasan" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span class="sidebar-label">Data Atasan</span>
+            </a>
+            <a href="#pegawai-satuan-kerja" data-nav="pegawai-satuan-kerja" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              <span class="sidebar-label">Pegawai Satuan Kerja</span>
+            </a>
+            <a href="#tambah-entry-skp" data-nav="tambah-entry-skp" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+              <span class="sidebar-label">Tambah &amp; Entry SKP</span>
+            </a>
+            <a href="#realisasi-skp" data-nav="realisasi-skp" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+              <span class="sidebar-label">Realisasi SKP</span>
+            </a>
+            <a href="#penilaian-skp" data-nav="penilaian-skp" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              <span class="sidebar-label">Penilaian SKP</span>
+            </a>
+            <a href="#katalog-pekerjaan-iku" data-nav="katalog-pekerjaan-iku" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"></rect><path d="M3 10h18"></path><path d="M9 21h6"></path></svg>
+              <span class="sidebar-label">Katalog Pekerjaan IKU</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <p class="sidebar-label px-3 pb-1 font-label text-label-sm text-on-surface-variant uppercase">IKI &amp; Remunerasi</p>
+            <a href="#daftar-iki-dosen" data-nav="daftar-iki-dosen" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              <span class="sidebar-label">Daftar IKI Dosen</span>
+            </a>
+            <a href="#lampiran-40-iku" data-nav="lampiran-40-iku" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+              <span class="sidebar-label">Lampiran 40 IKU</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant">
+        <div class="flex items-center gap-3 px-2.5 py-2 rounded bg-surface-container-low">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">AF</div>
+          <div class="sidebar-label min-w-0">
+            <p class="font-title text-title-md text-on-surface truncate">Ahmad Fauzi Nasution</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">198403122009121004</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Top Command Bar -->
+      <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="mobile-open" type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          </button>
+          <button id="sidebar-toggle" type="button" aria-label="Ciutkan atau perluas sidebar" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+          </button>
+          <div class="relative hidden sm:block">
+            <svg class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input id="app-search" type="search" aria-label="Cari NIP, SKP, atau IKU" placeholder="Cari NIP, SKP, IKU..." class="pl-9 pr-14 py-1.5 w-64 md:w-72 rounded border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+            <kbd class="hidden md:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Ctrl K</kbd>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-full border border-outline-variant" role="group" aria-label="Pilih Tahun Anggaran">
+            <button type="button" data-year="2026" class="year-pill px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">2026</button>
+            <button type="button" data-year="2027" class="year-pill px-2.5 py-1 rounded-full text-on-surface-variant hover:bg-surface-container font-label text-label-md tabular-nums">2027</button>
+            <button type="button" data-year="2028" class="year-pill px-2.5 py-1 rounded-full text-on-surface-variant hover:bg-surface-container font-label text-label-md tabular-nums">2028</button>
+            <button type="button" data-year="2029" class="year-pill px-2.5 py-1 rounded-full text-on-surface-variant hover:bg-surface-container font-label text-label-md tabular-nums">2029</button>
+          </div>
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="period-status-text" class="font-label text-label-sm tabular-nums">Periode: 2026</span>
+          </span>
+          <a id="header-cta" href="#tambah-entry-skp" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors shrink-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            <span id="header-cta-label" class="font-label text-label-lg">Tambah SKP</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- SPA Page Views -->
+      <!-- Page: dashboard -->
+      <section id="page-dashboard" data-page="dashboard" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Breadcrumb & Title -->
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <svg class="w-4 h-4 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Dashboard &amp; Profil Pegawai</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Dashboard &amp; Profil Pegawai</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Ringkasan capaian kinerja, progres RHK, dan identitas ASN terintegrasi SIASN Kementerian Agama.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">UNOR: 0250401001</span>
+          </div>
+        </div>
+
+        <!-- 4 DropX-style Vibrant KPI Cards -->
+        <section aria-label="Ringkasan Kinerja" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <article class="relative overflow-hidden rounded-xl bg-primary text-on-primary p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-primary">Realisasi SKP 2026</span>
+              <span class="w-9 h-9 rounded-lg bg-on-primary/15 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+              </span>
+            </div>
+            <div>
+              <p class="font-headline text-display-lg-mobile text-on-primary tabular-nums">92,4%</p>
+              <p class="font-body text-body-sm text-on-primary mt-1">Sesuai Ekspektasi Pimpinan</p>
+            </div>
+          </article>
+
+          <article class="relative overflow-hidden rounded-xl bg-success text-on-success p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-success">Rencana Hasil Kerja</span>
+              <span class="w-9 h-9 rounded-lg bg-on-success/15 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-on-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+              </span>
+            </div>
+            <div>
+              <p class="font-headline text-display-lg-mobile text-on-success tabular-nums">8 / 9 RHK</p>
+              <p class="font-body text-body-sm text-on-success mt-1">Terpetakan ke IKU UINSU</p>
+            </div>
+          </article>
+
+          <article class="relative overflow-hidden rounded-xl bg-secondary text-on-secondary p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-secondary">Pegawai Unit Kerja</span>
+              <span class="w-9 h-9 rounded-lg bg-on-secondary/15 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-on-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path></svg>
+              </span>
+            </div>
+            <div>
+              <p class="font-headline text-display-lg-mobile text-on-secondary tabular-nums">42 ASN</p>
+              <p class="font-body text-body-sm text-on-secondary mt-1">4 Pegawai Bawahan Langsung</p>
+            </div>
+          </article>
+
+          <article class="relative overflow-hidden rounded-xl bg-tertiary text-on-tertiary p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-tertiary">Evaluasi Berjalan</span>
+              <span class="w-9 h-9 rounded-lg bg-on-tertiary/15 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-on-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+            </div>
+            <div>
+              <p class="font-headline text-display-lg-mobile text-on-tertiary tabular-nums">Triwulan IV</p>
+              <p class="font-body text-body-sm text-on-tertiary mt-1">Menunggu Verifikasi Penilai</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 6-Card Quick Access Module Strip (DropX style) -->
+        <section aria-label="Akses Cepat Modul" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <a href="#data-atasan" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-primary/40 hover:bg-primary-container/20 transition-colors">
+            <span class="w-9 h-9 rounded-lg bg-primary-container text-primary flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            </span>
+            <p class="font-title text-title-md text-on-surface">Data Atasan</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Pejabat Penilai</p>
+          </a>
+          <a href="#pegawai-satuan-kerja" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-primary/40 hover:bg-primary-container/20 transition-colors">
+            <span class="w-9 h-9 rounded-lg bg-success-container text-success flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+            </span>
+            <p class="font-title text-title-md text-on-surface">Pegawai Satker</p>
+            <p class="font-body text-body-sm text-on-surface-variant">42 ASN Aktif</p>
+          </a>
+          <a href="#tambah-entry-skp" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-primary/40 hover:bg-primary-container/20 transition-colors">
+            <span class="w-9 h-9 rounded-lg bg-secondary-container text-secondary flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+            </span>
+            <p class="font-title text-title-md text-on-surface">Entry SKP</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Susun RHK</p>
+          </a>
+          <a href="#realisasi-skp" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-primary/40 hover:bg-primary-container/20 transition-colors">
+            <span class="w-9 h-9 rounded-lg bg-tertiary-container text-tertiary flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+            </span>
+            <p class="font-title text-title-md text-on-surface">Realisasi SKP</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Bukti Dukung</p>
+          </a>
+          <a href="#penilaian-skp" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-primary/40 hover:bg-primary-container/20 transition-colors">
+            <span class="w-9 h-9 rounded-lg bg-primary-container text-primary flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+            </span>
+            <p class="font-title text-title-md text-on-surface">Penilaian</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Sangat Baik</p>
+          </a>
+          <a href="#daftar-iki-dosen" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-primary/40 hover:bg-primary-container/20 transition-colors">
+            <span class="w-9 h-9 rounded-lg bg-success-container text-success flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path></svg>
+            </span>
+            <p class="font-title text-title-md text-on-surface">IKI Dosen</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Plafon 150%</p>
+          </a>
+        </section>
+
+        <!-- Analytics Charts Row: Tren Capaian SKP (8 cols) + Distribusi Status RHK Donut (4 cols) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <article class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-title-lg text-on-surface">Tren Capaian Realisasi SKP</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Perbandingan progres realisasi pegawai terhadap rata-rata Unit Kerja Biro AUPK.</p>
+              </div>
+              <div class="inline-flex items-center p-1 rounded-lg bg-surface-container-low border border-outline-variant" role="group" aria-label="Rentang Grafik">
+                <button type="button" data-chart-mode="bulanan" class="chart-mode-btn px-3 py-1 rounded-md bg-surface-container-lowest text-on-surface font-label text-label-sm shadow-sm">Bulanan</button>
+                <button type="button" data-chart-mode="triwulan" class="chart-mode-btn px-3 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm">Triwulanan</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-5 text-label-sm font-label">
+              <span class="inline-flex items-center gap-2 text-on-surface">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                Realisasi Pegawai (<span class="font-mono tabular-nums text-primary">92,4%</span>)
+              </span>
+              <span class="inline-flex items-center gap-2 text-on-surface-variant">
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                Rata-rata Unit AUPK (<span class="font-mono tabular-nums text-success">88,0%</span>)
+              </span>
+            </div>
+
+            <!-- Bulanan Chart SVG -->
+            <div id="chart-bulanan" class="w-full">
+              <svg viewBox="0 0 680 230" class="w-full h-auto overflow-visible" role="img" aria-label="Grafik tren capaian SKP bulanan Januari hingga Desember 2026">
+                <defs>
+                  <linearGradient id="skpAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.18"></stop>
+                    <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.01"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Gridlines & Y-Axis -->
+                <g stroke="#E2E8F0" stroke-width="1">
+                  <line x1="42" y1="20" x2="664" y2="20"></line>
+                  <line x1="42" y1="62" x2="664" y2="62"></line>
+                  <line x1="42" y1="104" x2="664" y2="104"></line>
+                  <line x1="42" y1="146" x2="664" y2="146"></line>
+                  <line x1="42" y1="188" x2="664" y2="188"></line>
+                </g>
+                <g fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">
+                  <text x="34" y="24">100%</text>
+                  <text x="34" y="66">75%</text>
+                  <text x="34" y="108">50%</text>
+                  <text x="34" y="150">25%</text>
+                  <text x="34" y="192">0%</text>
+                </g>
+                <!-- Area Fill -->
+                <path d="M56,164 L110,151 L164,136 L218,124 L272,112 L326,96 L380,82 L434,69 L488,56 L542,46 L596,38 L650,33 L650,188 L56,188 Z" fill="url(#skpAreaGrad)"></path>
+                <!-- Unit Average Line (Dashed) -->
+                <polyline fill="none" stroke="#047857" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" points="56,168 110,156 164,144 218,132 272,121 326,108 380,94 434,82 488,71 542,60 596,49 650,40"></polyline>
+                <!-- Pegawai Realisasi Line -->
+                <polyline fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="56,164 110,151 164,136 218,124 272,112 326,96 380,82 434,69 488,56 542,46 596,38 650,33"></polyline>
+                <!-- Data Points -->
+                <g fill="#FFFFFF" stroke="#4F46E5" stroke-width="2">
+                  <circle cx="56" cy="164" r="3.5"></circle><circle cx="110" cy="151" r="3.5"></circle><circle cx="164" cy="136" r="3.5"></circle>
+                  <circle cx="218" cy="124" r="3.5"></circle><circle cx="272" cy="112" r="3.5"></circle><circle cx="326" cy="96" r="3.5"></circle>
+                  <circle cx="380" cy="82" r="3.5"></circle><circle cx="434" cy="69" r="3.5"></circle><circle cx="488" cy="56" r="3.5"></circle>
+                  <circle cx="542" cy="46" r="3.5"></circle><circle cx="596" cy="38" r="3.5"></circle><circle cx="650" cy="33" r="4.5" fill="#4F46E5"></circle>
+                </g>
+                <!-- X-Axis Labels -->
+                <g fill="#475569" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">
+                  <text x="56" y="212">Jan</text><text x="110" y="212">Feb</text><text x="164" y="212">Mar</text>
+                  <text x="218" y="212">Apr</text><text x="272" y="212">Mei</text><text x="326" y="212">Jun</text>
+                  <text x="380" y="212">Jul</text><text x="434" y="212">Agu</text><text x="488" y="212">Sep</text>
+                  <text x="542" y="212">Okt</text><text x="596" y="212">Nov</text><text x="650" y="212" font-weight="600" fill="#0F172A">Des</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Triwulanan Bar Chart SVG (Hidden by default) -->
+            <div id="chart-triwulan" class="w-full" hidden>
+              <svg viewBox="0 0 680 230" class="w-full h-auto overflow-visible" role="img" aria-label="Grafik capaian SKP triwulanan 2026">
+                <g stroke="#E2E8F0" stroke-width="1">
+                  <line x1="42" y1="20" x2="664" y2="20"></line>
+                  <line x1="42" y1="62" x2="664" y2="62"></line>
+                  <line x1="42" y1="104" x2="664" y2="104"></line>
+                  <line x1="42" y1="146" x2="664" y2="146"></line>
+                  <line x1="42" y1="188" x2="664" y2="188"></line>
+                </g>
+                <g fill="#475569" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">
+                  <text x="34" y="24">100%</text>
+                  <text x="34" y="66">75%</text>
+                  <text x="34" y="108">50%</text>
+                  <text x="34" y="150">25%</text>
+                  <text x="34" y="192">0%</text>
+                </g>
+                <!-- Grouped Bars per Triwulan -->
+                <!-- TW I: 31% vs 26% -->
+                <rect x="96" y="136" width="34" height="52" rx="6" fill="#4F46E5"></rect>
+                <rect x="136" y="144" width="34" height="44" rx="6" fill="#047857"></rect>
+                <!-- TW II: 55% vs 48% -->
+                <rect x="248" y="96" width="34" height="92" rx="6" fill="#4F46E5"></rect>
+                <rect x="288" y="107" width="34" height="81" rx="6" fill="#047857"></rect>
+                <!-- TW III: 78% vs 70% -->
+                <rect x="400" y="57" width="34" height="131" rx="6" fill="#4F46E5"></rect>
+                <rect x="440" y="70" width="34" height="118" rx="6" fill="#047857"></rect>
+                <!-- TW IV: 92.4% vs 88% -->
+                <rect x="552" y="33" width="34" height="155" rx="6" fill="#4F46E5"></rect>
+                <rect x="592" y="40" width="34" height="148" rx="6" fill="#047857"></rect>
+                <g fill="#475569" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
+                  <text x="133" y="212">Triwulan I</text>
+                  <text x="285" y="212">Triwulan II</text>
+                  <text x="437" y="212">Triwulan III</text>
+                  <text x="589" y="212" font-weight="600" fill="#0F172A">Triwulan IV</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <article class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface">Distribusi Status RHK</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Total 9 Rencana Hasil Kerja tahun 2026.</p>
+            </div>
+
+            <div class="flex items-center justify-center py-2">
+              <div class="relative w-44 h-44">
+                <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" role="img" aria-label="Diagram donat distribusi status 9 RHK">
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#E2E8F0" stroke-width="18"></circle>
+                  <!-- 5/9 Selesai = 55.6% of 377 = 209.4 -->
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#047857" stroke-width="18" stroke-dasharray="209.4 377" stroke-dashoffset="0"></circle>
+                  <!-- 3/9 Progres = 33.3% of 377 = 125.7 -->
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#4F46E5" stroke-width="18" stroke-dasharray="125.7 377" stroke-dashoffset="-209.4"></circle>
+                  <!-- 1/9 Menunggu = 11.1% of 377 = 41.9 -->
+                  <circle cx="80" cy="80" r="60" fill="none" stroke="#C2410C" stroke-width="18" stroke-dasharray="41.9 377" stroke-dashoffset="-335.1"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-headline text-headline-lg text-on-surface tabular-nums leading-none">9</span>
+                  <span class="font-label text-label-sm text-on-surface-variant mt-1">Total RHK</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+              <li class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                  Selesai &amp; Terverifikasi
+                </span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">5 RHK</span>
+              </li>
+              <li class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                  Dalam Progres
+                </span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">3 RHK</span>
+              </li>
+              <li class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-full bg-tertiary" aria-hidden="true"></span>
+                  Menunggu Bukti
+                </span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">1 RHK</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Data Widgets Row: Progress Bars + Live Activity (from image-558bd3) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-lg text-on-surface">Progres Capaian RHK Tahun 2026</h2>
+              <a href="#realisasi-skp" class="font-label text-label-md text-primary hover:underline">Lihat semua</a>
+            </div>
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body text-body-md text-on-surface">Rekonsiliasi Keuangan BLU (IKU.UINSU.34)</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">100%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 100%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body text-body-md text-on-surface">Standar Akuntansi BLU (IKU.UINSU.15)</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">98,5%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-success" style="width: 98.5%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body text-body-md text-on-surface">Penyerapan Anggaran DIPA (IKU.UINSU.16)</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">96,8%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary" style="width: 96.8%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body text-body-md text-on-surface">Digitalisasi Arsip SPJ (IKU.UINSU.21)</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">75%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-tertiary" style="width: 75%"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-lg text-on-surface">Aktivitas &amp; Verifikasi Terkini</h2>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-success">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                Live
+              </span>
+            </div>
+            <div class="flex flex-col gap-3.5">
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+                </span>
+                <div>
+                  <p class="font-body text-body-md text-on-surface">Bukti dukung RHK #1 diverifikasi Kepala Biro AUPK</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">12 menit lalu</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-success-container text-success flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                </span>
+                <div>
+                  <p class="font-body text-body-md text-on-surface">Sinkronisasi data SIASN Kementerian Agama selesai</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">1 jam lalu</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                </span>
+                <div>
+                  <p class="font-body text-body-md text-on-surface">Siti Rahmawati mengunggah realisasi Triwulan IV</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">3 jam lalu</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-tertiary-container text-tertiary flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </span>
+                <div>
+                  <p class="font-body text-body-md text-on-surface">Pengingat: Batas akhir evaluasi SKP 31 Desember 2026</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Hari ini, 08:30 WIB</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- DropX-style Profile Card + Biodata ASN Tabs (from image-2f4386) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <article class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col items-center text-center gap-4">
+            <div class="w-24 h-24 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline text-display-lg-mobile">AF</div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-on-surface text-balance">Ahmad Fauzi Nasution, S.E., M.Si.</h2>
+              <p class="font-mono text-mono-sm text-primary tabular-nums">198403122009121004</p>
+              <p class="font-body text-body-sm text-on-surface-variant text-balance">Analis Pengelolaan Keuangan APBN Ahli Muda</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              PNS AKTIF • GOL. III/d
+            </span>
+            <a href="#data-atasan" class="w-full px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors">Lihat Data Atasan</a>
+          </article>
+
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-5">
+            <div role="tablist" aria-label="Navigasi Profil Pegawai" class="flex items-center gap-1 overflow-x-auto border-b border-outline-variant">
+              <button role="tab" id="tab-pribadi" aria-selected="true" aria-controls="panel-pribadi" tabindex="0" class="profile-tab px-4 py-2.5 border-b-2 border-primary text-primary font-label text-label-lg whitespace-nowrap">Data Pribadi</button>
+              <button role="tab" id="tab-unit" aria-selected="false" aria-controls="panel-unit" tabindex="-1" class="profile-tab px-4 py-2.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap">Kepangkatan &amp; UNOR</button>
+              <button role="tab" id="tab-klaim" aria-selected="false" aria-controls="panel-klaim" tabindex="-1" class="profile-tab px-4 py-2.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap">Klaim Pimpinan Unit</button>
+            </div>
+
+            <div role="tabpanel" id="panel-pribadi" aria-labelledby="tab-pribadi" class="profile-panel grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">Nama Lengkap</p>
+                <p class="font-body text-body-md text-on-surface mt-0.5">Ahmad Fauzi Nasution, S.E., M.Si.</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">NIP</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">198403122009121004</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">Tempat, Tanggal Lahir</p>
+                <p class="font-body text-body-md text-on-surface mt-0.5">Medan, 12 Maret 1984</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">Jenis Pegawai</p>
+                <p class="font-body text-body-md text-on-surface mt-0.5">PNS Kementerian Agama</p>
+              </div>
+              <div class="sm:col-span-2">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">Unit Kerja</p>
+                <p class="font-body text-body-md text-on-surface mt-0.5">Biro Administrasi Umum, Perencanaan, dan Keuangan — UIN SU Medan</p>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-unit" aria-labelledby="tab-unit" hidden class="profile-panel grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">Pangkat / Golongan</p>
+                <p class="font-body text-body-md text-on-surface mt-0.5">Penata Tk. I (III/d)</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">UNOR ID</p>
+                <p class="font-mono text-mono-md text-primary tabular-nums mt-0.5">0250401001</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">TMT CPNS / PNS</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">01-12-2009 / 01-02-2011</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant uppercase">Pejabat Penilai</p>
+                <p class="font-body text-body-md text-on-surface mt-0.5">Dr. H. Khairuddin Lubis, M.A.</p>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-klaim" aria-labelledby="tab-klaim" hidden class="profile-panel flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Klaim Pimpinan Unit Kerja</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Ajukan penetapan atau pembaruan hak akses Pimpinan Unit Kerja (PLT/Definitif).</p>
+              </div>
+              <button type="button" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-md">Ajukan Klaim Pimpinan</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page: data-atasan -->
+      <section id="page-data-atasan" data-page="data-atasan" hidden class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Data Atasan</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Data Atasan &amp; Pejabat Penilai Kinerja</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Verifikasi pejabat penilai langsung untuk penyelarasan ekspektasi kinerja dan persetujuan SKP.</p>
+          </div>
+          <a href="#tambah-entry-skp" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <span>Tautkan Ekspektasi SKP</span>
+          </a>
+        </div>
+
+        <!-- DropX Profile + Detail Split (from image-2f4386) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <section class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col items-center text-center gap-4">
+            <div class="w-24 h-24 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline text-display-lg-mobile">KL</div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-on-surface">Dr. H. Khairuddin Lubis, M.A.</h2>
+              <p class="font-mono text-mono-sm text-primary tabular-nums">197208151999031002</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Kepala Biro Administrasi Umum, Perencanaan, dan Keuangan</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              TERVERIFIKASI SIASN
+            </span>
+            <button type="button" class="w-full px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors">Perbarui Data Atasan</button>
+          </section>
+
+          <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-6">
+            <div class="border-b border-outline-variant pb-3 flex items-center justify-between gap-2">
+              <h3 class="font-headline text-title-lg text-on-surface">Rincian Jabatan &amp; Unit Organisasi</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">Gol. IV/c</span>
+            </div>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+              <div>
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase">NIP Pejabat Penilai</dt>
+                <dd class="font-mono text-mono-md text-on-surface tabular-nums mt-0.5">197208151999031002</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase">Pangkat / Golongan</dt>
+                <dd class="font-body text-body-md text-on-surface mt-0.5">Pembina Utama Muda (IV/c)</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase">Unit Kerja</dt>
+                <dd class="font-body text-body-md text-on-surface mt-0.5">Biro AUPK UIN SU Medan</dd>
+              </div>
+              <div>
+                <dt class="font-label text-label-sm text-on-surface-variant uppercase">UNOR ID</dt>
+                <dd class="font-mono text-mono-md text-primary tabular-nums mt-0.5">0250401000</dd>
+              </div>
+            </dl>
+
+            <!-- Hierarki Pelaporan UNOR -->
+            <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+              <h4 class="font-title text-title-md text-on-surface">Hierarki Pelaporan Berjenjang</h4>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Pimpinan Instansi</span>
+                  <p class="font-title text-title-md text-on-surface mt-0.5">Rektor UIN SU Medan</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums mt-0.5">0250400000</p>
+                </div>
+                <div class="p-3.5 rounded-lg bg-primary-container/50 border border-primary/30">
+                  <span class="font-label text-label-sm text-primary uppercase">Pejabat Penilai</span>
+                  <p class="font-title text-title-md text-on-surface mt-0.5">Kepala Biro AUPK</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums mt-0.5">0250401000</p>
+                </div>
+                <div class="p-3.5 rounded-lg bg-surface-container-lowest border border-outline-variant">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Pegawai Dinilai</span>
+                  <p class="font-title text-title-md text-on-surface mt-0.5">Ahmad Fauzi Nasution</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums mt-0.5">0250401001</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Riwayat Persetujuan & Koordinasi (from image-558bd3 Recent Orders style) -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-headline text-title-lg text-on-surface">Riwayat Persetujuan &amp; Dialog Kinerja</h3>
+            <a href="#penilaian-skp" class="font-label text-label-md text-primary hover:underline">Lihat Penilaian</a>
+          </div>
+          <div class="divide-y divide-outline-variant">
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline text-label-md shrink-0">KL</span>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Persetujuan Penetapan SKP Tahunan 2026</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Dr. H. Khairuddin Lubis, M.A. • 12 Januari 2026</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">disetujui</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-secondary-container text-secondary flex items-center justify-center font-headline text-label-md shrink-0">KL</span>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Verifikasi Bukti Dukung Triwulan III</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Dr. H. Khairuddin Lubis, M.A. • 05 Oktober 2026</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-primary font-label text-label-sm">terverifikasi</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-tertiary-container text-tertiary flex items-center justify-center font-headline text-label-md shrink-0">AF</span>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Pengajuan Evaluasi Akhir Tahun 2026</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Ahmad Fauzi Nasution • 15 Desember 2026</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">diproses</span>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page: pegawai-satuan-kerja -->
+      <section id="page-pegawai-satuan-kerja" data-page="pegawai-satuan-kerja" hidden class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Pegawai Satuan Kerja</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">List Pegawai Satuan Kerja</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Direktori ASN pada Biro Administrasi Umum, Perencanaan, dan Keuangan (UNOR ID: 0250401001).</p>
+          </div>
+        </div>
+
+        <!-- 4 DropX-style KPI Cards (from image-c06e2a) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="rounded-xl bg-primary text-on-primary p-5 flex flex-col justify-between gap-3">
+            <span class="font-label text-label-md text-on-primary">Total Pegawai Satker</span>
+            <p class="font-headline text-display-lg-mobile text-on-primary tabular-nums">42</p>
+          </article>
+          <article class="rounded-xl bg-success text-on-success p-5 flex flex-col justify-between gap-3">
+            <span class="font-label text-label-md text-on-success">SKP Disetujui</span>
+            <p class="font-headline text-display-lg-mobile text-on-success tabular-nums">38</p>
+          </article>
+          <article class="rounded-xl bg-tertiary text-on-tertiary p-5 flex flex-col justify-between gap-3">
+            <span class="font-label text-label-md text-on-tertiary">Menunggu Verifikasi</span>
+            <p class="font-headline text-display-lg-mobile text-on-tertiary tabular-nums">4</p>
+          </article>
+          <article class="rounded-xl bg-secondary text-on-secondary p-5 flex flex-col justify-between gap-3">
+            <span class="font-label text-label-md text-on-secondary">Rata-Rata Capaian</span>
+            <p class="font-headline text-display-lg-mobile text-on-secondary tabular-nums">94,2%</p>
+          </article>
+        </section>
+
+        <!-- Rich Data Table (from image-c06e2a) -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-filter="all" class="dir-filter px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">Semua Unit Kerja (42)</button>
+              <button type="button" data-filter="bawahan" class="dir-filter px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md tabular-nums">Pegawai Bawahan (4)</button>
+            </div>
+            <div class="relative w-full sm:w-72">
+              <svg class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              <input id="pegawai-search" type="search" placeholder="Cari nama atau NIP..." class="pl-9 pr-3 py-1.5 w-full rounded border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Pegawai &amp; NIP</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Jabatan</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Golru</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase min-w-[160px]">Progres SKP</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody id="pegawai-tbody" class="divide-y divide-outline-variant">
+                <tr class="pegawai-row hover:bg-surface-container-low/60" data-role="pimpinan">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline text-label-md shrink-0">KL</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Dr. H. Khairuddin Lubis, M.A.</p>
+                        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">197208151999031002</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Kepala Biro AUPK</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-primary font-mono text-mono-sm">IV/c</span></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums w-10">100%</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-container-low overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 100%"></div></div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">aktif</span></td>
+                </tr>
+                <tr class="pegawai-row hover:bg-surface-container-low/60" data-role="self">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-headline text-label-md shrink-0">AF</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Ahmad Fauzi Nasution, S.E., M.Si.</p>
+                        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">198403122009121004</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Analis Pengelolaan Keuangan APBN Ahli Muda</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface font-mono text-mono-sm">III/d</span></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums w-10">98%</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-container-low overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 98%"></div></div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">aktif</span></td>
+                </tr>
+                <tr class="pegawai-row hover:bg-surface-container-low/60" data-role="bawahan">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-success text-on-success flex items-center justify-center font-headline text-label-md shrink-0">SR</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Siti Rahmawati Harahap, S.Ak.</p>
+                        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">198907212015032003</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Analis Anggaran Ahli Pertama</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface font-mono text-mono-sm">III/b</span></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums w-10">92%</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-container-low overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 92%"></div></div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">aktif</span></td>
+                </tr>
+                <tr class="pegawai-row hover:bg-surface-container-low/60" data-role="bawahan">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center font-headline text-label-md shrink-0">MI</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Muhammad Iqbal Siregar, S.Kom.</p>
+                        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">199104102019031008</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Pranata Komputer Ahli Pertama</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface font-mono text-mono-sm">III/b</span></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums w-10">84%</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-container-low overflow-hidden"><div class="h-full bg-warning rounded-full" style="width: 84%"></div></div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">menunggu</span></td>
+                </tr>
+                <tr class="pegawai-row hover:bg-surface-container-low/60" data-role="bawahan">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline text-label-md shrink-0">NH</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Nurul Hidayah Pane, S.E.</p>
+                        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">199311052020122011</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Pengelola Data Belanja &amp; Keuangan</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface font-mono text-mono-sm">III/a</span></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums w-10">95%</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-container-low overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 95%"></div></div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">aktif</span></td>
+                </tr>
+                <tr class="pegawai-row hover:bg-surface-container-low/60" data-role="bawahan">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-headline text-label-md shrink-0">RP</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Rizky Pratama Tanjung, S.H.</p>
+                        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">198702182014031001</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Analis SDM Aparatur Ahli Pertama</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface font-mono text-mono-sm">III/b</span></td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums w-10">90%</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-container-low overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">aktif</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page: tambah-entry-skp -->
+      <section id="page-tambah-entry-skp" data-page="tambah-entry-skp" hidden class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Tambah &amp; Entry SKP</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Tambah dan Entry SKP</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Kelola periode SKP tahunan serta pemetaan Rencana Hasil Kerja (RHK) kuantitatif terhadap IKU pimpinan.</p>
+          </div>
+          <a href="#realisasi-skp" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors">
+            <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+            <span>Lihat Realisasi SKP</span>
+          </a>
+        </div>
+
+        <!-- Period Cards -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">KUANTITATIF</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">PERSETUJUAN</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: SKP-2026-01</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-title-lg text-on-surface">SKP Tahunan 2026 (Definitif)</h2>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums mt-0.5">01 Januari 2026 – 31 Desember 2026 • Biro AUPK</p>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Pejabat Penilai: Dr. H. Khairuddin Lubis, M.A. • 4 Rencana Hasil Kerja Utama terhubung ke IKU.UINSU.34 &amp; IKU.UINSU.37.</p>
+            </div>
+            <div class="pt-3 border-t border-outline-variant flex flex-wrap items-center gap-2">
+              <a href="#realisasi-skp" class="px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-md">Detil SKP</a>
+              <a href="#katalog-pekerjaan-iku" class="px-3 py-1.5 rounded bg-surface-container-low text-on-surface hover:bg-surface-container font-label text-label-md">Matriks Peran Hasil</a>
+              <a href="#penilaian-skp" class="px-3 py-1.5 rounded bg-surface-container-low text-on-surface hover:bg-surface-container font-label text-label-md">Penilaian</a>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">KUANTITATIF</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">DRAFT</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">ID: SKP-2026-Q4</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-title-lg text-on-surface">SKP Periode Triwulan IV 2026</h2>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums mt-0.5">01 Oktober 2026 – 31 Desember 2026 • Biro AUPK</p>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Evaluasi capaian akhir tahun anggaran BLU &amp; pelaporan SAKIP Kementerian Agama.</p>
+            </div>
+            <div class="pt-3 border-t border-outline-variant flex flex-wrap items-center gap-2">
+              <a href="#realisasi-skp" class="px-3 py-1.5 rounded bg-surface-container-low text-on-surface hover:bg-surface-container font-label text-label-md">Detil SKP</a>
+              <a href="#katalog-pekerjaan-iku" class="px-3 py-1.5 rounded bg-surface-container-low text-on-surface hover:bg-surface-container font-label text-label-md">Matriks Peran Hasil</a>
+              <a href="#penilaian-skp" class="px-3 py-1.5 rounded bg-surface-container-low text-on-surface hover:bg-surface-container font-label text-label-md">Penilaian</a>
+            </div>
+          </article>
+        </section>
+
+        <!-- DropX 2-Col Form + Sticky Ringkasan Entry SKP (from image-8fdd53) -->
+        <section id="form-entry-rhk" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <form id="rhk-form" class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6 flex flex-col gap-5">
+            <div class="border-b border-outline-variant pb-3">
+              <h2 class="font-headline text-title-lg text-on-surface">Form Entry Rencana Hasil Kerja (RHK)</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Pilih kategori, aspek pengukuran, serta target kuantitatif yang diselaraskan dengan IKU pimpinan.</p>
+            </div>
+
+            <!-- Segmented Icon-Radio Cards: Jenis RHK -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface">Kategori Rencana Hasil Kerja</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Kategori Rencana Hasil Kerja">
+                <button type="button" data-jenis="Utama" class="jenis-card flex items-start gap-3 p-3.5 rounded-xl border-2 border-primary bg-primary-container/40 text-left transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Kinerja Utama</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Mendukung langsung IKU pimpinan</p>
+                  </div>
+                </button>
+                <button type="button" data-jenis="Tambahan" class="jenis-card flex items-start gap-3 p-3.5 rounded-xl border border-outline-variant bg-surface text-left hover:bg-surface-container-low transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Kinerja Tambahan</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Penugasan lintas unit / tim kerja</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Segmented Icon-Radio Cards: Aspek Pengukuran -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface">Aspek Pengukuran IKI</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Aspek Pengukuran">
+                <button type="button" data-aspek="Kuantitas" class="aspek-card flex items-center gap-2.5 p-3 rounded-xl border-2 border-primary bg-primary-container/40 text-left transition-colors">
+                  <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+                  <span class="font-label text-label-md text-on-surface">Kuantitas</span>
+                </button>
+                <button type="button" data-aspek="Kualitas" class="aspek-card flex items-center gap-2.5 p-3 rounded-xl border border-outline-variant bg-surface text-left hover:bg-surface-container-low transition-colors">
+                  <svg class="w-4 h-4 text-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"></path></svg>
+                  <span class="font-label text-label-md text-on-surface">Kualitas</span>
+                </button>
+                <button type="button" data-aspek="Waktu" class="aspek-card flex items-center gap-2.5 p-3 rounded-xl border border-outline-variant bg-surface text-left hover:bg-surface-container-low transition-colors">
+                  <svg class="w-4 h-4 text-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  <span class="font-label text-label-md text-on-surface">Waktu</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="input-iku" class="font-label text-label-md text-on-surface">RHK Pimpinan / Kode IKU</label>
+                <select id="input-iku" class="rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                  <option value="IKU.UINSU.34">IKU.UINSU.34 — Tata Kelola Keuangan BLU</option>
+                  <option value="IKU.UINSU.37">IKU.UINSU.37 — Revisi DIPA &amp; RKA-KL</option>
+                  <option value="IKU.UINSU.15">IKU.UINSU.15 — Standar Akuntansi BLU</option>
+                  <option value="IKU.UINSU.21">IKU.UINSU.21 — Digitalisasi Arsip SPJ</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="input-target" class="font-label text-label-md text-on-surface">Target Tahunan</label>
+                <input id="input-target" type="text" value="12 Dokumen" placeholder="Contoh: 12 Laporan atau 100%" class="rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="input-rhk" class="font-label text-label-md text-on-surface">Rencana Hasil Kerja (RHK)</label>
+              <input id="input-rhk" type="text" value="Tersusunnya laporan monitoring realisasi anggaran triwulanan Biro AUPK" placeholder="Tuliskan rencana hasil kerja..." class="rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="input-iki" class="font-label text-label-md text-on-surface">Indikator Kinerja Individu (IKI)</label>
+              <textarea id="input-iki" rows="2" placeholder="Tuliskan indikator kinerja terukur..." class="rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-primary">Jumlah dokumen monitoring realisasi anggaran yang disetujui tepat waktu</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-outline-variant">
+              <button type="reset" class="px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-md">Reset Form</button>
+              <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                <span>Tambahkan ke Matriks RHK</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Sticky Ringkasan Entry SKP Card -->
+          <aside class="lg:sticky lg:top-20 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3 border-b border-outline-variant pb-3">
+              <h2 class="font-headline text-title-lg text-on-surface">Ringkasan Entry SKP</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0 whitespace-nowrap">Siap Disimpan</span>
+            </div>
+
+            <dl class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">Kategori RHK</dt>
+                <dd id="summary-jenis" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Utama</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">Aspek IKI</dt>
+                <dd id="summary-aspek" class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-sm">Kuantitas</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">Intervensi IKU</dt>
+                <dd id="summary-iku" class="font-mono text-mono-sm text-primary">IKU.UINSU.34</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="font-body text-body-sm text-on-surface-variant">Target</dt>
+                <dd id="summary-target" class="font-mono text-mono-sm text-on-surface tabular-nums">12 Dokumen</dd>
+              </div>
+            </dl>
+
+            <div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Pratinjau RHK</span>
+              <p id="summary-rhk" class="font-body text-body-sm text-on-surface">Tersusunnya laporan monitoring realisasi anggaran triwulanan Biro AUPK</p>
+            </div>
+
+            <div class="pt-2 border-t border-outline-variant flex items-center justify-between text-body-sm">
+              <span class="text-on-surface-variant">Pejabat Penilai</span>
+              <span class="font-medium text-on-surface">Dr. H. Khairuddin Lubis</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- RHK Matrix Table -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface">Matriks Entry Rencana Hasil Kerja (Kuantitatif)</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Penyelarasan Rencana Hasil Kerja Pimpinan yang diintervensi terhadap IKI pegawai.</p>
+            </div>
+            <span id="rhk-count-badge" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">3 Baris RHK</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">No</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">RHK Pimpinan / IKU</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Rencana Hasil Kerja</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Aspek</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Indikator Kinerja Individu (IKI)</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Target</th>
+                </tr>
+              </thead>
+              <tbody id="rhk-tbody" class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">1</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded bg-primary-container text-primary font-mono text-mono-sm">IKU.UINSU.34</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Tersusunnya laporan rekonsiliasi keuangan BLU bulanan tepat waktu</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label text-label-sm">Kuantitas</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Jumlah laporan rekonsiliasi keuangan BLU bulanan yang tervalidasi</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">12 Laporan</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">2</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded bg-primary-container text-primary font-mono text-mono-sm">IKU.UINSU.34</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Kesesuaian pelaporan keuangan dengan standar akuntansi BLU</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Kualitas</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Persentase kesesuaian laporan dengan standar akuntansi BLU</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">100%</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums">3</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded bg-secondary-container text-secondary font-mono text-mono-sm">IKU.UINSU.37</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Ketepatan waktu penyampaian dokumen revisi DIPA &amp; RKA-KL</td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Waktu</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Jumlah dokumen revisi anggaran yang selesai sesuai SLA</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">4 Dokumen</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page: realisasi-skp -->
+      <section id="page-realisasi-skp" data-page="realisasi-skp" hidden class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Realisasi SKP</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Realisasi SKP &amp; Bukti Dukung</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Pelaporan capaian realisasi kinerja tahunan dan unggahan tautan dokumen bukti dukung.</p>
+          </div>
+        </div>
+
+        <!-- DropX Hero Banner (from image-65d6e2) -->
+        <section class="rounded-xl bg-primary text-on-primary p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-on-primary/15 text-on-primary font-label text-label-sm">4/4 RHK TERISI</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Batas: 31 Des 2026 • 23:59 WIB</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-on-primary">Pelaporan Realisasi Kinerja Tahun Anggaran 2026</h2>
+            <p class="font-body text-body-md text-on-primary max-w-2xl">Pastikan seluruh tautan bukti dukung Google Drive dapat diakses oleh Pejabat Penilai Kinerja sebelum verifikasi akhir.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="#penilaian-skp" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-on-primary/15 text-on-primary hover:bg-on-primary/25 font-label text-label-md transition-colors">
+              <span>Lihat Hasil Penilaian</span>
+            </a>
+            <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-lowest text-primary hover:bg-primary-container font-label text-label-md transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>
+              <span>Cetak Dokumen Evaluasi</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4-Column Metadata Strip (from image-65d6e2) -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Pegawai Dinilai</span>
+            <p class="font-title text-title-md text-on-surface">Ahmad Fauzi Nasution, S.E., M.Si.</p>
+            <p class="font-mono text-mono-sm text-primary tabular-nums">198403122009121004 • III/d</p>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Jabatan Fungsional</span>
+            <p class="font-title text-title-md text-on-surface">Analis Pengelolaan Keuangan APBN</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Ahli Muda • Biro AUPK</p>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Pejabat Penilai</span>
+            <p class="font-title text-title-md text-on-surface">Dr. H. Khairuddin Lubis, M.A.</p>
+            <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">197208151999031002 • IV/c</p>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Capaian Rata-Rata</span>
+            <p class="font-headline text-headline-md text-success tabular-nums">98,5%</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Seluruh bukti dukung terverifikasi</p>
+          </div>
+        </section>
+
+        <!-- Rich Realisasi Table -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface">Daftar Realisasi Rencana Hasil Kerja &amp; Bukti Dukung</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Perbandingan target tahunan, realisasi aktual, dan umpan balik pimpinan.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">4 RHK Terverifikasi</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">RHK &amp; Kode IKU</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Target</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Realisasi</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase min-w-[150px]">Progres</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Bukti Dukung</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Feedback Penilai</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="realisasi-row hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-start gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-primary-container text-primary flex items-center justify-center font-mono text-mono-sm shrink-0">34</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Laporan rekonsiliasi keuangan BLU bulanan</p>
+                        <p class="font-mono text-mono-sm text-primary">IKU.UINSU.34</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">12 Laporan</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">12 Laporan</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm text-success tabular-nums">100%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><a href="#bukti-1" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline whitespace-nowrap">Buka Drive</a></td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Sesuai Ekspektasi</span></td>
+                </tr>
+
+                <tr class="realisasi-row hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-start gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-secondary-container text-secondary flex items-center justify-center font-mono text-mono-sm shrink-0">15</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Kesesuaian laporan dengan standar akuntansi BLU</p>
+                        <p class="font-mono text-mono-sm text-secondary">IKU.UINSU.15</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">100%</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">98,5%</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-primary rounded-full" style="width: 98.5%"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums">98,5%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><a href="#bukti-2" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline whitespace-nowrap">Buka Drive</a></td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Di Atas Ekspektasi</span></td>
+                </tr>
+
+                <tr class="realisasi-row hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-start gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-tertiary-container text-tertiary flex items-center justify-center font-mono text-mono-sm shrink-0">16</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Penyusunan dokumen revisi DIPA &amp; monitoring anggaran</p>
+                        <p class="font-mono text-mono-sm text-tertiary">IKU.UINSU.16</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">95%</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">96,8%</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm text-success tabular-nums">101,9%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><a href="#bukti-3" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline whitespace-nowrap">Buka Drive</a></td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Di Atas Ekspektasi</span></td>
+                </tr>
+
+                <tr class="realisasi-row hover:bg-surface-container-low/60">
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-start gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-success-container text-success flex items-center justify-center font-mono text-mono-sm shrink-0">21</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Digitalisasi arsip SPJ &amp; verifikasi berkas pencairan</p>
+                        <p class="font-mono text-mono-sm text-success">IKU.UINSU.21</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">4 Triwulan</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">4 Triwulan</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                        <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm text-success tabular-nums">100%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5"><a href="#bukti-4" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline whitespace-nowrap">Buka Drive</a></td>
+                  <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Sesuai Ekspektasi</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page: penilaian-skp -->
+      <section id="page-penilaian-skp" data-page="penilaian-skp" hidden class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Penilaian SKP</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Evaluasi &amp; Penilaian SKP Pegawai</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Hasil evaluasi kinerja tahunan, predikat capaian organisasi, dan umpan balik Pejabat Penilai Kinerja.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+            <span>Diverifikasi Pejabat Penilai</span>
+          </span>
+        </div>
+
+        <!-- DropX Hero Banner (from image-65d6e2) -->
+        <section class="rounded-xl bg-primary text-on-primary p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-on-primary/15 text-on-primary font-label text-label-sm">PREDIKAT KINERJA AKHIR</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">30 Desember 2026</span>
+            </div>
+            <h2 class="font-headline text-display-lg-mobile text-on-primary">SANGAT BAIK</h2>
+            <p class="font-body text-body-md text-on-primary">Capaian Indikator Kinerja Individu 4 dari 4 RHK terpenuhi dengan nilai akhir 98,5 / 100.</p>
+          </div>
+          <div class="bg-on-primary/10 border border-on-primary/20 rounded-xl px-5 py-4 flex flex-col items-start md:items-end shrink-0">
+            <span class="font-label text-label-sm text-on-primary uppercase">Rata-Rata Capaian</span>
+            <p class="font-headline text-display-lg-mobile text-on-primary tabular-nums">98,5%</p>
+            <span class="font-body text-body-sm text-on-primary">Periode Penilaian 2026</span>
+          </div>
+        </section>
+
+        <!-- 4-Column Metadata Strip (from image-65d6e2) -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Pegawai Dinilai</span>
+            <p class="font-title text-title-md text-on-surface">Ahmad Fauzi Nasution, S.E., M.Si.</p>
+            <p class="font-mono text-mono-sm text-primary tabular-nums">198403122009121004 • III/d</p>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Pejabat Penilai</span>
+            <p class="font-title text-title-md text-on-surface">Dr. H. Khairuddin Lubis, M.A.</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Kepala Biro AUPK • IV/c</p>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Rating Hasil Kerja</span>
+            <p class="font-title text-title-md text-on-surface">Di Atas Ekspektasi</p>
+            <span class="inline-block w-fit px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Melampaui Target</span>
+          </div>
+          <div class="p-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Rating Perilaku Kerja</span>
+            <p class="font-title text-title-md text-on-surface">Sesuai Ekspektasi</p>
+            <span class="inline-block w-fit px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">BerAKHLAK Terpenuhi</span>
+          </div>
+        </section>
+
+        <!-- RHK Table (Full Width) + Linimasa & Catatan (2 Columns) -->
+        <section class="flex flex-col gap-6">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <h2 class="font-headline text-title-lg text-on-surface text-balance">Rincian Penilaian Rencana Hasil Kerja (4 RHK)</h2>
+              <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums whitespace-nowrap">Skor Akhir: 98,5 / 100</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant">
+                    <th scope="col" class="px-3.5 py-3 font-label text-label-sm text-on-surface-variant uppercase">RHK &amp; Kode IKU</th>
+                    <th scope="col" class="px-3.5 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap">Target / Realisasi</th>
+                    <th scope="col" class="px-3.5 py-3 font-label text-label-sm text-on-surface-variant uppercase min-w-[116px]">Capaian</th>
+                    <th scope="col" class="px-3.5 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap">Umpan Balik</th>
+                  </tr>
+                </thead>
+                <tbody id="penilaian-tbody" class="divide-y divide-outline-variant">
+                  <tr class="penilaian-row hover:bg-surface-container-low/60">
+                    <td class="px-3.5 py-3.5">
+                      <div class="flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-primary-container text-primary flex items-center justify-center font-mono text-mono-sm shrink-0">34</span>
+                        <div>
+                          <p class="font-title text-title-md text-on-surface">Laporan rekonsiliasi keuangan BLU bulanan tepat waktu</p>
+                          <p class="font-mono text-mono-sm text-primary mt-0.5">IKU.UINSU.34</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3.5 font-mono text-mono-sm tabular-nums whitespace-nowrap">
+                      <p class="text-on-surface">12 Laporan</p>
+                      <p class="text-on-surface-variant">Target: 12</p>
+                    </td>
+                    <td class="px-3.5 py-3.5">
+                      <div class="flex items-center gap-2">
+                        <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                          <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                        </div>
+                        <span class="font-mono text-mono-sm text-success tabular-nums">100%</span>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Sesuai Ekspektasi</span></td>
+                  </tr>
+
+                  <tr class="penilaian-row hover:bg-surface-container-low/60">
+                    <td class="px-3.5 py-3.5">
+                      <div class="flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-secondary-container text-secondary flex items-center justify-center font-mono text-mono-sm shrink-0">15</span>
+                        <div>
+                          <p class="font-title text-title-md text-on-surface">Kesesuaian laporan pertanggungjawaban dengan standar akuntansi BLU</p>
+                          <p class="font-mono text-mono-sm text-secondary mt-0.5">IKU.UINSU.15</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3.5 font-mono text-mono-sm tabular-nums whitespace-nowrap">
+                      <p class="text-on-surface">98,5%</p>
+                      <p class="text-on-surface-variant">Target: 100%</p>
+                    </td>
+                    <td class="px-3.5 py-3.5">
+                      <div class="flex items-center gap-2">
+                        <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                          <div class="h-full bg-primary rounded-full" style="width: 98.5%"></div>
+                        </div>
+                        <span class="font-mono text-mono-sm text-on-surface tabular-nums">98,5%</span>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Di Atas Ekspektasi</span></td>
+                  </tr>
+
+                  <tr class="penilaian-row hover:bg-surface-container-low/60">
+                    <td class="px-3.5 py-3.5">
+                      <div class="flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-tertiary-container text-tertiary flex items-center justify-center font-mono text-mono-sm shrink-0">16</span>
+                        <div>
+                          <p class="font-title text-title-md text-on-surface">Penyusunan dokumen revisi DIPA dan monitoring penyerapan anggaran unit</p>
+                          <p class="font-mono text-mono-sm text-tertiary mt-0.5">IKU.UINSU.16</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3.5 font-mono text-mono-sm tabular-nums whitespace-nowrap">
+                      <p class="text-on-surface">96,8%</p>
+                      <p class="text-on-surface-variant">Target: 95%</p>
+                    </td>
+                    <td class="px-3.5 py-3.5">
+                      <div class="flex items-center gap-2">
+                        <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                          <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                        </div>
+                        <span class="font-mono text-mono-sm text-success tabular-nums">101,9%</span>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Di Atas Ekspektasi</span></td>
+                  </tr>
+
+                  <tr class="penilaian-row hover:bg-surface-container-low/60">
+                    <td class="px-3.5 py-3.5">
+                      <div class="flex items-start gap-3">
+                        <span class="w-9 h-9 rounded-lg bg-success-container text-success flex items-center justify-center font-mono text-mono-sm shrink-0">21</span>
+                        <div>
+                          <p class="font-title text-title-md text-on-surface">Digitalisasi arsip SPJ dan verifikasi berkas pencairan keuangan</p>
+                          <p class="font-mono text-mono-sm text-success mt-0.5">IKU.UINSU.21</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3.5 font-mono text-mono-sm tabular-nums whitespace-nowrap">
+                      <p class="text-on-surface">4 Triwulan</p>
+                      <p class="text-on-surface-variant">Target: 4</p>
+                    </td>
+                    <td class="px-3.5 py-3.5">
+                      <div class="flex items-center gap-2">
+                        <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                          <div class="h-full bg-success rounded-full" style="width: 100%"></div>
+                        </div>
+                        <span class="font-mono text-mono-sm text-success tabular-nums">100%</span>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Sesuai Ekspektasi</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <!-- Linimasa Evaluasi Timeline (from image-65d6e2) -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-4">
+              <h2 class="font-headline text-title-lg text-on-surface">Linimasa Evaluasi SKP</h2>
+              <ol class="flex flex-col gap-4 border-l-2 border-outline-variant ml-2.5 pl-4">
+                <li class="relative">
+                  <span class="w-3 h-3 rounded-full bg-success absolute -left-[23px] top-1 ring-4 ring-surface-container-lowest" aria-hidden="true"></span>
+                  <p class="font-title text-title-md text-on-surface">Penetapan Predikat Sangat Baik</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">30 Des 2026 • Dr. H. Khairuddin Lubis</p>
+                </li>
+                <li class="relative">
+                  <span class="w-3 h-3 rounded-full bg-primary absolute -left-[23px] top-1 ring-4 ring-surface-container-lowest" aria-hidden="true"></span>
+                  <p class="font-title text-title-md text-on-surface">Verifikasi Bukti Dukung Akhir</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">28 Des 2026 • 4/4 Tautan Valid</p>
+                </li>
+                <li class="relative">
+                  <span class="w-3 h-3 rounded-full bg-secondary absolute -left-[23px] top-1 ring-4 ring-surface-container-lowest" aria-hidden="true"></span>
+                  <p class="font-title text-title-md text-on-surface">Pelaporan Realisasi Tahunan</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">22 Des 2026 • Ahmad Fauzi Nasution</p>
+                </li>
+                <li class="relative">
+                  <span class="w-3 h-3 rounded-full bg-outline absolute -left-[23px] top-1 ring-4 ring-surface-container-lowest" aria-hidden="true"></span>
+                  <p class="font-title text-title-md text-on-surface">Persetujuan Kontrak SKP 2026</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">12 Jan 2026 • Definitif</p>
+                </li>
+              </ol>
+            </article>
+
+            <!-- Catatan Evaluasi Perilaku -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-2.5">
+              <h2 class="font-headline text-title-lg text-on-surface">Catatan Pejabat Penilai</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Pegawai menunjukkan ketelitian tinggi dalam rekonsiliasi laporan keuangan BLU dan proaktif dalam percepatan penyerapan anggaran DIPA. Direkomendasikan untuk menjadi koordinator pendampingan tata kelola SPJ digital di lingkungan Biro AUPK pada tahun anggaran berikutnya.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page: katalog-pekerjaan-iku -->
+      <section id="page-katalog-pekerjaan-iku" data-page="katalog-pekerjaan-iku" hidden class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Katalog Pekerjaan IKU</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Katalog Pekerjaan IKU &amp; Pemetaan PIC</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Distribusi berjenjang Indikator Kinerja Utama dari pimpinan universitas (PIC 1) hingga pelaksana operasional (PIC 3).</p>
+          </div>
+        </div>
+
+        <!-- 3 Vibrant PIC Summary Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <article class="rounded-xl bg-primary text-on-primary p-5 flex flex-col justify-between gap-2">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">PIC 1 • Pengarah</span>
+            <h2 class="font-headline text-title-lg text-on-primary">Rektor &amp; Wakil Rektor</h2>
+            <p class="font-body text-body-sm text-on-primary">Penanggung jawab kontrak kinerja tingkat universitas (Perkin Kemenag &amp; BLU).</p>
+          </article>
+          <article class="rounded-xl bg-secondary text-on-secondary p-5 flex flex-col justify-between gap-2">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">PIC 2 • Koordinator</span>
+            <h2 class="font-headline text-title-lg text-on-secondary">Kepala Biro / Dekan / Lembaga</h2>
+            <p class="font-body text-body-sm text-on-secondary">Pengampu RHK unit kerja serta verifikator capaian triwulanan satuan kerja.</p>
+          </article>
+          <article class="rounded-xl bg-success text-on-success p-5 flex flex-col justify-between gap-2">
+            <span class="w-fit px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">PIC 3 • Pelaksana</span>
+            <h2 class="font-headline text-title-lg text-on-success">Dosen &amp; Tenaga Kependidikan</h2>
+            <p class="font-body text-body-sm text-on-success">Pelaksana kegiatan operasional dan pengunggah bukti dukung langsung ke SKP/IKI.</p>
+          </article>
+        </section>
+
+        <!-- Count-Badge Filter Tabs & Unit Selector (from image-3d52dd) -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Sumber Kontrak">
+            <button type="button" data-sumber="all" class="sumber-tab px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">Semua Katalog (6)</button>
+            <button type="button" data-sumber="Perkin Kemenag" class="sumber-tab px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md tabular-nums">Perkin Kemenag (3)</button>
+            <button type="button" data-sumber="Kontrak Kinerja BLU" class="sumber-tab px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md tabular-nums">Kontrak BLU (2)</button>
+            <button type="button" data-sumber="Kontrak Institusional" class="sumber-tab px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md tabular-nums">Institusional (1)</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="filter-unit" class="font-label text-label-sm text-on-surface-variant uppercase">Unit:</label>
+            <select id="filter-unit" class="rounded border border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+              <option value="all">Semua Unit Kerja</option>
+              <option value="Biro AUPK">Biro AUPK</option>
+              <option value="Fakultas &amp; Prodi">Fakultas &amp; Prodi</option>
+              <option value="LP2M &amp; LPM">LP2M &amp; LPM</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- 3-Column Card Grid with Colored Code Squares & PIC Avatar Stack (from image-3d52dd) -->
+        <section id="katalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <article class="iku-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4" data-sumber="Perkin Kemenag" data-unit="Fakultas &amp; Prodi">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center font-mono text-title-md shrink-0">01</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Perkin Kemenag</span>
+              </div>
+              <div>
+                <p class="font-mono text-mono-sm text-primary">IKU.UINSU.01 • Target: 85%</p>
+                <h2 class="font-headline text-title-lg text-on-surface mt-0.5">Lulusan PTKI Bersertifikat Kompetensi</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Uji kompetensi LSP, sertifikasi profesi, dan pelatihan keahlian program studi.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low text-body-sm text-on-surface-variant">
+                <strong class="text-on-surface">Formula:</strong> (Lulusan bersertifikat / Total lulusan) × 100% • SIAKAD &amp; LSP
+              </div>
+            </div>
+            <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <div class="flex items-center -space-x-2" title="PIC 1: WR I • PIC 2: Dekan • PIC 3: Kaprodi">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">W1</span>
+                <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">DK</span>
+                <span class="w-7 h-7 rounded-full bg-success text-on-success border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">KP</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">IKI Dosen</span>
+            </div>
+          </article>
+
+          <article class="iku-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4" data-sumber="Perkin Kemenag" data-unit="Fakultas &amp; Prodi">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-mono text-title-md shrink-0">04</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Perkin Kemenag</span>
+              </div>
+              <div>
+                <p class="font-mono text-mono-sm text-secondary">IKU.UINSU.04 • Target: 65%</p>
+                <h2 class="font-headline text-title-lg text-on-surface mt-0.5">Program Studi Terakreditasi Unggul</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Pendampingan taskforce akreditasi BAN-PT / LAM dan audit mutu internal LPM.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low text-body-sm text-on-surface-variant">
+                <strong class="text-on-surface">Formula:</strong> (Prodi Unggul / Total Prodi) × 100% • PDDIKTI &amp; LPM
+              </div>
+            </div>
+            <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <div class="flex items-center -space-x-2" title="PIC 1: WR I • PIC 2: LPM • PIC 3: Dekan">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">W1</span>
+                <span class="w-7 h-7 rounded-full bg-tertiary text-on-tertiary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">LP</span>
+                <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">DK</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">IKI Dosen</span>
+            </div>
+          </article>
+
+          <article class="iku-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4" data-sumber="Kontrak Institusional" data-unit="LP2M &amp; LPM">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center font-mono text-title-md shrink-0">29</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Institusional</span>
+              </div>
+              <div>
+                <p class="font-mono text-mono-sm text-tertiary">IKU.UINSU.29 • Target: 420 Artikel</p>
+                <h2 class="font-headline text-title-lg text-on-surface mt-0.5">Publikasi Ilmiah Jurnal Bereputasi</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Pendampingan penulisan artikel Scopus/WoS dan insentif publikasi LP2M.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low text-body-sm text-on-surface-variant">
+                <strong class="text-on-surface">Formula:</strong> Kumulatif artikel terverifikasi SINTA/Scopus • SISTER
+              </div>
+            </div>
+            <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <div class="flex items-center -space-x-2" title="PIC 1: WR I • PIC 2: Ketua LP2M • PIC 3: Dosen Peneliti">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">W1</span>
+                <span class="w-7 h-7 rounded-full bg-tertiary text-on-tertiary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">LM</span>
+                <span class="w-7 h-7 rounded-full bg-success text-on-success border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">DP</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">IKI Dosen</span>
+            </div>
+          </article>
+
+          <article class="iku-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4" data-sumber="Kontrak Kinerja BLU" data-unit="Biro AUPK">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-lg bg-success text-on-success flex items-center justify-center font-mono text-title-md shrink-0">34</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kontrak BLU</span>
+              </div>
+              <div>
+                <p class="font-mono text-mono-sm text-success">IKU.UINSU.34 • Target: 95%</p>
+                <h2 class="font-headline text-title-lg text-on-surface mt-0.5">Perencanaan Anggaran &amp; Penyerapan DIPA</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Penyusunan dokumen revisi DIPA/BLU dan monitoring realisasi anggaran unit.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low text-body-sm text-on-surface-variant">
+                <strong class="text-on-surface">Formula:</strong> (Realisasi anggaran / Pagu efektif DIPA) × 100% • OM-SPAN
+              </div>
+            </div>
+            <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <div class="flex items-center -space-x-2" title="PIC 1: WR II • PIC 2: Karo AUPK • PIC 3: Ahmad Fauzi &amp; Siti">
+                <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">W2</span>
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">KL</span>
+                <span class="w-7 h-7 rounded-full bg-success text-on-success border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">AF</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">IKI Tendik</span>
+            </div>
+          </article>
+
+          <article class="iku-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4" data-sumber="Kontrak Kinerja BLU" data-unit="Biro AUPK">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center font-mono text-title-md shrink-0">15</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kontrak BLU</span>
+              </div>
+              <div>
+                <p class="font-mono text-mono-sm text-primary">IKU.UINSU.15 • Target: 48%</p>
+                <h2 class="font-headline text-title-lg text-on-surface mt-0.5">Kemandirian Fiskal PNBP BLU</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Optimalisasi pendapatan layanan BLU dan rekonsiliasi akuntansi standar BLU.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low text-body-sm text-on-surface-variant">
+                <strong class="text-on-surface">Formula:</strong> (Pendapatan PNBP BLU / Belanja Operasional) × 100% • SAKTI
+              </div>
+            </div>
+            <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <div class="flex items-center -space-x-2" title="PIC 1: WR II • PIC 2: Karo AUPK • PIC 3: Bendahara &amp; Analis">
+                <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">W2</span>
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">KL</span>
+                <span class="w-7 h-7 rounded-full bg-success text-on-success border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">AF</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">IKI Tendik</span>
+            </div>
+          </article>
+
+          <article class="iku-card bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4" data-sumber="Perkin Kemenag" data-unit="LP2M &amp; LPM">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-mono text-title-md shrink-0">40</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Perkin Kemenag</span>
+              </div>
+              <div>
+                <p class="font-mono text-mono-sm text-secondary">IKU.UINSU.40 • Target: 90%</p>
+                <h2 class="font-headline text-title-lg text-on-surface mt-0.5">Indeks Kepuasan Layanan &amp; Zona Integritas</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Survei kepuasan layanan sivitas akademika dan audit mutu internal LPM.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low text-body-sm text-on-surface-variant">
+                <strong class="text-on-surface">Formula:</strong> (Skor responden / Skor maksimal) × 100% • AMI LPM
+              </div>
+            </div>
+            <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <div class="flex items-center -space-x-2" title="PIC 1: WR I • PIC 2: Ketua LPM • PIC 3: Tim Auditor">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">W1</span>
+                <span class="w-7 h-7 rounded-full bg-tertiary text-on-tertiary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">LP</span>
+                <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary border-2 border-surface-container-lowest flex items-center justify-center font-label text-label-sm">AM</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Dosen &amp; Tendik</span>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <!-- Page: daftar-iki-dosen -->
+      <section id="page-daftar-iki-dosen" data-page="daftar-iki-dosen" hidden class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Daftar IKI Dosen</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Struktur Indikator Kinerja Individu (IKI) Dosen</h1>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">Pemetaan 5 klaster IKI Dosen BLU UIN Sumatera Utara Medan beserta 40 kode IKU institusional (IKU.UINSU.01–40) dan plafon bobot maksimal 150%.</p>
+          </div>
+        </div>
+
+        <!-- 4 Vibrant DropX KPI Cards (from image-c06e2a) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="rounded-xl bg-primary text-on-primary p-5 flex flex-col justify-between gap-3">
+            <span class="font-label text-label-md text-on-primary">Plafon Skor Maksimal</span>
+            <div>
+              <p class="font-headline text-display-lg-mobile text-on-primary tabular-nums">150%</p>
+              <p class="font-body text-body-sm text-on-primary">Predikat Istimewa</p>
+            </div>
+          </article>
+          <article class="rounded-xl bg-secondary text-on-secondary p-5 flex flex-col justify-between gap-3">
+            <span class="font-label text-label-md text-on-secondary">Klaster &amp; Sub-IKI</span>
+            <div>
+              <p class="font-headline text-display-lg-mobile text-on-secondary tabular-nums">5 / 8</p>
+              <p class="font-body text-body-sm text-on-secondary">Klaster / Komponen</p>
+            </div>
+          </article>
+          <article class="rounded-xl bg-success text-on-success p-5 flex flex-col justify-between gap-3">
+            <span class="font-label text-label-md text-on-success">Cakupan Kode IKU</span>
+            <div>
+              <p class="font-headline text-display-lg-mobile text-on-success tabular-nums">40</p>
+              <p class="font-mono text-mono-sm text-on-success">IKU.UINSU.01–40</p>
+            </div>
+          </article>
+          <article class="rounded-xl bg-tertiary text-on-tertiary p-5 flex flex-col justify-between gap-3">
+            <span class="font-label text-label-md text-on-tertiary">Ekosistem Bukti Digital</span>
+            <div>
+              <p class="font-headline text-title-lg text-on-tertiary">SISTER • SIAKAD • SINTA</p>
+              <p class="font-body text-body-sm text-on-tertiary mt-0.5">Scopus, Litapdimas &amp; LP2M</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Rich Data Table with Cluster Filter Chips & Inline Bobot Progress Bars (from image-c06e2a) -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div role="group" aria-label="Filter Klaster IKI" class="flex flex-wrap items-center gap-2">
+              <button type="button" data-cluster="all" class="cluster-filter px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">Semua Klaster (5)</button>
+              <button type="button" data-cluster="IKI-1" class="cluster-filter px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">IKI-1</button>
+              <button type="button" data-cluster="IKI-2" class="cluster-filter px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">IKI-2A/2B</button>
+              <button type="button" data-cluster="IKI-3" class="cluster-filter px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">IKI-3A/3B</button>
+              <button type="button" data-cluster="IKI-4" class="cluster-filter px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">IKI-4A/4B</button>
+              <button type="button" data-cluster="IKI-5" class="cluster-filter px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">IKI-5</button>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant">Total Plafon: 150%</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase min-w-[240px]">Klaster &amp; Komponen IKI</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Sifat</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase min-w-[250px]">Kriteria Penilaian</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Pemetaan IKU &amp; Bukti</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase min-w-[140px]">Bobot</th>
+                </tr>
+              </thead>
+              <tbody id="iki-dosen-tbody" class="divide-y divide-outline-variant">
+                <tr data-cluster-row="IKI-1" class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center font-mono text-mono-sm shrink-0">IKI-1</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Capaian SKP &amp; Kepatuhan BKD</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">Tata Kelola &amp; SDM</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Mandatori</span></td>
+                  <td class="px-4 py-4 align-top font-body text-body-sm text-on-surface-variant">Pemenuhan BKD minimal 12–16 SKS per semester (status Memenuhi), capaian SKP tahunan minimal Baik, dan ketepatan pelaporan.</td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface inline-block mb-1.5 whitespace-nowrap">IKU.UINSU.01–06</span>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">SISTER</span>
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">SIAKAD</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 83%"></div></div>
+                      <span class="font-mono text-mono-sm text-primary tabular-nums">25%</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-cluster-row="IKI-2" class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-lg bg-secondary-container text-secondary flex items-center justify-center font-mono text-mono-sm shrink-0">2A</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Inovasi Pembelajaran OBE Wahdatul &#39;Ulum</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">Mutu Pembelajaran</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Inovasi</span></td>
+                  <td class="px-4 py-4 align-top font-body text-body-sm text-on-surface-variant">Penyusunan RPS berbasis Outcome-Based Education (OBE), Case Method / Team-Based Project, serta bahan ajar digital.</td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface inline-block mb-1.5 whitespace-nowrap">IKU.UINSU.07–12</span>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">SIAKAD</span>
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">SISTER</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width: 50%"></div></div>
+                      <span class="font-mono text-mono-sm text-secondary tabular-nums">15%</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-cluster-row="IKI-2" class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-lg bg-secondary-container text-secondary flex items-center justify-center font-mono text-mono-sm shrink-0">2B</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Pembimbingan Prestasi &amp; MBKM</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">Lulusan &amp; MBKM</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Dampak</span></td>
+                  <td class="px-4 py-4 align-top font-body text-body-sm text-on-surface-variant">Pembimbingan mahasiswa peraih prestasi kompetisi nasional/internasional, magang MBKM berdampak, serta tugas akhir tepat waktu.</td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface inline-block mb-1.5 whitespace-nowrap">IKU.UINSU.13–17</span>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">SIAKAD</span>
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">SISTER</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width: 50%"></div></div>
+                      <span class="font-mono text-mono-sm text-secondary tabular-nums">15%</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-cluster-row="IKI-3" class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-lg bg-tertiary-container text-tertiary flex items-center justify-center font-mono text-mono-sm shrink-0">3A</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Publikasi Bereputasi SINTA / Scopus</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">Riset &amp; Publikasi</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Non-BKD</span></td>
+                  <td class="px-4 py-4 align-top font-body text-body-sm text-on-surface-variant">Artikel ilmiah terindeks Scopus/WoS (Q1–Q4) atau SINTA 1–3 sesuai jenjang Jafung di luar klaim SKS BKD wajib.</td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface inline-block mb-1.5 whitespace-nowrap">IKU.UINSU.18–24</span>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="px-2 py-0.5 rounded bg-tertiary-container text-tertiary font-label text-label-sm">SINTA</span>
+                      <span class="px-2 py-0.5 rounded bg-tertiary-container text-tertiary font-label text-label-sm">Scopus</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-tertiary rounded-full" style="width: 100%"></div></div>
+                      <span class="font-mono text-mono-sm text-tertiary tabular-nums">30%</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-cluster-row="IKI-3" class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-lg bg-tertiary-container text-tertiary flex items-center justify-center font-mono text-mono-sm shrink-0">3B</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Sitasi &amp; Buku Referensi / Monograf</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">Sitasi &amp; Karya</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Akademik</span></td>
+                  <td class="px-4 py-4 align-top font-body text-body-sm text-on-surface-variant">Pertambahan sitasi Scopus/Google Scholar terverifikasi serta penerbitan buku referensi/monograf ber-ISBN.</td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface inline-block mb-1.5 whitespace-nowrap">IKU.UINSU.25–28</span>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="px-2 py-0.5 rounded bg-tertiary-container text-tertiary font-label text-label-sm">SINTA</span>
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">SISTER</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-tertiary rounded-full" style="width: 50%"></div></div>
+                      <span class="font-mono text-mono-sm text-tertiary tabular-nums">15%</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-cluster-row="IKI-4" class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-lg bg-success-container text-success flex items-center justify-center font-mono text-mono-sm shrink-0">4A</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">PkM Berbasis Madrasah / Pesantren</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">PkM &amp; Moderasi</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">Tematik</span></td>
+                  <td class="px-4 py-4 align-top font-body text-body-sm text-on-surface-variant">Program pengabdian berbasis riset (PAR/ABCD) pada madrasah, pesantren, atau desa binaan dengan luaran terukur.</td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface inline-block mb-1.5 whitespace-nowrap">IKU.UINSU.29–32</span>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="px-2 py-0.5 rounded bg-success-container text-success font-label text-label-sm">Litapdimas</span>
+                      <span class="px-2 py-0.5 rounded bg-success-container text-success font-label text-label-sm">LP2M</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 50%"></div></div>
+                      <span class="font-mono text-mono-sm text-success tabular-nums">15%</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-cluster-row="IKI-4" class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-lg bg-success-container text-success flex items-center justify-center font-mono text-mono-sm shrink-0">4B</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Diseminasi, HKI / Paten &amp; Hilirisasi</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">HKI &amp; Produk</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Hilirisasi</span></td>
+                  <td class="px-4 py-4 align-top font-body text-body-sm text-on-surface-variant">Perolehan Hak Kekayaan Intelektual (HKI), paten sederhana, atau teknologi tepat guna yang dihilirisasi ke industri.</td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface inline-block mb-1.5 whitespace-nowrap">IKU.UINSU.33–35</span>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="px-2 py-0.5 rounded bg-success-container text-success font-label text-label-sm">LP2M</span>
+                      <span class="px-2 py-0.5 rounded bg-tertiary-container text-tertiary font-label text-label-sm">SINTA</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-success rounded-full" style="width: 50%"></div></div>
+                      <span class="font-mono text-mono-sm text-success tabular-nums">15%</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-cluster-row="IKI-5" class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-start gap-3">
+                      <span class="w-10 h-10 rounded-lg bg-primary-container text-primary flex items-center justify-center font-mono text-mono-sm shrink-0">IKI-5</span>
+                      <div>
+                        <p class="font-title text-title-md text-on-surface">Reputasi Global, Taskforce &amp; PKS Aktif</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">Reputasi &amp; Kemitraan</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Strategis</span></td>
+                  <td class="px-4 py-4 align-top font-body text-body-sm text-on-surface-variant">Keterlibatan tim taskforce akreditasi Unggul/Internasional, inisiasi PKS aktif, visiting scholar, atau reviewer jurnal internasional.</td>
+                  <td class="px-4 py-4 align-top">
+                    <span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface inline-block mb-1.5 whitespace-nowrap">IKU.UINSU.36–40</span>
+                    <div class="flex flex-wrap gap-1">
+                      <span class="px-2 py-0.5 rounded bg-primary-container text-primary font-label text-label-sm">SISTER</span>
+                      <span class="px-2 py-0.5 rounded bg-success-container text-success font-label text-label-sm">LP2M</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-4 align-top">
+                    <div class="flex items-center gap-2">
+                      <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 66%"></div></div>
+                      <span class="font-mono text-mono-sm text-primary tabular-nums">20%</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-primary-container/60 border-t border-outline-variant">
+                  <td colspan="4" class="px-4 py-3 text-right font-title text-title-md text-on-primary-container">Total Akumulasi Bobot Maksimal IKI Dosen (IKI-1 s.d. IKI-5)</td>
+                  <td class="px-4 py-3 font-headline text-headline-md text-primary tabular-nums">150%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Page: lampiran-40-iku -->
+      <section id="page-lampiran-40-iku" data-page="lampiran-40-iku" hidden class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+              <a href="#dashboard" class="hover:text-primary">Dashboard</a>
+              <span>&gt;</span>
+              <span class="text-on-surface font-medium">Lampiran 40 IKU</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Lampiran I — Daftar 40 Indikator Kinerja Utama (IKU) UIN SU Medan</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Klik baris indikator untuk melihat rincian sasaran induk KONKIN, satuan, dan penanggung jawab.</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">SK Rektor 2026–2029</span>
+        </div>
+
+        <!-- Count Filter Chips + Rich Table (from image-648c72 & image-c06e2a) -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Kelompok Indikator">
+              <button type="button" data-group="all" aria-pressed="true" class="group-chip px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors tabular-nums">Semua (40)</button>
+              <button type="button" data-group="Perkin Kemenag" aria-pressed="false" class="group-chip px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">Perkin Kemenag</button>
+              <button type="button" data-group="Kontrak Kinerja BLU" aria-pressed="false" class="group-chip px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">Kontrak Kinerja BLU</button>
+              <button type="button" data-group="Kontrak Institusional" aria-pressed="false" class="group-chip px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors">Kontrak Institusional</button>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant">Klik baris untuk detail KONKIN</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap">Kode IKU</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase whitespace-nowrap">Kelompok</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Sasaran Induk KONKIN</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase">Indikator Sasaran Program</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm text-on-surface-variant uppercase text-right whitespace-nowrap">Target 2029</th>
+                </tr>
+              </thead>
+              <tbody id="iku-table-body" class="divide-y divide-outline-variant">
+                <tr class="iku-row hover:bg-primary-container/25 cursor-pointer transition-colors" data-group="Perkin Kemenag" data-code="IKU.UINSU.01" data-title="Persentase Lulusan PTKI yang Bersertifikat Kompetensi / Profesi" data-konkin="Meningkatnya kualitas lulusan PTKI yang berdaya saing global" data-satuan="%" data-target="85,0%" data-pic="WR I / Dekan Fakultas / LPM">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-success-container text-success flex items-center justify-center font-mono text-mono-sm shrink-0">01</span>
+                      <span class="font-mono text-mono-md text-primary">IKU.UINSU.01</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Perkin Kemenag</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Meningkatnya kualitas lulusan PTKI berdaya saing</td>
+                  <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Persentase Lulusan Bersertifikat Kompetensi / Profesi</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-mono text-mono-md text-primary whitespace-nowrap">85,0%</td>
+                </tr>
+
+                <tr class="iku-row hover:bg-primary-container/25 cursor-pointer transition-colors" data-group="Perkin Kemenag" data-code="IKU.UINSU.04" data-title="Persentase Program Studi Terakreditasi Unggul / Internasional" data-konkin="Meningkatnya mutu tata kelola dan akreditasi kelembagaan" data-satuan="%" data-target="65,0%" data-pic="WR I / LPM / Dekan">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-success-container text-success flex items-center justify-center font-mono text-mono-sm shrink-0">04</span>
+                      <span class="font-mono text-mono-md text-primary">IKU.UINSU.04</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Perkin Kemenag</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Meningkatnya mutu tata kelola dan akreditasi</td>
+                  <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Persentase Program Studi Terakreditasi Unggul</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-mono text-mono-md text-primary whitespace-nowrap">65,0%</td>
+                </tr>
+
+                <tr class="iku-row hover:bg-primary-container/25 cursor-pointer transition-colors" data-group="Kontrak Kinerja BLU" data-code="IKU.UINSU.15" data-title="Rasio Pendapatan PNBP BLU terhadap Biaya Operasional" data-konkin="Optimalisasi kemandirian fiskal Badan Layanan Umum" data-satuan="%" data-target="48,0%" data-pic="WR II / Biro AUPK / SPI">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-primary-container text-primary flex items-center justify-center font-mono text-mono-sm shrink-0">15</span>
+                      <span class="font-mono text-mono-md text-primary">IKU.UINSU.15</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kontrak Kinerja BLU</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Optimalisasi kemandirian fiskal BLU</td>
+                  <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Rasio Pendapatan PNBP BLU terhadap Belanja Operasional</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-mono text-mono-md text-primary whitespace-nowrap">48,0%</td>
+                </tr>
+
+                <tr class="iku-row hover:bg-primary-container/25 cursor-pointer transition-colors" data-group="Kontrak Kinerja BLU" data-code="IKU.UINSU.21" data-title="Indeks Kepuasan Layanan Akademik &amp; Administrasi BLU" data-konkin="Meningkatnya kualitas layanan publik berbasis digital" data-satuan="Skala 4" data-target="3,85" data-pic="WR II / PTIPD / LPM">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-secondary-container text-secondary flex items-center justify-center font-mono text-mono-sm shrink-0">21</span>
+                      <span class="font-mono text-mono-md text-secondary">IKU.UINSU.21</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kontrak Kinerja BLU</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Meningkatnya kualitas layanan publik digital</td>
+                  <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Indeks Kepuasan Layanan Akademik &amp; BLU</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-mono text-mono-md text-secondary whitespace-nowrap">3,85</td>
+                </tr>
+
+                <tr class="iku-row hover:bg-primary-container/25 cursor-pointer transition-colors" data-group="Kontrak Institusional" data-code="IKU.UINSU.29" data-title="Jumlah Publikasi Ilmiah Dosen pada Jurnal Bereputasi Internasional" data-konkin="Penguatan riset unggulan dan rekognisi internasional" data-satuan="Artikel" data-target="420" data-pic="WR I / LP2M / Dekan">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-tertiary-container text-tertiary flex items-center justify-center font-mono text-mono-sm shrink-0">29</span>
+                      <span class="font-mono text-mono-md text-tertiary">IKU.UINSU.29</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Kontrak Institusional</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Penguatan riset dan rekognisi internasional</td>
+                  <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Jumlah Publikasi Dosen di Jurnal Bereputasi (Scopus/WoS)</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-mono text-mono-md text-tertiary whitespace-nowrap">420</td>
+                </tr>
+
+                <tr class="iku-row hover:bg-primary-container/25 cursor-pointer transition-colors" data-group="Kontrak Institusional" data-code="IKU.UINSU.40" data-title="Jumlah Kemitraan Aktif Luar Negeri &amp; Industri" data-konkin="Perluasan jejaring kerjasama strategis global" data-satuan="Mitra" data-target="85" data-pic="WR IV / Pusat Kerjasama">
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-lg bg-tertiary-container text-tertiary flex items-center justify-center font-mono text-mono-sm shrink-0">40</span>
+                      <span class="font-mono text-mono-md text-tertiary">IKU.UINSU.40</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Kontrak Institusional</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-variant">Perluasan jejaring kerjasama strategis global</td>
+                  <td class="px-4 py-3.5 font-title text-title-md text-on-surface">Jumlah Kemitraan Aktif Luar Negeri &amp; Dunia Usaha</td>
+                  <td class="px-4 py-3.5 text-right tabular-nums font-mono text-mono-md text-tertiary whitespace-nowrap">85</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="px-6 py-3 bg-surface-container-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-2 font-body text-body-sm text-on-surface-variant">
+            <span>Menampilkan 6 contoh representatif dari 40 IKU UIN SU Medan (IKU.UINSU.01–40)</span>
+            <span class="font-mono text-mono-sm">Renstra 2026–2029</span>
+          </div>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <!-- Slide-Over Detail Drawer (Lampiran 40 IKU) -->
+  <aside id="iku-drawer" hidden class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface-container-lowest border-l border-outline-variant p-6 flex flex-col justify-between gap-6 overflow-y-auto shadow-xl" aria-label="Panel Detail IKU">
+    <div class="flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-outline-variant">
+        <div>
+          <span id="drawer-code" class="font-mono text-mono-md text-primary">IKU.UINSU.01</span>
+          <h2 id="drawer-title" class="font-headline text-title-lg text-on-surface mt-1">Persentase Lulusan Bersertifikat Kompetensi / Profesi</h2>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Tutup panel detail" class="w-8 h-8 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="drawer-group" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-success-container text-on-success-container">Perkin Kemenag</span>
+        <span id="drawer-satuan" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant">Satuan: %</span>
+      </div>
+
+      <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase">Sasaran / Indikator Induk KONKIN</span>
+        <p id="drawer-konkin" class="font-body text-body-md text-on-surface">Meningkatnya kualitas lulusan PTKI yang berdaya saing global</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Target Akhir 2029</span>
+          <p id="drawer-target" class="font-headline text-headline-lg text-primary tabular-nums mt-1">85,0%</p>
+        </div>
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase">Penanggung Jawab</span>
+          <p id="drawer-pic" class="font-title text-title-md text-on-surface mt-1">WR I / Dekan / LPM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-outline-variant flex items-center gap-3">
+      <a href="#katalog-pekerjaan-iku" class="flex-1 text-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container">Lihat Matriks PIC</a>
+      <button id="close-drawer-btn-2" type="button" class="px-4 py-2.5 rounded border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low">Tutup</button>
+    </div>
+  </aside>
+</body>
+</html>
