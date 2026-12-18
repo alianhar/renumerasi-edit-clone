@@ -59,6 +59,15 @@ IKI tanpa komponen A/B (mis. IKI-1, IKI-5) menyimpan kriteria/pengukuran di bari
 Skala tier memakai 3 slot pengukuran: Tendik IKI-2B kepuasan (≥80%=15, 70–79,9%=10, <70%=5), Dosen IKI-3A publikasi (T-0=15, T-1=10, T-2=5).
 Tendik IKI-2A kehadiran = rumus proporsional `15% × (1 − alpa/21)`: TIDAK masuk slot; hitung di Service (strategi terkode, tanpa `eval`).
 
+**Aturan modul IKU** (ditegakkan di `app/Services/Iku/`):
+- IKU per tahun: kode unik per `tahun_anggaran_id` (termasuk yang pernah dihapus). Tahun yang dipakai = pilihan di header, tidak dikirim klien.
+- `iku.catatan` = catatan IKU tahun itu (juga isian "Catatan realisasi"); dikosongkan saat IKU disalin ke tahun lain. `catatan_verifikasi`, `pembilang`, `penyebut`
+  belum dipakai UI. `iku.realisasi` + `iku_unit_kerja.realisasi` = satu nilai per tahun, ditimpa; riwayat di `audit_log`.
+- Hapus IKU = soft delete, DITOLAK bila punya `iku_unit_kerja`, pemetaan `iki_iku`, atau realisasi (sarankan status Nonaktif). Hapus Satuan/Kelompok/Sasaran ditolak bila dipakai IKU.
+- Salin IKU antar tahun menyalin: definisi, PIC, sumber sistem, verifikator, dokumen bukti, katalog. TIDAK menyalin: target, realisasi, catatan, target unit.
+- `katalog_kegiatan`: unik (`iku_id`, `kode_kegiatan`) termasuk yang dihapus; IKU pada kegiatan tidak dapat diganti. `iku_unit_kerja`: unik (`iku_id`, `unit_kerja_id`); unit tidak dapat diganti.
+- Tahun anggaran `terkunci` menolak SEMUA tulis di atas (lihat `IkuTahunGuard`).
+
 ## 3. Seeder
 
 - Data referensi diekstrak SEKALI dari `docs/*.md` ke `database/seeders/data/*.json`. **JSON adalah sumber kebenaran** yang dikoreksi;
@@ -104,6 +113,10 @@ IKU Pekerjaan Fakultas (104 pekerjaan, matriks PIC, Referensi IKI sheet 4).
 2. **Daftar final ±7 role** (saat ini `super_admin`, `pegawai`).
 3. **Nama aplikasi final** (pakai `config('app.name')`).
 4. IKI-1 berlabel "Wajib Dasar (50%)" tetapi bobot 0,8: seeder memakai 80; konfirmasi manajer.
-5. Realisasi per triwulan: saat ini satu nilai per tahun (note.txt), `periode_waktu` default `triwulan`. Tabel per periode ditambah saat modul input realisasi.
-6. Target unit: turunan dari target universitas atau diinput bebas per unit.
-7. Sifat komponen untuk Dosen IKI-3A/3B, IKI-4B dan Tendik IKI-2A/2B tidak disebut dokumen (dibiarkan kosong).
+5. Realisasi per triwulan: saat ini satu nilai per tahun (keputusan user), ditimpa saat diperbarui; riwayat ada di `audit_log`. Tabel per periode bila nanti dibutuhkan.
+6. Target unit (`iku_unit_kerja`): turunan dari target universitas atau diinput bebas per unit? Saat ini bebas, tanpa pemeriksaan jumlah.
+7. **Batas atas capaian**: apakah capaian IKU dibatasi 100%? Saat ini ditampilkan apa adanya (bisa >100%); dokumen tidak menyebut batas atau predikat.
+8. **IKU.UINSU.04** memiliki "penyesuaian insentif/disinsentif SOP & SI Aset" yang aturannya tidak ada di dokumen; capaian dihitung tanpa penyesuaian + peringatan.
+9. **Kalkulator komponen terstruktur**: bagian "Realisasi:" tiap IKU di SK berupa resep komposit (mis. IKU 25 = 40% + 40% + 20%). Belum dijadikan rumus mesin;
+   tahap lanjut bila diminta (bukan `eval` string; komponen + bobot terstruktur).
+10. Sifat komponen untuk Dosen IKI-3A/3B, IKI-4B dan Tendik IKI-2A/2B tidak disebut dokumen (dibiarkan kosong).

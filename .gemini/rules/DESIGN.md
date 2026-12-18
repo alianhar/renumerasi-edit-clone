@@ -61,7 +61,9 @@ Hanya bila form benar-benar besar DAN kompleks, yaitu memenuhi salah satu:
 
 Syarat memakai halaman form: sebutkan alasannya ke user dan minta persetujuan SEBELUM membuatnya. Default tetap modal.
 Contoh modal: unit kerja, jabatan, satuan, sumber sistem, kelompok indikator, sasaran indikator, sifat komponen, user, filter.
-Kandidat halaman form (tetap konfirmasi dulu): IKU lengkap dengan matriks target, IKI dengan skala tier.
+Halaman form yang SUDAH disetujui: **Tambah/Ubah IKU** (`resources/views/iku/daftar/form.blade.php`, ±20 field + 4 daftar berulang). Contoh pola:
+bagian bertitel `<x-form.section>`, checklist `<x-form.checklist>`, daftar berulang `[data-repeater]`, tombol Simpan/Batal menempel di bawah
+(`sticky bottom-0`), kirim AJAX lalu pindah ke daftar dengan toast. Kandidat berikutnya (tetap konfirmasi dulu): IKI dengan skala tier.
 
 ### 3.2 Anatomi modal
 - Struktur: judul (kata kerja + objek: "Tambah Unit Kerja"), tombol tutup `×` (`aria-label="Tutup"`), badan yang bisa scroll,
@@ -101,7 +103,8 @@ Kandidat halaman form (tetap konfirmasi dulu): IKU lengkap dengan matriks target
 - **Library dari CDN** jsDelivr, dipasang SEKALI di `layouts/head` & `layouts/template`: jQuery 4.1.0, DataTables 3.1.8 + Responsive 4.1.1,
   SweetAlert2 11.26.28. Versi dikunci + atribut `integrity` (SRI) + `crossorigin`. Ganti versi = hitung ulang hash
   (`openssl dgst -sha384 -binary file | openssl base64 -A`). Jangan menambah CDN lain tanpa persetujuan user (ubah juga CSP).
-- Ikon: Lucide. Di Blade `<x-lucide-nama-ikon class="w-5 h-5" aria-hidden="true" />`; di JS pakai ikon yang sudah ada di `App.table.actions`.
+- Ikon: Lucide. Di Blade `<x-lucide-nama-ikon class="w-5 h-5" aria-hidden="true" />`; di JS pakai ikon yang sudah ada di `App.table.actions`
+  (aksi tersedia: `view`, `edit`, `delete`, `realisasi`, `simulasi`).
 - **JS & CSS custom di `public/`, per folder**, dipanggil dengan `asset_v()` (menambah `?v=` agar browser mengambil versi baru):
   - bersama: `public/js/core/*.js` (sudah dimuat layout) dan `public/css/core/*.css`;
   - per halaman: `public/js/<modul>/<entitas>.js` dan (bila perlu) `public/css/<modul>/<entitas>.css`, dipasang di view:
@@ -109,7 +112,18 @@ Kandidat halaman form (tetap konfirmasi dulu): IKU lengkap dengan matriks target
     dan `@section('style') <link rel="stylesheet" href="{{ asset_v('css/<modul>/<file>.css') }}"> @endsection`.
 - Script ditulis sebagai IIFE biasa (`(function ($) { 'use strict'; ... })(window.jQuery);`), tanpa `import`/bundler. Helper bersama di `window.App`:
   `App.notify` (success, error, confirmDelete, confirmDiscard), `App.ajax` (send, messageFrom), `App.modal` (open, close),
-  `App.form` (reset, fill, submit), `App.table` (create, text, actions, esc). Contoh lengkap: `public/js/master/satuan.js`.
+  `App.form` (reset, fill, submit, showErrors), `App.table` (create, text, actions, esc), `App.format` (angka, nilai, persen, parseInput, fromRaw).
+  Contoh lengkap: `public/js/master/satuan.js` (modal), `public/js/iku/daftar.js` + `iku-form.js` (daftar + halaman form).
+- Komponen Blade: `x-button` (prop `href` -> tautan bergaya tombol), `x-modal`, `x-form.field`, `x-form.section`, `x-form.checklist`
+  (nama `x[]`, dikirim sebagai larik `x`; error di `data-error-for="x"`), `x-page-header`, `x-table-shell`, `x-status-badge`.
+- Input angka: tambahkan atribut `data-numeric` (tampilan "200.269.125.000" / "3,5"; yang dikirim angka baku). Aturan baca: ada koma = desimal koma;
+  tanpa koma dan pola ribuan murni (`1.500.000`) = titik ribuan; selain itu titik = desimal (`3.5`). Isi awal dari server lewat `data-raw="…"`
+  (halaman form) atau `App.form.fill` (modal). Kolom `disabled` tidak ikut dikirim.
+- Tabel: beri `responsivePriority` di tiap kolom (1 = paling penting) agar kolom sekunder melipat dan tabel tidak menggulir ke samping.
+  Aksi yang membuka halaman lain: `App.table.actions(id, ['edit'], { edit: url })` (dirender sebagai tautan).
+- Modal berformulir: `<form>` membungkus `.ds-modal__body` + `.ds-modal__footer` (CSS sudah mengatur agar footer selalu terlihat dan hanya badan yang menggulir).
+- Halaman tahun terkunci: tombol tulis & modal tidak dirender (bukan hanya disembunyikan); tampilkan banner `bg-warning-container`.
+- `App.table.esc()` meng-escape `& < > " '` sehingga aman untuk teks maupun atribut HTML.
 - Tanpa `onclick=` inline dan tanpa `<script>` inline berisi logika; gunakan event delegation (`$(root).on('click', '[data-action="edit"]', …)`).
 - `$.ajaxSetup` (di `App.ajax`) mengirim `X-CSRF-TOKEN` dari `<meta name="csrf-token">`; handler global 401/419 (arahkan login) dan 403/500 (pesan umum).
 - SweetAlert2: pakai `titleText`/`text`; DILARANG `title`/`html` berisi data pengguna. Selalu lewat `App.notify` agar seragam.

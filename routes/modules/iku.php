@@ -3,6 +3,7 @@
 use App\Http\Controllers\Iku\IkuController;
 use App\Http\Controllers\Iku\IkuRealisasiController;
 use App\Http\Controllers\Iku\IkuUnitKerjaController;
+use App\Http\Controllers\Iku\KatalogKegiatanController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,6 +23,15 @@ Route::prefix('iku')->name('iku.')->group(function () {
         Route::get('/{iku}/ubah', 'edit')->whereUuid('iku')->name('edit');
         Route::put('/{iku}', 'update')->whereUuid('iku')->name('update');
         Route::delete('/{iku}', 'destroy')->whereUuid('iku')->name('destroy');
+    });
+
+    // Katalog kegiatan IKU pada tahun terpilih.
+    Route::controller(KatalogKegiatanController::class)->prefix('katalog')->name('katalog.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{katalogKegiatan}', 'update')->whereUuid('katalogKegiatan')->name('update');
+        Route::delete('/{katalogKegiatan}', 'destroy')->whereUuid('katalogKegiatan')->name('destroy');
     });
 
     // Kalkulator simulasi (tanpa simpan) dan input realisasi level universitas.

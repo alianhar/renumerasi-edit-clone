@@ -36,7 +36,8 @@ public/css/<modul>/<entitas>.css       (opsional, dipanggil @section('style'))
 tests/Feature/<Modul>/
 ```
 
-Modul awal: `master` (unit kerja, jabatan, satuan, sumber sistem), `iku`, `iki`, `pengguna` (user, role, audit log).
+Modul: `master` (tahun anggaran, unit kerja, jabatan, satuan, sumber sistem, kelompok & sasaran indikator), `iku` (daftar IKU, realisasi & simulasi,
+target per unit, katalog), `iki`, `pengguna` (user, role, audit log). Folder IKU: `app/{Http/Controllers,Http/Requests,Services}/Iku/`.
 Kerjakan hanya di folder modul yang dipegang. Menyentuh file bersama: lihat `WORKFLOW.md`.
 
 ## 3. Lapisan & Batas Tanggung Jawab
@@ -113,6 +114,13 @@ Keputusan tim: semua tabel client-side. Agar tidak berat, endpoint data WAJIB:
   di dalam transaksi Service. Akses admin: Gate `admin` (sementara `super_admin`); per aksi tetap Policy.
 - Cache hanya berisi array/skalar: Laravel 13 tidak meng-unserialize objek dari cache (`serializable_classes = false`).
   Model dibentuk ulang dengan `Model::hydrate($rows)`. Contoh: `app/Services/TahunAnggaranAktif.php`.
+- **Kunci periode**: setiap Service yang menulis data IKU (definisi, realisasi, target unit, katalog, salin) memanggil `IkuTahunGuard::pastikanTerbuka($tahunId)`
+  DI DALAM transaksi; tahun terkunci = 422 pada kunci `tahun_anggaran`. Membaca & simulasi tetap boleh.
+- **Capaian IKU** dihitung HANYA oleh `App\Services\Iku\CapaianIku` (naik: realisasi/target, turun: target/realisasi; null bila tak bisa dihitung). Jangan
+  menulis ulang rumus di controller/JS; JS memanggil endpoint simulasi. Capaian tidak disimpan, selalu turunan.
+- Tahun anggaran terpilih (header) = `TahunAnggaranAktif::terpilih()`; tahun tujuan tulis tidak pernah diterima dari klien (ambil dari server / dari baris induk).
+- Baris anak yang diakses lewat URL induk (`/iku/{iku}/unit/{ikuUnitKerja}`) wajib diperiksa kepemilikannya (`abort_unless(... === ..., 404)`).
+- Tulis massal ke banyak tabel (mis. `IkuService::salin`): kumpulkan baris lalu `insert()` per potongan, satu audit ringkasan; bukan satu query per baris.
 - jQuery 4: dilarang API yang dihapus (`$.trim`, `$.isArray`, `$.type`, `$.isFunction`, `$.now`, `$.parseJSON`, dsb.); pakai JS standar.
 - Komentar hanya bila alasan tidak jelas dari kode. Jelaskan KENAPA, bukan APA.
 

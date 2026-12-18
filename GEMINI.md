@@ -36,12 +36,13 @@ Aturan paling sering dilanggar (ringkasan; rinciannya di file di atas):
 
 ## Keadaan Repo Saat Ini
 
-- Sudah ada: login (`Auth/AuthController` + `LoginRequest`, username/email, batas percobaan gagal), audit log login/CRUD,
-  skema database v1 (dekat `note.txt`, UUID) + model + factory + seeder referensi (`database/seeders/data/*.json`),
-  fondasi UI (layout, menu dari `config/menu.php`, pilih tahun anggaran, komponen Blade, `window.App` di `public/js/core/`).
-- **Contoh rujukan pola modul: CRUD Satuan** (`Master/Satuan*`, `resources/views/master/satuan/`, `public/js/master/satuan.js`).
+- Sudah ada: login (`Auth/AuthController` + `LoginRequest`, username/email), audit log, skema database v1 (UUID) + seeder referensi dari
+  `database/seeders/data/*.json`, fondasi UI (layout, menu dari `config/menu.php`, tahun anggaran di header, komponen Blade, `window.App` di `public/js/core/`).
+- Master (modal): Tahun Anggaran, Unit Kerja, Jabatan, Satuan, Sumber Sistem, Kelompok Indikator, Sasaran Indikator.
+- **Modul IKU**: Daftar IKU per tahun (halaman form + detail + salin dari tahun lain), realisasi + kalkulator simulasi capaian, target/realisasi per unit kerja,
+  katalog kegiatan. Kunci periode (tahun terkunci) menolak semua tulis. Rujukan pola: `Master/Satuan*` (modal) dan `Iku/Iku*` (halaman form).
 - Dashboard masih mock dari template (dikerjakan belakangan). Prototype lama di `docs/prototype/` (referensi saja).
-- Belum ada: modul master lain, IKU, IKI, pengguna/role UI, tampilan audit log.
+- Belum ada: IKI, pengguna/role UI, tampilan audit log.
 - Modul admin awal: `master` (unit kerja, jabatan, satuan, sumber sistem), `iku`, `iki`, `pengguna` (user, role, audit log).
   Pegawai ditunda. Data awal dari seeder; selanjutnya admin mengelola lewat UI.
 
