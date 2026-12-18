@@ -1,0 +1,142 @@
+/**
+ * App.table — tabel bersama (DESIGN.md §4): DataTables (CDN, window.DataTable) client-side,
+ * data diambil lewat jQuery AJAX dari endpoint JSON {success, message, data, meta}.
+ *
+ * Semua data pengguna yang dirender ke HTML WAJIB lewat App.table.esc() (SECURITY.md §4).
+ */
+(function ($) {
+  'use strict';
+
+  var App = (window.App = window.App || {});
+
+  // Ikon Lucide (pencil, trash-2, eye) untuk tombol aksi yang dibuat JS.
+  var svg = function (paths) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  };
+  var ACTIONS = {
+    view: { label: 'Lihat', className: '', icon: svg('<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>') },
+    edit: { label: 'Ubah', className: '', icon: svg('<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>') },
+    delete: { label: 'Hapus', className: 'ds-row-action--danger', icon: svg('<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>') }
+  };
+
+  var language = {
+    search: 'Cari:',
+    searchPlaceholder: 'Ketik kata kunci…',
+    lengthMenu: 'Tampilkan _MENU_ baris',
+    info: 'Menampilkan _START_–_END_ dari _TOTAL_ data',
+    infoEmpty: 'Tidak ada data',
+    infoFiltered: '(disaring dari _MAX_ data)',
+    zeroRecords: 'Tidak ada data yang cocok dengan pencarian.',
+    emptyTable: 'Belum ada data.',
+    loadingRecords: 'Memuat data…',
+    processing: 'Memuat data…',
+    paginate: { first: 'Pertama', last: 'Terakhir', next: 'Berikutnya', previous: 'Sebelumnya' },
+    aria: { orderable: 'Urutkan kolom ini', orderableReverse: 'Urutkan terbalik' }
+  };
+
+  /** Escape teks untuk disisipkan ke HTML. */
+  function esc(value) {
+    var div = document.createElement('div');
+    div.textContent = value === null || value === undefined ? '' : value;
+    return div.innerHTML;
+  }
+
+  /** Renderer kolom teks yang aman (escape saat tampil, nilai asli untuk urut/cari). */
+  function text(data, type) {
+    return type === 'display' ? esc(data) : data;
+  }
+
+  /** Tombol aksi baris berlabel teks + ikon. actions: ['view', 'edit', 'delete']. */
+  function actions(id, names) {
+    var html = (names || ['edit', 'delete']).map(function (name) {
+      var a = ACTIONS[name];
+      return '<button type="button" class="ds-row-action ' + a.className + '" data-action="' + name + '" data-id="' + esc(id) + '">' +
+        a.icon + '<span>' + a.label + '</span></button>';
+    });
+    return '<div class="ds-row-actions">' + html.join('') + '</div>';
+  }
+
+  /**
+   * Buat tabel. options:
+   *  - url: endpoint JSON data
+   *  - columns: kolom DataTables (pakai App.table.text / App.table.actions untuk render)
+   *  - params: objek/fungsi parameter query (filter tahun/unit, dsb.)
+   *  - order: urutan awal, default [[0, 'asc']]
+   * Return: { table, reload(), find(id) }.
+   */
+  function create(selector, options) {
+    var el = typeof selector === 'string' ? document.querySelector(selector) : selector;
+    var shell = el.closest('.ds-card') || el.parentElement;
+    var errorBox = shell.querySelector('[data-table-error]');
+    var errorText = shell.querySelector('[data-table-error-text]');
+    var rowsById = new Map();
+
+    var table = new window.DataTable(el, {
+      data: [],
+      columns: options.columns,
+      order: options.order || [[0, 'asc']],
+      responsive: true,
+      autoWidth: false,
+      processing: true,
+      pageLength: 25,
+      lengthMenu: [10, 25, 50, 100],
+      language: language
+    });
+
+    function load(keepPage) {
+      var page = table.page();
+      var params = typeof options.params === 'function' ? options.params() : (options.params || {});
+      table.processing(true);
+
+      return $.ajax({ url: options.url, method: 'GET', dataType: 'json', data: params, globalError: false })
+        .done(function (response) {
+          var rows = response.data || [];
+          rowsById = new Map(rows.map(function (row) {
+            return [String(row.id), row];
+          }));
+          table.clear().rows.add(rows).draw(false);
+          if (keepPage && page < table.page.info().pages) {
+            table.page(page).draw(false);
+          }
+          if (errorBox) {
+            errorBox.hidden = true;
+          }
+          if (response.meta && response.meta.terpotong) {
+            App.notify.success('Data sangat banyak; hanya sebagian ditampilkan. Persempit filter.');
+          }
+        })
+        .fail(function (xhr) {
+          if (errorText) {
+            errorText.textContent = App.ajax.messageFrom(xhr, 'Data gagal dimuat. Periksa koneksi lalu coba lagi.');
+          }
+          if (errorBox) {
+            errorBox.hidden = false;
+          }
+        })
+        .always(function () {
+          table.processing(false);
+        });
+    }
+
+    var retry = errorBox && errorBox.querySelector('[data-table-retry]');
+    if (retry) {
+      retry.addEventListener('click', function () {
+        load(true);
+      });
+    }
+
+    load(false);
+
+    return {
+      table: table,
+      reload: function () {
+        return load(true);
+      },
+      find: function (id) {
+        return rowsById.get(String(id));
+      }
+    };
+  }
+
+  App.table = { create: create, esc: esc, text: text, actions: actions };
+})(window.jQuery);

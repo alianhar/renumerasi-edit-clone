@@ -4,16 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Masuk — SIMONRASI UIN SU Medan</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/auth/style.css') }}">
+    <title>Masuk — {{ config('app.name') }}</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    @fonts
+    <link rel="stylesheet" href="{{ asset_v('css/auth/style.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.28/dist/sweetalert2.all.min.js"
             integrity="sha384-dBkkHCj71/ardnpAAutGl7bDkHoiAWtqr0+/eMoN90imydFo7Nb/eNmD/X6GvBzL"
             crossorigin="anonymous" defer></script>
-    <script src="{{ asset('js/auth/auth.js') }}" defer></script>
+    <script src="{{ asset_v('js/auth/auth.js') }}" defer></script>
 </head>
 <body>
     <div class="auth">
@@ -25,7 +23,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
                 </div>
                 <div>
-                    <p class="brand__name">SIMONRASI</p>
+                    <p class="brand__name">{{ config('app.name') }}</p>
                     <p class="brand__org">Sistem Remunerasi UIN Sumatera Utara Medan</p>
                 </div>
             </div>
@@ -58,7 +56,7 @@
         <main class="panel">
             <div class="panel__main">
                 <div class="login">
-                    <h1 class="login__title">Masuk ke SIMONRASI</h1>
+                    <h1 class="login__title">Masuk ke {{ config('app.name') }}</h1>
                     <p class="login__hint">Gunakan username atau email akun Anda.</p>
 
                     {{-- Pesan dari server; ditampilkan lewat SweetAlert2 oleh auth.js --}}

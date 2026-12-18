@@ -1,47 +1,62 @@
 [
   {
-    "nama_satuan": "Persen (%)"
+    "nama_satuan": "Persen (%)",
+    "keterangan": "Persentase. Juga dipakai untuk persentase capaian target peringkat."
   },
   {
-    "nama_satuan": "Rupiah (Rp)"
+    "nama_satuan": "Rupiah (Rp)",
+    "keterangan": "Nilai uang dalam Rupiah."
   },
   {
-    "nama_satuan": "Indeks (Skala 4)"
+    "nama_satuan": "Indeks (Skala 4)",
+    "keterangan": "Indeks dengan nilai maksimum 4."
   },
   {
-    "nama_satuan": "Nilai (Skala 100)"
+    "nama_satuan": "Nilai (Skala 100)",
+    "keterangan": "Nilai, indeks, atau predikat dengan nilai maksimum 100."
   },
   {
-    "nama_satuan": "Skor (Skala 400)"
+    "nama_satuan": "Skor (Skala 400)",
+    "keterangan": "Skor dengan nilai maksimum 400."
   },
   {
-    "nama_satuan": "Prodi"
+    "nama_satuan": "Prodi",
+    "keterangan": "Jumlah program studi."
   },
   {
-    "nama_satuan": "Prodi/Unit"
+    "nama_satuan": "Prodi/Unit",
+    "keterangan": "Jumlah program studi atau unit."
   },
   {
-    "nama_satuan": "Orang"
+    "nama_satuan": "Orang",
+    "keterangan": "Jumlah orang."
   },
   {
-    "nama_satuan": "Mahasiswa"
+    "nama_satuan": "Mahasiswa",
+    "keterangan": "Jumlah mahasiswa."
   },
   {
-    "nama_satuan": "Artikel"
+    "nama_satuan": "Artikel",
+    "keterangan": "Jumlah artikel ilmiah."
   },
   {
-    "nama_satuan": "Luaran"
+    "nama_satuan": "Luaran",
+    "keterangan": "Jumlah luaran (output)."
   },
   {
-    "nama_satuan": "Program/Luaran"
+    "nama_satuan": "Program/Luaran",
+    "keterangan": "Jumlah program atau luaran."
   },
   {
-    "nama_satuan": "Kontribusi/Lulusan"
+    "nama_satuan": "Kontribusi/Lulusan",
+    "keterangan": "Jumlah kontribusi atau lulusan."
   },
   {
-    "nama_satuan": "Bulan"
+    "nama_satuan": "Bulan",
+    "keterangan": "Lama waktu dalam bulan. Semakin kecil semakin baik (mis. masa tunggu lulusan)."
   },
   {
-    "nama_satuan": "Peringkat"
+    "nama_satuan": "Peringkat",
+    "keterangan": "Posisi peringkat nasional. Semakin kecil angkanya semakin baik."
   }
 ]

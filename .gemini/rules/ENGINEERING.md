@@ -31,7 +31,8 @@ app/Policies/<Entitas>Policy.php
 app/Models/<Entitas>.php
 routes/modules/<modul>.php          (di-load satu baris dari routes/web.php)
 resources/views/<modul>/<entitas>/  (index.blade.php + partials/)
-resources/js/modules/<modul>/<entitas>.js
+public/js/<modul>/<entitas>.js         (JS halaman, dipanggil @section('script'))
+public/css/<modul>/<entitas>.css       (opsional, dipanggil @section('style'))
 tests/Feature/<Modul>/
 ```
 
@@ -103,8 +104,16 @@ Keputusan tim: semua tabel client-side. Agar tidak berat, endpoint data WAJIB:
   (`UnitKerja`, `Iku`, `Iki`, `KatalogKegiatan`). Tabel/kolom snake_case (lihat `DATABASE.md`).
 - Dilarang `dd`, `dump`, `var_dump`, `console.log`, `debugger`, kode mati, atau komentar kode yang dinonaktifkan di commit.
 - Dilarang `catch` kosong. Gunakan `report($e)` / `Log::error()` dengan konteks (ID, aksi), kembalikan pesan umum.
-- JS: modul per halaman di `resources/js/modules/`, event delegation, tanpa `onclick=` inline, tanpa `<script>` inline di Blade
-  (gunakan `@push('scripts')` hanya untuk memuat entry Vite). Detail: `DESIGN.md`.
+- JS: berkas per halaman di `public/js/<modul>/`, IIFE + `window.App` (tanpa `import`), event delegation, tanpa `onclick=` inline,
+  tanpa `<script>` inline berisi logika. Dipanggil via `@section('script')` + `asset_v()`. Detail: `DESIGN.md` §5.
+- Rujukan pola modul lengkap (salin untuk entitas lain): `app/Http/Controllers/Master/SatuanController.php`,
+  `app/Http/Requests/Master/SimpanSatuanRequest.php`, `app/Policies/SatuanPolicy.php`, `app/Services/Master/SatuanService.php`,
+  `resources/views/master/satuan/`, `public/js/master/satuan.js`, `tests/Feature/Master/SatuanTest.php`.
+- Respons JSON lewat `$this->success($pesan, $data, $status, $meta)` (base Controller). Audit lewat `App\Services\AuditLogger::catat()`
+  di dalam transaksi Service. Akses admin: Gate `admin` (sementara `super_admin`); per aksi tetap Policy.
+- Cache hanya berisi array/skalar: Laravel 13 tidak meng-unserialize objek dari cache (`serializable_classes = false`).
+  Model dibentuk ulang dengan `Model::hydrate($rows)`. Contoh: `app/Services/TahunAnggaranAktif.php`.
+- jQuery 4: dilarang API yang dihapus (`$.trim`, `$.isArray`, `$.type`, `$.isFunction`, `$.now`, `$.parseJSON`, dsb.); pakai JS standar.
 - Komentar hanya bila alasan tidak jelas dari kode. Jelaskan KENAPA, bukan APA.
 
 ## 9. Testing

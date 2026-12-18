@@ -1,0 +1,67 @@
+/* SweetAlert2 disesuaikan dengan token aplikasi dan ukuran teks senior. */
+
+.swal2-popup {
+    font-family: var(--font-body);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+}
+
+.swal2-title {
+    font-family: var(--font-headline);
+    font-size: var(--text-headline-md);
+    color: var(--color-on-surface);
+}
+
+.swal2-html-container {
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+    color: var(--color-on-surface-variant);
+}
+
+.swal2-actions {
+    gap: 0.75rem;
+}
+
+.swal2-styled.swal2-confirm,
+.swal2-styled.swal2-cancel,
+.swal2-styled.swal2-deny {
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-size: var(--text-label-lg);
+    font-weight: 600;
+}
+
+.swal2-styled.swal2-confirm {
+    background-color: var(--color-primary);
+}
+
+.swal2-styled.swal2-cancel {
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    border: 1px solid var(--color-surface-container-high);
+}
+
+.swal2-popup.ds-swal-danger .swal2-styled.swal2-confirm {
+    background-color: var(--color-error);
+}
+
+.swal2-toast {
+    font-size: var(--text-body-md);
+}
+
+.swal2-toast .swal2-title {
+    font-family: var(--font-body);
+    font-size: var(--text-body-md);
+    font-weight: 600;
+}
+
+.swal2-close {
+    font-size: 2rem;
+}
+
+.ds-swal-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    text-align: left;
+}

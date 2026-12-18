@@ -29,7 +29,7 @@
 | Menu sidebar (`config/menu.php` / `layouts/sidebar.blade.php`) | Tambah satu entri milik modulmu; jangan susun ulang |
 | `database/seeders/DatabaseSeeder.php` | Jangan diubah tanpa izin |
 | `composer.lock`, `package-lock.json`, `composer.json`, `package.json` | Umumkan ke tim sebelum menambah paket. Konflik lockfile: jalankan ulang `composer install`/`npm install` dari versi `main`, JANGAN merge manual |
-| `resources/css/app.css`, `resources/js/app.js` | Hanya tambah impor satu baris; kode modul di file modul |
+| `resources/css/app.css` (token Tailwind), `public/js/core/*`, `public/css/core/*`, `resources/views/layouts/*`, `resources/views/components/*` | Dipakai semua halaman: ubah hanya dengan izin; kode modul di folder modul (`public/js/<modul>/`) |
 | `.env.example`, `config/*` | Tambahkan kunci baru di akhir blok; beri tahu tim |
 | `.claude|.gemini|.opencode/rules/*`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` | JANGAN diubah agent sama sekali |
 

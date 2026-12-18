@@ -14,6 +14,7 @@ class SatuanFactory extends Factory
     {
         return [
             'nama_satuan' => 'Satuan '.fake()->unique()->word(),
+            'keterangan' => null,
         ];
     }
 }

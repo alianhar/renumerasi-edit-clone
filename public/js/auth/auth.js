@@ -1,4 +1,4 @@
-/* SIMONRASI UIN SU Medan — interaksi halaman login */
+/* Halaman login — interaksi form (SweetAlert2 dari CDN). Nama aplikasi dari config, jangan ditulis di sini. */
 (function () {
   'use strict';
 

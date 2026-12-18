@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * payload_diff wajib berisi kolom whitelist saja (lihat SECURITY.md).
  */
 #[Table('audit_log')]
-#[Fillable(['user_id', 'aksi', 'entitas_tabel', 'entitas_id', 'payload_diff', 'ip_address', 'user_agent'])]
+#[Fillable(['user_id', 'aksi', 'entitas_tabel', 'entitas_id', 'payload_diff'])]
 class AuditLog extends Model
 {
     use HasUuids;

@@ -2,18 +2,22 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\AksiAudit;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
+/**
+ * Login & logout. Validasi, pembatasan percobaan, dan pengecekan kredensial ada di LoginRequest.
+ */
 class AuthController extends Controller
 {
+    public function __construct(private readonly AuditLogger $audit) {}
+
     /**
      * Tampilkan halaman masuk.
      */
@@ -27,33 +31,10 @@ class AuthController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $credentials = $request->validated();
-        $login = trim($credentials['login']);
-        $throttleKey = Str::transliterate(Str::lower($login).'|'.$request->ip());
+        $request->authenticate();
 
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
-
-            throw ValidationException::withMessages([
-                'login' => "Terlalu banyak percobaan masuk. Silakan coba lagi dalam {$seconds} detik.",
-            ]);
-        }
-
-        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
-
-        if (! Auth::attempt([
-            $field => $login,
-            'password' => $credentials['password'],
-        ], $request->boolean('remember'))) {
-            RateLimiter::hit($throttleKey);
-
-            throw ValidationException::withMessages([
-                'login' => 'Username/email atau kata sandi salah.',
-            ]);
-        }
-
-        RateLimiter::clear($throttleKey);
         $request->session()->regenerate();
+        $this->audit->catat(AksiAudit::Login, userId: Auth::id());
 
         return redirect()->intended(route('dashboard'));
     }
@@ -63,6 +44,8 @@ class AuthController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $this->audit->catat(AksiAudit::Logout);
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

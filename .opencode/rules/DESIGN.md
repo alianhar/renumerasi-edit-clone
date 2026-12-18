@@ -20,7 +20,8 @@ Gunakan nama token, jangan hex mentah di Blade.
 
 - Font: Plus Jakarta Sans (judul: `font-headline`), Inter (isi: `font-body`/`font-label`), JetBrains Mono (kode/NIP: `font-mono`).
   Maksimal 1 request font: self-host atau satu URL gabungan dengan `preconnect` + `font-display: swap`.
-- Semua CSS lewat Vite (`@vite(['resources/css/app.css','resources/js/app.js'])`). DILARANG Tailwind CDN dan `tailwind.config` inline.
+- Tailwind (token & utilitas) di-build Vite: `@vite(['resources/css/app.css'])`, sudah dipasang di `layouts/head`. DILARANG Tailwind CDN
+  dan `tailwind.config` inline. CSS custom (bukan Tailwind) di `public/css/<folder>/` (lihat §5).
 - Dilarang menulis nama aplikasi di view. Pakai `{{ config('app.name') }}`.
 
 ## 2. Penyesuaian Pengguna Senior (menimpa ukuran template)
@@ -78,7 +79,7 @@ Kandidat halaman form (tetap konfirmasi dulu): IKU lengkap dengan matriks target
   Mode ubah diisi dari data baris tabel (atribut `data-*` atau endpoint `GET .../{id}` JSON), bukan memuat halaman baru.
 - Submit via jQuery AJAX: tombol disable + teks "Menyimpan…"; error 422 tampil di bawah tiap field di dalam modal
   (`aria-invalid`, `aria-describedby`); error umum tampil di atas badan modal.
-- Sukses: tutup modal → toast SweetAlert sukses (≥5 detik, ada tombol tutup) → `table.ajax.reload(null, false)`
+- Sukses: tutup modal → toast SweetAlert sukses (≥5 detik, ada tombol tutup) → `list.reload()` (dari `App.table.create`, posisi halaman tabel tetap)
   agar posisi halaman tabel tetap. Tidak ada reload halaman penuh.
 - Form wajib mengirim `updated_at` saat ubah (lihat `ENGINEERING.md` §7). Bila 409, tampilkan "Data sudah diubah pengguna lain" + tombol muat ulang.
 - Hapus: SweetAlert dua langkah. Judul: "Hapus {nama}?", teks: dampak ("Data ini tidak dapat dipulihkan"),
@@ -97,18 +98,28 @@ Kandidat halaman form (tetap konfirmasi dulu): IKU lengkap dengan matriks target
 
 ## 5. Pustaka & JavaScript
 
-- Tailwind 4 via Vite, jQuery, DataTables (+Responsive), SweetAlert2, ikon Lucide (stroke 1.75, sama dengan template; komponen Blade `<x-icon>`).
-- Semua JS di `resources/js/` (entry `app.js` + `modules/<modul>/<entitas>.js`), di-bundle Vite. Tanpa CDN pihak ketiga.
-  Tanpa `onclick=` inline dan tanpa `<script>` inline berisi logika; gunakan event delegation (`$(document).on('click', '[data-action="edit"]', …)`).
-- `$.ajaxSetup` mengirim `X-CSRF-TOKEN` dari `<meta name="csrf-token">`; handler global untuk 401/419 (arahkan login) dan 403/500 (pesan umum).
-- SweetAlert2: pakai `text:`; DILARANG `html:` dengan data pengguna. Satu helper bersama (`notify.js`) untuk toast/konfirmasi agar seragam.
+- **Library dari CDN** jsDelivr, dipasang SEKALI di `layouts/head` & `layouts/template`: jQuery 4.1.0, DataTables 3.1.8 + Responsive 4.1.1,
+  SweetAlert2 11.26.28. Versi dikunci + atribut `integrity` (SRI) + `crossorigin`. Ganti versi = hitung ulang hash
+  (`openssl dgst -sha384 -binary file | openssl base64 -A`). Jangan menambah CDN lain tanpa persetujuan user (ubah juga CSP).
+- Ikon: Lucide. Di Blade `<x-lucide-nama-ikon class="w-5 h-5" aria-hidden="true" />`; di JS pakai ikon yang sudah ada di `App.table.actions`.
+- **JS & CSS custom di `public/`, per folder**, dipanggil dengan `asset_v()` (menambah `?v=` agar browser mengambil versi baru):
+  - bersama: `public/js/core/*.js` (sudah dimuat layout) dan `public/css/core/*.css`;
+  - per halaman: `public/js/<modul>/<entitas>.js` dan (bila perlu) `public/css/<modul>/<entitas>.css`, dipasang di view:
+    `@section('script') <script src="{{ asset_v('js/master/satuan.js') }}"></script> @endsection`
+    dan `@section('style') <link rel="stylesheet" href="{{ asset_v('css/<modul>/<file>.css') }}"> @endsection`.
+- Script ditulis sebagai IIFE biasa (`(function ($) { 'use strict'; ... })(window.jQuery);`), tanpa `import`/bundler. Helper bersama di `window.App`:
+  `App.notify` (success, error, confirmDelete, confirmDiscard), `App.ajax` (send, messageFrom), `App.modal` (open, close),
+  `App.form` (reset, fill, submit), `App.table` (create, text, actions, esc). Contoh lengkap: `public/js/master/satuan.js`.
+- Tanpa `onclick=` inline dan tanpa `<script>` inline berisi logika; gunakan event delegation (`$(root).on('click', '[data-action="edit"]', …)`).
+- `$.ajaxSetup` (di `App.ajax`) mengirim `X-CSRF-TOKEN` dari `<meta name="csrf-token">`; handler global 401/419 (arahkan login) dan 403/500 (pesan umum).
+- SweetAlert2: pakai `titleText`/`text`; DILARANG `title`/`html` berisi data pengguna. Selalu lewat `App.notify` agar seragam.
 - Toggle status aktif: `aria-pressed`/`aria-current` + kelas state; jangan menulis ulang `className` penuh.
-- Budget: JS awal < 150 KB gzip, CSS awal < 60 KB gzip.
+- Budget: JS custom per halaman < 20 KB; CSS Tailwind < 60 KB gzip.
 
 ## 6. Layout & Responsif
 
 - Pola halaman daftar: breadcrumb → judul (headline) + deskripsi satu kalimat → bilah aksi (tombol utama "Tambah …" kanan atas, filter) → tabel.
-- Kerangka dari `layouts/template.blade.php` (sidebar + header + `@yield('content')` + `@stack('scripts')`). Konten maks `max-w-7xl`.
+- Kerangka dari `layouts/template.blade.php` (sidebar + header + `@yield('content')`, `@yield('style')`, `@yield('script')`, `@stack('modals')`). Konten maks `max-w-7xl`.
 - Breakpoint Tailwind default; desain mobile-first. Tidak boleh overflow horizontal pada layar 360px.
 - Gambar: `width`, `height`, `alt`, `loading="lazy"`. Reservasi ruang (`min-h`/`aspect-ratio`) agar tidak ada layout shift.
 - Warna kartu KPI: primer/sukses/peringatan/galat memakai pasangan `X` + `on-X`; jangan mencampur dengan hex lain.
@@ -121,4 +132,4 @@ Kandidat halaman form (tetap konfirmasi dulu): IKU lengkap dengan matriks target
 3. State kosong/loading/galat ada; error validasi per field tampil.
 4. Tombol submit di-disable saat proses; toast sukses muncul; tabel reload tanpa refresh halaman.
 5. Tampilan dicek di lebar 360px, 768px, dan ≥1280px; keyboard saja bisa membuka, mengisi, menutup modal.
-6. `npm run build` sukses; tidak ada CDN, `onclick=`, atau `<script>` inline baru.
+6. `npm run build` sukses; tidak ada CDN baru di luar daftar §5, `onclick=`, atau `<script>` inline berisi logika.

@@ -5,10 +5,10 @@
 
 ## 1. Autentikasi
 
-- Login memakai `LoginController`. Pertahankan: `session()->regenerate()` sesudah login, `invalidate()` + `regenerateToken()` saat logout,
-  pesan gagal generik ("NIP/username atau kata sandi salah", jangan bedakan akun tidak ada vs sandi salah).
-- Throttle login (5 percobaan per kunci `login|IP`) dipindah ke named limiter `RateLimiter::for('login', …)` + middleware `throttle:login`.
-  Sesuaikan `TrustProxies` di `bootstrap/app.php` agar `$request->ip()` benar di balik proxy.
+- Login: `Auth\AuthController` + `Auth\LoginRequest` (username atau email). Pertahankan: `session()->regenerate()` sesudah login,
+  `invalidate()` + `regenerateToken()` saat logout, pesan gagal generik ("Username/email atau kata sandi salah").
+- Pembatasan percobaan ada di `LoginRequest::authenticate()`: hanya percobaan GAGAL yang dihitung, 5 kali per username/email
+  (tanpa IP, keputusan tim) lalu dikunci 60 detik; hitungan dihapus saat berhasil. Aplikasi tidak memakai pengaturan reverse proxy.
 - Password di-hash (cast `hashed`). Minimal 10 karakter untuk password baru; reset password oleh admin menghasilkan password acak
   (`Str::password(16)`) yang wajib diganti saat login pertama. Dilarang password default tetap.
 - Akun seeder: password dari `SEED_ADMIN_PASSWORD` (`config/seeder.php`); default `password` hanya `local`/`testing`, di luar itu
@@ -40,8 +40,8 @@
   Dilarang `columns.render` yang menyambung string HTML dari data mentah.
 - SweetAlert2: pakai `text:`/`title:`; dilarang `html:` dengan data pengguna. Pesan galat server ditampilkan sebagai teks.
 - Link `target="_blank"` wajib `rel="noopener noreferrer"`. Dilarang `eval`, `new Function`, `innerHTML` dengan data pengguna.
-- Tambah header keamanan lewat middleware: `Content-Security-Policy` (tanpa `unsafe-inline` script; aset dari Vite), `X-Frame-Options: DENY`,
-  `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`.
+- Header keamanan di `app/Http/Middleware/SecurityHeaders.php`: CSP (produksi; script hanya `'self'` + `https://cdn.jsdelivr.net`, tanpa
+  `unsafe-inline` script), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`. Library CDN WAJIB berversi tetap + `integrity` (SRI).
 
 ## 5. SQL Injection & Query
 
@@ -51,7 +51,8 @@
 
 ## 6. Audit Log
 
-- Catat: login sukses/gagal, logout, dan semua CREATE/UPDATE/DELETE/perubahan role/reset password (aktor, aksi, entitas, IP).
+- Catat: login sukses/gagal, logout, dan semua CREATE/UPDATE/DELETE/perubahan role/reset password (aktor, aksi, entitas). Tanpa IP & user agent.
+- Login gagal: simpan `user_id` bila akunnya ada dan isian login yang DISAMARKAN (`Str::mask`), karena pengguna kadang mengetik sandi di kolom username.
 - `payload_diff` = hanya kolom whitelist yang berubah (sebelum/sesudah). Dilarang menyimpan password, token, atau `json_encode($request->all())`.
 - Ditulis dalam transaksi yang sama dengan perubahan data. Audit log tidak dapat diubah/dihapus dari UI.
 

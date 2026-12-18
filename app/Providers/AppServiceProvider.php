@@ -2,6 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\View\Composers\LayoutComposer;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -15,10 +20,18 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Bootstrap any application services.
+     * Bootstrap any application services. Dilarang menjalankan query di sini.
      */
     public function boot(): void
     {
-        //
+        // N+1 ketahuan saat pengembangan (ENGINEERING.md §6).
+        Model::preventLazyLoading(! app()->isProduction());
+
+        // Akses halaman admin. Sementara hanya super_admin; menambah role cukup di sini.
+        Gate::define('admin', fn (User $user): bool => $user->isSuperAdmin());
+
+        // Pembatasan percobaan login ada di App\Http\Requests\Auth\LoginRequest.
+
+        View::composer(['layouts.sidebar', 'layouts.header'], LayoutComposer::class);
     }
 }

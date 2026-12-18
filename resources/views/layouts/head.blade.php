@@ -1,11 +1,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>{{ $pageTitle ?? 'Dashboard' }} — SIMORRIS UIN SU Medan</title>
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<title>{{ $pageTitle ?? 'Dashboard' }} — {{ config('app.name') }}</title>
 <link rel="icon" href="{{ asset('favicon.ico') }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/dashboard/style.css') }}">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script src="{{ asset('js/dashboard/index.js') }}"></script>
+@fonts
+{{-- Tailwind (token & utilitas) di-build Vite. --}}
+@vite(['resources/css/app.css'])
+
+{{-- Library dari CDN: versi dikunci + integrity (SRI). Ubah versi = hitung ulang hash (SECURITY.md §4). --}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@3.1.8/css/dataTables.dataTables.min.css"
+    integrity="sha384-IkYzSBi8dm4Cg6IWFobByqhtleZ+PI1q8HYZXz9QgfRw+9LiJ3uVKcGDIWZFa+0k" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-responsive-dt@4.1.1/css/responsive.dataTables.min.css"
+    integrity="sha384-rD9iFEGdmnGBfe9oe/nZnuBTF91n27kh4fXP+vDi05QaEVQ/nLvsSmFIjeYbNJYS" crossorigin="anonymous">
+
+{{-- CSS custom bersama (public/css/core). --}}
+<link rel="stylesheet" href="{{ asset_v('css/core/modal.css') }}">
+<link rel="stylesheet" href="{{ asset_v('css/core/datatables.css') }}">
+<link rel="stylesheet" href="{{ asset_v('css/core/sweetalert.css') }}">

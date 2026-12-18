@@ -27,7 +27,8 @@ Aturan paling sering dilanggar (ringkasan; rinciannya di file di atas):
 
 ## Stack & Perintah
 
-- Laravel `^13.17`, PHP `^8.3` (runtime 8.4), MySQL, Blade, Tailwind 4 (Vite), jQuery (AJAX), DataTables (client-side), SweetAlert2.
+- Laravel `^13.17`, PHP `^8.3` (runtime 8.4), MySQL, Blade, Tailwind 4 (Vite, hanya CSS), jQuery (AJAX), DataTables (client-side),
+  SweetAlert2. Library dari CDN berversi + SRI; JS/CSS custom di `public/js|css/<folder>/` via `@yield('script'|'style')`.
   Tanpa SPA/realtime. Session/cache/queue = `database`. PHPUnit 12 (bukan Pest), Laravel Pint.
 - Model memakai atribut Laravel 13 (`#[Fillable]`, `#[Hidden]`, `#[Table]`) dan **UUID (`HasUuids`, UUIDv7) untuk semua primary key**;
   contoh: `app/Models/Iku.php`.
@@ -35,12 +36,12 @@ Aturan paling sering dilanggar (ringkasan; rinciannya di file di atas):
 
 ## Keadaan Repo Saat Ini
 
-- Sudah ada: login (`Auth/LoginController`, throttle, role `super_admin|pegawai`), dashboard statis, layout Blade hasil slicing
-  (`resources/views/layouts/*`), `SuperAdminSeeder`, 1 test auth.
-- Template masih memakai Tailwind CDN + CSS di `public/css/` + prototype di root (`index.html`, `app.js`, `styles.css`);
-  akan dirapikan pada tugas fondasi (Vite, DataTables, SweetAlert, modul route, helper modal/AJAX). Jangan memperluas pola CDN itu.
-- Sudah ada: skema database v1 (dekat `note.txt`, UUID) + model + factory + seeder referensi dari `database/seeders/data/*.json`.
-- Belum ada: halaman/modul master, IKU, IKI, pengguna; Policy; pencatatan audit log.
+- Sudah ada: login (`Auth/AuthController` + `LoginRequest`, username/email, batas percobaan gagal), audit log login/CRUD,
+  skema database v1 (dekat `note.txt`, UUID) + model + factory + seeder referensi (`database/seeders/data/*.json`),
+  fondasi UI (layout, menu dari `config/menu.php`, pilih tahun anggaran, komponen Blade, `window.App` di `public/js/core/`).
+- **Contoh rujukan pola modul: CRUD Satuan** (`Master/Satuan*`, `resources/views/master/satuan/`, `public/js/master/satuan.js`).
+- Dashboard masih mock dari template (dikerjakan belakangan). Prototype lama di `docs/prototype/` (referensi saja).
+- Belum ada: modul master lain, IKU, IKI, pengguna/role UI, tampilan audit log.
 - Modul admin awal: `master` (unit kerja, jabatan, satuan, sumber sistem), `iku`, `iki`, `pengguna` (user, role, audit log).
   Pegawai ditunda. Data awal dari seeder; selanjutnya admin mengelola lewat UI.
 

@@ -28,7 +28,7 @@
 Tanda ➕ = tambahan terhadap `note.txt` (dengan alasan).
 
 **Master umum**: `tahun_anggaran` ➕ (`tahun` unik, `aktif`, `terkunci`: kunci periode tutup buku) · `unit_kerja` (`kode_unit`, `nama_unit`)
-· `jabatan` (`kode_jabatan`, `nama_jabatan`) · `satuan` (`nama_satuan`) · `sumber_sistem` (`nama`, `link`). `pegawai` DITUNDA.
+· `jabatan` (`kode_jabatan`, `nama_jabatan`) · `satuan` (`nama_satuan`, `keterangan` ➕ opsional) · `sumber_sistem` (`nama`, `link`). `pegawai` DITUNDA.
 
 **IKU**
 | Tabel | Kolom penting |
@@ -53,7 +53,7 @@ Tanda ➕ = tambahan terhadap `note.txt` (dengan alasan).
 | `iki_iku` | pemetaan kode IKU ↔ IKI (ke baris IKU setiap tahun) |
 
 **Lintas modul**: `users` (UUID, `username`, `role` string: `super_admin`/`pegawai`) · `audit_log` ➕ (`user_id`, `aksi`, `entitas_tabel`,
-`entitas_id`, `payload_diff` JSON whitelist, `ip_address`, `user_agent`, `created_at`; hanya ditambah).
+`entitas_id`, `payload_diff` JSON whitelist, `created_at`; tanpa IP/user agent; hanya ditambah).
 
 IKI tanpa komponen A/B (mis. IKI-1, IKI-5) menyimpan kriteria/pengukuran di baris `iki`; yang punya A/B di `sub_iki`.
 Skala tier memakai 3 slot pengukuran: Tendik IKI-2B kepuasan (≥80%=15, 70–79,9%=10, <70%=5), Dosen IKI-3A publikasi (T-0=15, T-1=10, T-2=5).
