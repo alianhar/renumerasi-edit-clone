@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+  "updatedAt": "2026-12-18T21:14:30.946Z",
+  "tasks": {},
+  "workers": {},
+  "fileOwners": {
+    "app/Http/Controllers/Auth/AuthController.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T19:23:02.456Z"
+    },
+    "app/Http/Requests/Auth/LoginRequest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T19:23:02.515Z"
+    },
+    "routes/web.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "edit",
+      "at": "2026-12-18T19:23:02.564Z"
+    },
+    "resources/views/auth/index.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "edit",
+      "at": "2026-12-18T19:23:02.585Z"
+    },
+    "public/js/auth/auth.js": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "edit",
+      "at": "2026-12-18T19:23:02.620Z"
+    }
+  },
+  "conflicts": []
+}
