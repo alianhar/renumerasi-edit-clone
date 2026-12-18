@@ -26,6 +26,8 @@ return [
             ['label' => 'Jabatan', 'icon' => 'briefcase', 'route' => 'master.jabatan.index'],
             ['label' => 'Satuan', 'icon' => 'ruler', 'route' => 'master.satuan.index'],
             ['label' => 'Sumber Sistem', 'icon' => 'server', 'route' => 'master.sumber-sistem.index'],
+            ['label' => 'Kelompok Indikator', 'icon' => 'layers', 'route' => 'master.kelompok-indikator.index'],
+            ['label' => 'Sasaran Indikator', 'icon' => 'flag', 'route' => 'master.sasaran-indikator.index'],
         ],
     ],
     [

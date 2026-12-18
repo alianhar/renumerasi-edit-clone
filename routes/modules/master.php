@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Master\JabatanController;
+use App\Http\Controllers\Master\KelompokIndikatorController;
+use App\Http\Controllers\Master\SasaranIndikatorController;
 use App\Http\Controllers\Master\SatuanController;
 use App\Http\Controllers\Master\SumberSistemController;
 use App\Http\Controllers\Master\TahunAnggaranController;
@@ -51,5 +53,21 @@ Route::prefix('master')->name('master.')->group(function () {
         Route::post('/', 'store')->name('store');
         Route::put('/{sumberSistem}', 'update')->whereUuid('sumberSistem')->name('update');
         Route::delete('/{sumberSistem}', 'destroy')->whereUuid('sumberSistem')->name('destroy');
+    });
+
+    Route::controller(KelompokIndikatorController::class)->prefix('kelompok-indikator')->name('kelompok-indikator.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{kelompokIndikator}', 'update')->whereUuid('kelompokIndikator')->name('update');
+        Route::delete('/{kelompokIndikator}', 'destroy')->whereUuid('kelompokIndikator')->name('destroy');
+    });
+
+    Route::controller(SasaranIndikatorController::class)->prefix('sasaran-indikator')->name('sasaran-indikator.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{sasaranIndikator}', 'update')->whereUuid('sasaranIndikator')->name('update');
+        Route::delete('/{sasaranIndikator}', 'destroy')->whereUuid('sasaranIndikator')->name('destroy');
     });
 });
