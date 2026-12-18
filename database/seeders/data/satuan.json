@@ -1,0 +1,47 @@
+[
+  {
+    "nama_satuan": "Persen (%)"
+  },
+  {
+    "nama_satuan": "Rupiah (Rp)"
+  },
+  {
+    "nama_satuan": "Indeks (Skala 4)"
+  },
+  {
+    "nama_satuan": "Nilai (Skala 100)"
+  },
+  {
+    "nama_satuan": "Skor (Skala 400)"
+  },
+  {
+    "nama_satuan": "Prodi"
+  },
+  {
+    "nama_satuan": "Prodi/Unit"
+  },
+  {
+    "nama_satuan": "Orang"
+  },
+  {
+    "nama_satuan": "Mahasiswa"
+  },
+  {
+    "nama_satuan": "Artikel"
+  },
+  {
+    "nama_satuan": "Luaran"
+  },
+  {
+    "nama_satuan": "Program/Luaran"
+  },
+  {
+    "nama_satuan": "Kontribusi/Lulusan"
+  },
+  {
+    "nama_satuan": "Bulan"
+  },
+  {
+    "nama_satuan": "Peringkat"
+  }
+]

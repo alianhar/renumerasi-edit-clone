@@ -1,117 +1,109 @@
-# DATABASE.md — Skema, Konvensi, Masalah & Penanganan
+# DATABASE.md — Skema, Konvensi, Seeder, Masalah & Penanganan
 
 > Dokumen ini hanya diubah oleh pemilik repo. Agent DILARANG mengedit file rules.
-> STATUS: skema di bawah adalah DRAFT yang meluruskan `note.txt` terhadap dokumen di `docs/`. Belum final;
-> tabel baru dibuat lewat migrasi hanya setelah modulnya dikerjakan dan user menyetujui.
+> Skema v1 sudah ada di `database/migrations/` dan sengaja dibuat DEKAT dengan `note.txt`.
+> Perubahan skema = migrasi BARU + persetujuan user. Jangan mendesain ulang tabel yang sudah ada.
 
 ## 1. Konvensi
 
-- MySQL, nama DB dari `.env`. Tabel snake_case Indonesia **singular** (`unit_kerja`, `iku`, `iki`), diberi `#[Table('nama')]` di model.
-- Primary key `id` (bigint). Foreign key `<tabel>_id` (`unit_kerja_id`, `iku_id`) lewat `foreignId()->constrained()`.
-  Jangan memakai awalan `id_` seperti di `note.txt`.
-- Rupiah: `decimal(20,2)` (target sampai ±Rp200 miliar). Persen/rasio: `decimal(10,4)`. Dilarang `float`/`double` untuk uang.
-- Nilai tetap (role, status, tipe) = backed enum PHP + kolom `string`, bukan `enum` DB.
-- Master punya `aktif` (boolean, indeks) + `softDeletes()`. Data yang sudah direferensikan dilarang hard delete.
-- Semua tabel punya `timestamps`. Kolom kode bisnis (`kode`) `unique`.
-- FK default `restrictOnDelete()`. `cascadeOnDelete()` hanya untuk child murni (mis. `iki_sub_skala` milik `iki_sub`).
-- Migrasi: timestamp UNIK (cek berkas yang ada sebelum membuat), `down()` wajib, satu tujuan per migrasi.
-  **Migrasi yang sudah di-push DILARANG diedit**; buat migrasi baru. Jalankan `php artisan migrate --pretend` dulu.
-- Dilarang `migrate:fresh`, `db:wipe`, `TRUNCATE`, `db:seed` terhadap database aplikasi. Test memakai SQLite `:memory:`.
-- Seeder hanya untuk akun awal/fixture test. Tidak ada seeder data master (diinput admin lewat UI). `SuperAdminSeeder`
-  tidak boleh memakai password tetap di produksi (lihat `SECURITY.md`).
-- Index: setiap kolom filter/join diberi index; indeks gabungan mengikuti urutan filter nyata dan diberi komentar alasan.
+- MySQL, nama DB dari `.env`. Tabel snake_case Indonesia **singular** (`unit_kerja`, `iku`, `iki`); model memakai `#[Table('nama')]`.
+- **Semua primary key UUID** (`$table->uuid('id')->primary()`), model memakai `HasUuids` (Laravel 13 = UUIDv7, berurutan waktu
+  sehingga ramah indeks). FK: `foreignUuid('<tabel>_id')->constrained('<tabel>')`. Kolom MySQL = `char(36)`.
+  Tabel internal framework (`cache`, `jobs`, `failed_jobs`, `job_batches`) tidak diubah.
+- Tabel pivot juga punya `id` UUID dan kelas `Pivot` sendiri (`app/Models/IkuJabatan.php` dsb.) yang dipasang lewat
+  `->using(...)` agar `attach()`/`sync()` mengisi UUID. Pivot tanpa `->using()` = insert tanpa `id` = error.
+- Nama kolom mengikuti `note.txt` (`kode_unit`, `nama_unit`, `kode_iku`, `indikator_sasaran_program`, …), FK `<tabel>_id`
+  (bukan `id_<tabel>`).
+- Angka target/realisasi: `decimal(20,4)` (cukup untuk Rp200 miliar). Bobot/skor IKI: `decimal(5,2)` dalam **persen** (80 = 80%).
+  Dilarang `float`/`double`.
+- Nilai tetap = backed enum PHP (`app/Enums`) + kolom `string`: `Polaritas`, `PeriodeWaktu`, `StatusIku`, `AktorIki`, `LevelPic`.
+- Master memakai `softDeletes()`; data yang sudah direferensikan dilarang hard delete (FK `restrictOnDelete`).
+  Child murni milik IKU/IKI memakai `cascadeOnDelete`.
+- Migrasi: satu tabel per file, timestamp unik, `down()` wajib. **Migrasi yang sudah di-push DILARANG diedit**; buat migrasi baru.
+  Jalankan `php artisan migrate --pretend` dulu. Dilarang `migrate:fresh`/`db:wipe`/`TRUNCATE`/`db:seed` ke DB bersama
+  (pengecualian sekali: `WORKFLOW.md` §4).
 
-## 2. Sumber Data Domain (`docs/`)
+## 2. Skema v1
 
-Baca file `.md`, JANGAN buka `.xlsx` dan JANGAN baca `.md` penuh (katalog 1,2 MB / ±20.000 baris).
-Tiap sheet diawali heading `# nama\_sheet`. Cari lokasi lalu baca rentang kecil:
+Tanda ➕ = tambahan terhadap `note.txt` (dengan alasan).
 
-```
-grep -nE "^# " docs/MinerU_markdown_*.md      # daftar sheet + nomor baris
-sed -n '607,700p' docs/MinerU_markdown_SK_Rektor_*.md
-```
-
-| Berkas | Isi penting |
-|---|---|
-| `SK_Rektor_IKU_*` (Lampiran I–IV) | Daftar 40 IKU, target 2026–2029, DO + formula capaian, katalog kegiatan strategis, sumber data & bukti |
-| `Redesain_Kontrak_Kinerja_18_Unit_*` | Katalog 661 butir per unit, matriks 40 IKU × 18 unit, master IKU & IKI |
-| `Redesain_IKU_Pekerjaan_Fakultas_*` | 104 pekerjaan fakultas, matriks PIC 1/2/3, **Referensi IKI Dosen & Tendik** (sheet 4) |
-
-Excel tidak berisi rumus bisnis; hanya `COUNTIF`/`SUM` rekap dashboard (jadi agregat SQL). Aturan hitung ada sebagai TEKS di `.md`.
-
-## 3. Skema Usulan (DRAFT)
-
-Perubahan terhadap `note.txt` ditandai **tebal**.
-
-**Master umum**
-- `unit_kerja`: `kode`(unique), `nama`, **`parent_id` (self FK; akar = "Universitas")**, **`kategori`**, `aktif`.
-- `jabatan`: `kode`(unique), `nama`, `aktif`. `satuan`: `nama`. `sumber_sistem`: `nama`, `link`(null).
-- (`pegawai` DITUNDA: "SKIP DULU".)
+**Master umum**: `tahun_anggaran` ➕ (`tahun` unik, `aktif`, `terkunci`: kunci periode tutup buku) · `unit_kerja` (`kode_unit`, `nama_unit`)
+· `jabatan` (`kode_jabatan`, `nama_jabatan`) · `satuan` (`nama_satuan`) · `sumber_sistem` (`nama`, `link`). `pegawai` DITUNDA.
 
 **IKU**
-- `kelompok_indikator`: `nama` (Perkin Kemenag / Kontrak Kinerja Kemenkeu / KI UINSU).
-- `sasaran_indikator`: `kelompok_indikator_id`, **`nama`** (note.txt tidak punya nama) — "Sasaran / Indikator Induk KONKIN".
-- `iku`: `kode`(unique, mis. `IKU.UINSU.01`), `sasaran_indikator_id`, `nama` (indikator sasaran program), `deskripsi`,
-  `satuan_id`, **`tipe_pengukuran`** (RASIO | ABSOLUT), **`polaritas`** (semakin besar/kecil lebih baik), `periode_waktu`
-  (tahunan/semester/triwulan), **`definisi_operasional`**, **`formula_text`** (teks rumus dari SK; tampilan saja),
-  `pembilang_label`, `penyebut_label` (deskripsi, bukan nilai), `aktif` (IKU tidak dipakai lagi).
-  **Hapus `tahun`, `target`, `realisasi` dari tabel ini.**
-- **`iku_target`**: `iku_id`, `unit_kerja_id`, `tahun`, `nilai_target`; unique(`iku_id`,`unit_kerja_id`,`tahun`).
-  SK menetapkan target tahunan 2026–2029 (satu nilai per tahun).
-- **`iku_realisasi`**: `iku_id`, `unit_kerja_id`, `tahun`, `periode_ke`, `pembilang`(null), `penyebut`(null), `nilai_realisasi`,
-  `status_verifikasi`, `catatan`, `catatan_verifikasi`(null), `diverifikasi_oleh`/`pada`(null);
-  unique(`iku_id`,`unit_kerja_id`,`tahun`,`periode_ke`). Capaian = turunan, dihitung satu tempat.
-- `katalog_kegiatan`: `iku_id`, **`unit_kerja_id`** (unit pelaksana), `kode`(unique), `nama`, `output`. IKU boleh tanpa katalog (mis. IKU.03 = 0 butir).
-- `iku_verifikator` (`iku_id`,`unit_kerja_id`), `iku_sumber_sistem` (`iku_id`,`sumber_sistem_id`), `iku_dokumen_bukti` (`iku_id`,`nama_dokumen`).
-- **`iku_pic`** (ganti `pivot_iku_jabatan`): `iku_id`, `jabatan_id`, **`level` (1|2|3)**; unique(`iku_id`,`jabatan_id`,`level`).
+| Tabel | Kolom penting |
+|---|---|
+| `kelompok_indikator` | `nama` (3: Perkin Kemenag, KK Kemenkeu, KI UINSU) |
+| `sasaran_indikator` | `nama` ➕. **Tanpa** `kelompok_indikator_id`: di SK, 8 dari 13 sasaran lintas kelompok |
+| `iku` | satu baris per `kode_iku` per tahun (seperti note.txt). `tahun_anggaran_id`, `kelompok_indikator_id` ➕, `sasaran_indikator_id`, `satuan_id`, `indikator_sasaran_program`, `deskripsi_indikator_sasaran_program` (DO), `formula_perhitungan` ➕, `polaritas` ➕ (naik/turun), `periode_waktu`, `status`, `target`, `pembilang`, `deskripsi_pembilang`, `penyebut`, `deskripsi_penyebut`, `realisasi`, `catatan`, `catatan_verifikasi`. Unik (`tahun_anggaran_id`,`kode_iku`) |
+| `iku_unit_kerja` ➕ | target/realisasi per unit kerja (cascading). Unik (`iku_id`,`unit_kerja_id`) |
+| `katalog_kegiatan` | `iku_id`, `kode_kegiatan`, `nama_kegiatan`, `output`. Unik (`iku_id`,`kode_kegiatan`) |
+| `verifikator` | pivot `iku_id`,`unit_kerja_id` (model `Verifikator`) |
+| `iku_sumber_sistem` | pivot `iku_id`,`sumber_sistem_id` |
+| `dokumen_bukti` | `iku_id`, `nama_dokumen` |
+| `iku_jabatan` | PIC IKU: `iku_id`,`jabatan_id`,`level_pic` ➕ (1/2/3). Unik ketiganya |
 
-**IKI** (skema Dosen dan Tendik berbeda; keduanya maksimal 150% = 80% SKP + 70% insentif)
-- `sifat_komponen`: `nama` (Wajib Dasar, Wajib, Opsional, Pilihan Strategis, Penugasan Unit, …).
-- `iki` (klaster): `kode` (IKI-1…IKI-5), **`kategori_sdm`** (DOSEN | TENDIK), `klaster`, `bobot_maks`; unique(`kategori_sdm`,`kode`).
-- `iki_sub` (menggabung "IKI" dan "SUB IKI" note.txt yang kolomnya duplikat): `iki_id`, `kode`, `sifat_komponen_id`, `kriteria`,
-  `bobot`, **`tipe_penilaian`** (FLAT | TIER | PROPORSIONAL | LOOKUP_JABATAN), `aktor`(null).
-- **`iki_sub_skala`** (ganti `label/nilai_pengukuran_1..3`): `iki_sub_id`, `urutan`, `label`, `nilai_min`, `nilai_maks`, `bobot_nilai`.
-- `iki_sistem_bukti` (`iki_sub_id`,`sumber_sistem_id`), `iki_iku` (pemetaan: `iki_id`,`iku_id`).
+**IKI**
+| Tabel | Kolom penting |
+|---|---|
+| `sifat_komponen` | `nama_komponen` |
+| `iki` | klaster: `kode`, `klaster`, `kriteria`, `bobot` (maks klaster), `aktor` (dosen/tendik), `sifat_komponen_id` ➕, `label_pengukuran_1..3`, `nilai_pengukuran_N_max/min`, `skor_pengukuran_N` ➕. Unik (`aktor`,`kode`) |
+| `sub_iki` | komponen A/B: kolom sama + `iki_id`. Unik (`iki_id`,`kode`) |
+| `iki_sistem_bukti` | `iki_id` (nullable), `sub_iki_id` ➕ (nullable), `sumber_sistem_id` |
+| `iki_iku` | pemetaan kode IKU ↔ IKI (ke baris IKU setiap tahun) |
 
-**Lintas modul**
-- `users`: `username`(unique), `email`, `role` (backed enum; saat ini `super_admin|pegawai`, daftar final ±7 belum ada).
-- `audit_log`: `user_id`, `aksi`, `entitas_tabel`, `entitas_id`, `payload_diff`(JSON, whitelist kolom), `ip_address`, `created_at`;
-  indeks (`entitas_tabel`,`entitas_id`) dan `created_at`. Ditulis dalam transaksi yang sama dengan perubahan datanya.
+**Lintas modul**: `users` (UUID, `username`, `role` string: `super_admin`/`pegawai`) · `audit_log` ➕ (`user_id`, `aksi`, `entitas_tabel`,
+`entitas_id`, `payload_diff` JSON whitelist, `ip_address`, `user_agent`, `created_at`; hanya ditambah).
 
-## 4. Masalah yang Ditemukan & Penanganannya
+IKI tanpa komponen A/B (mis. IKI-1, IKI-5) menyimpan kriteria/pengukuran di baris `iki`; yang punya A/B di `sub_iki`.
+Skala tier memakai 3 slot pengukuran: Tendik IKI-2B kepuasan (≥80%=15, 70–79,9%=10, <70%=5), Dosen IKI-3A publikasi (T-0=15, T-1=10, T-2=5).
+Tendik IKI-2A kehadiran = rumus proporsional `15% × (1 − alpa/21)`: TIDAK masuk slot; hitung di Service (strategi terkode, tanpa `eval`).
+
+## 3. Seeder
+
+- Data referensi diekstrak SEKALI dari `docs/*.md` ke `database/seeders/data/*.json`. **JSON adalah sumber kebenaran** yang dikoreksi;
+  jangan membaca ulang `docs/` untuk seeding. Kolom `catatan`/`target_teks` di JSON adalah catatan peninjau.
+- Urutan (`DatabaseSeeder`): `SuperAdminSeeder` → `TahunAnggaranSeeder` (2026–2029, aktif 2026) → `MasterSeeder` (7 file master)
+  → `IkuSeeder` (40 IKU × 4 tahun + PIC + sumber sistem) → `IkiSeeder` (IKI, sub, skala, sistem bukti, pemetaan IKU)
+  → `DemoSeeder` (HANYA `local`/`testing`: 3 user pegawai, target/realisasi unit, katalog, verifikator, dokumen contoh; fiktif).
+- Idempoten: `updateOrCreate`/`firstOrCreate` pada kunci alami; menjalankan ulang tidak menambah baris. Seeder referensi menimpa
+  isi master dengan JSON: **jangan jalankan ulang di server yang datanya sudah diubah admin lewat UI.**
+- Referensi salah ketik di JSON (jabatan/satuan/sumber tidak ada) → seeder gagal dengan pesan jelas, bukan diam-diam.
+- Password akun seeder dari `SEED_ADMIN_PASSWORD` (`config/seeder.php`); default `password` hanya `local`/`testing`.
+  `SuperAdminSeeder` tidak menimpa password yang sudah diganti.
+- Test: `tests/Feature/Database/SeederTest.php` (jumlah, angka eksak, idempoten) dan `SchemaTest.php` (UUID pivot, unique, FK).
+
+## 4. Sumber Data Domain (`docs/`)
+
+Baca `.md`, JANGAN `.xlsx` (hanya rekap `COUNTIF/SUM`), JANGAN baca `.md` penuh (sampai 1,2 MB):
+`grep -nE "^# " docs/MinerU_markdown_*.md` lalu `sed -n 'a,bp'` rentang kecil.
+SK Rektor Lampiran I–IV (40 IKU, target, DO/formula, katalog, sumber data); Kontrak Kinerja 18 Unit (katalog 661 butir, matriks);
+IKU Pekerjaan Fakultas (104 pekerjaan, matriks PIC, Referensi IKI sheet 4).
+
+## 5. Masalah & Penanganan
 
 | Masalah | Penanganan |
 |---|---|
-| `iku` menyimpan `target`, `tahun`, `realisasi` dalam satu baris | Pisah ke `iku_target` dan `iku_realisasi` (per unit, tahun, periode) |
-| Target per unit kerja sejak awal; nilai level universitas | "Universitas" = baris akar `unit_kerja`; tak ada `unit_kerja_id` NULL |
-| IKU bernilai Rupiah/absolut tidak punya pembilang/penyebut | `tipe_pengukuran`; pembilang/penyebut nullable dan hanya untuk RASIO |
-| Skala IKI bukan sekadar min/max: tier (kepuasan ≥80%=15, 70–79,9=10, <70=5), proporsional (`15% × (1 − alpa/21)`), peluruhan T-0/T-1/T-2 menurut jabatan fungsional | `tipe_penilaian` + `iki_sub_skala` untuk tier; PROPORSIONAL dan LOOKUP_JABATAN = strategi PHP terkode. DILARANG `eval` / rumus string dari DB |
-| PIC 1/2/3 tidak ada level di pivot | `iku_pic.level` |
-| Katalog per unit tetapi tabel tanpa `unit_kerja_id` | Tambah `unit_kerja_id` |
-| Struktur IKI dan SUB IKI duplikat kolom | Satu `iki` (klaster) + `iki_sub` (komponen) |
-| Race: dua admin simpan target sama / klik ganda | Unique + `upsert`, tombol disable, `updated_at` optimistic check |
-| Siklus hirarki `unit_kerja` | Guard anti-siklus di Service + test |
-| Orphan saat hapus master | FK `restrict`, `aktif`/soft delete, pesan "masih dipakai oleh N data" |
-| Nilai turunan (capaian, skor) tersimpan ganda | Hitung di satu Service; simpan hanya bila perlu snapshot dan dalam transaksi yang sama |
-| `COUNTIF`/`SUM` Excel | Agregat SQL (`withCount`, `GROUP BY`) |
-| Dua migrasi satu timestamp / migrasi pushed diedit | Aturan §1 + `WORKFLOW.md` |
-| Jumlah butir katalog berbeda antar dokumen (448 SK, 661 kontrak 18 unit, 104 fakultas) | Tidak dipaksa cocok; dicatat sebagai temuan, input via UI mengikuti keputusan user |
-| Audit log tak terbatas | Rentang tanggal wajib; indeks `created_at`; payload whitelist |
-
-## 5. Invariant Domain
-
-- `iku_target` unik per (`iku_id`,`unit_kerja_id`,`tahun`); `iku_realisasi` unik per (…,`periode_ke`).
-- Capaian IKU = (`realisasi` / `target`) × 100% untuk kebanyakan IKU; beberapa IKU memakai "penyesuaian" (baca Lampiran II per IKU
-  sebelum mengimplementasikan; jangan menyamaratakan). `polaritas` menentukan arah.
-- Skor IKI per SDM dibatasi `bobot_maks` klaster dan total ≤ 150%. Komponen "Pilihan Strategis" = pilih salah satu.
-- `kategori_sdm` menentukan skema (Dosen ≠ Tendik). `kode` IKI unik per kategori.
-- Semua aksi tulis meninggalkan satu baris `audit_log` dalam transaksi yang sama.
+| Sasaran lintas kelompok | `kelompok_indikator_id` di `iku` |
+| Target per tahun berbeda (SK 2026–2029) | IKU per tahun (note.txt) + `tahun_anggaran` |
+| Target/realisasi per unit | `iku_unit_kerja`; level universitas tetap di `iku` |
+| IKU "semakin kecil semakin baik" (27 masa tunggu, 39 peringkat) | `polaritas` |
+| IKU Rupiah/absolut tanpa pembilang/penyebut | kolom nullable; capaian = realisasi/target |
+| Satuan dokumen 17 varian | dinormalisasi ke 15 di `satuan.json` |
+| PIC tanpa level; jabatan 88 varian | `level_pic`; 73 jabatan hasil normalisasi di `jabatan.json` |
+| Klik ganda / dua admin menyimpan bersamaan | unique constraint + `updateOrCreate`, tombol disable, cek `updated_at` |
+| Orphan saat hapus master | FK restrict + soft delete; pesan "masih dipakai oleh N data" |
+| Nilai turunan (capaian, skor) | dihitung di satu Service, tidak disimpan ganda |
+| Excel `COUNTIF/SUM` | agregat SQL (`withCount`, `GROUP BY`) |
+| N+1 di daftar IKU (relasi banyak) | eager load `with([...])`, select kolom terbatas |
+| Jumlah katalog beda antar dokumen (448/661/104) | tidak di-seed dari docs; diinput admin |
 
 ## 6. Pertanyaan Terbuka (jangan ditebak; tanyakan ke user)
 
-1. **Rumus Rupiah/tunjangan remunerasi**: ada, dokumennya belum diberikan. Perhitungan nominal = non-goal sampai dokumen datang.
-   Rancang agar bisa diperluas (tabel hasil per pegawai per periode) tanpa mengubah skor IKI.
-2. **Daftar final ±7 role** dan hak tiap role (saat ini hanya `super_admin`, `pegawai`).
-3. **Nama aplikasi final** (jangan hardcode; pakai `config('app.name')`).
-4. Referensi IKI: IKI-1 berlabel "Wajib Dasar (50%)" tetapi bobot 0,8 (80%). Tampak tidak konsisten; tanyakan manajer sebelum menyimpan bobot.
-5. Apakah target unit selalu turunan penuh dari target universitas, atau diinput bebas per unit.
+1. **Rumus Rupiah/tunjangan remunerasi**: dokumen belum diberikan. Non-goal sampai ada.
+2. **Daftar final ±7 role** (saat ini `super_admin`, `pegawai`).
+3. **Nama aplikasi final** (pakai `config('app.name')`).
+4. IKI-1 berlabel "Wajib Dasar (50%)" tetapi bobot 0,8: seeder memakai 80; konfirmasi manajer.
+5. Realisasi per triwulan: saat ini satu nilai per tahun (note.txt), `periode_waktu` default `triwulan`. Tabel per periode ditambah saat modul input realisasi.
+6. Target unit: turunan dari target universitas atau diinput bebas per unit.
+7. Sifat komponen untuk Dosen IKI-3A/3B, IKI-4B dan Tendik IKI-2A/2B tidak disebut dokumen (dibiarkan kosong).

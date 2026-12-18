@@ -1,0 +1,74 @@
+[
+  {
+    "kode_unit": "FAK-PASCA",
+    "nama_unit": "Fakultas & Pascasarjana"
+  },
+  {
+    "kode_unit": "BIRO-AUPK",
+    "nama_unit": "Biro Administrasi Umum, Perencanaan & Keuangan (AUPK)"
+  },
+  {
+    "kode_unit": "TIM-KEU",
+    "nama_unit": "Tim Keuangan dan Pelaporan"
+  },
+  {
+    "kode_unit": "BIRO-AAKK",
+    "nama_unit": "Biro Administrasi Akademik, Kemahasiswaan & Kerja Sama (AAKK)"
+  },
+  {
+    "kode_unit": "LP2M",
+    "nama_unit": "Lembaga Penelitian & Pengabdian kepada Masyarakat (LP2M)"
+  },
+  {
+    "kode_unit": "BAG-AKD",
+    "nama_unit": "Bagian Akademik"
+  },
+  {
+    "kode_unit": "UPT-PERPUS",
+    "nama_unit": "Pusat Perpustakaan"
+  },
+  {
+    "kode_unit": "HUMAS",
+    "nama_unit": "Humas"
+  },
+  {
+    "kode_unit": "PUSTIPADA",
+    "nama_unit": "Pustipada"
+  },
+  {
+    "kode_unit": "BMN",
+    "nama_unit": "Barang Milik Negara (BMN)"
+  },
+  {
+    "kode_unit": "PLI",
+    "nama_unit": "Pusat Layanan Internasional"
+  },
+  {
+    "kode_unit": "TIM-SDM",
+    "nama_unit": "Tim SDM"
+  },
+  {
+    "kode_unit": "PUSBANGNIS",
+    "nama_unit": "Pusat Pengembangan Bisnis"
+  },
+  {
+    "kode_unit": "TIM-ORTALA",
+    "nama_unit": "Tim Ortala"
+  },
+  {
+    "kode_unit": "PUSBA",
+    "nama_unit": "Pusat Bahasa"
+  },
+  {
+    "kode_unit": "TIM-REN",
+    "nama_unit": "Tim Perencanaan"
+  },
+  {
+    "kode_unit": "SPI",
+    "nama_unit": "Satuan Pengawasan Internal (SPI)"
+  },
+  {
+    "kode_unit": "TU",
+    "nama_unit": "Tata Usaha"
+  }
+]

@@ -39,6 +39,9 @@
 - JANGAN mengedit migrasi yang sudah di-push; buat migrasi baru. Migrasi yang belum di-push dan bentrok urutan: rename milikmu.
 - Dua orang menambah tabel bersamaan: pastikan nama tabel/kolom/indeks tidak bentrok sebelum push (grep `Schema::create`).
 - Jangan jalankan perintah destruktif ke DB bersama (lihat `SECURITY.md` §8).
+- **Pengecualian sekali (skema v1, UUID)**: migrasi dasar `users` ditulis ulang ke UUID. Setelah pull commit itu, tiap dev
+  menjalankan SENDIRI di DB LOKAL-nya: `php artisan migrate:fresh --seed`. Agent tidak menjalankan ini tanpa perintah user.
+  Setelah itu aturan "migrasi yang sudah di-push tidak diedit" berlaku penuh.
 
 ## 5. Sebelum Push
 

@@ -1,0 +1,294 @@
+[
+  {
+    "kode_jabatan": "JBT-001",
+    "nama_jabatan": "Wakil Rektor Bidang AUPK"
+  },
+  {
+    "kode_jabatan": "JBT-002",
+    "nama_jabatan": "Kepala Biro AUPK"
+  },
+  {
+    "kode_jabatan": "JBT-003",
+    "nama_jabatan": "Dekan Fakultas"
+  },
+  {
+    "kode_jabatan": "JBT-004",
+    "nama_jabatan": "Direktur Pascasarjana"
+  },
+  {
+    "kode_jabatan": "JBT-005",
+    "nama_jabatan": "Ketua Tim Keuangan & Akuntansi"
+  },
+  {
+    "kode_jabatan": "JBT-006",
+    "nama_jabatan": "Ketua Tim Perencanaan"
+  },
+  {
+    "kode_jabatan": "JBT-007",
+    "nama_jabatan": "Wakil Dekan II"
+  },
+  {
+    "kode_jabatan": "JBT-008",
+    "nama_jabatan": "Wakil Direktur II Pascasarjana"
+  },
+  {
+    "kode_jabatan": "JBT-009",
+    "nama_jabatan": "Bendahara Penerimaan"
+  },
+  {
+    "kode_jabatan": "JBT-010",
+    "nama_jabatan": "Ketua UPZ / Lembaga Wakaf UINSU"
+  },
+  {
+    "kode_jabatan": "JBT-011",
+    "nama_jabatan": "Pengelola UPZ UINSU"
+  },
+  {
+    "kode_jabatan": "JBT-012",
+    "nama_jabatan": "Pengelola Nazhir Wakaf"
+  },
+  {
+    "kode_jabatan": "JBT-013",
+    "nama_jabatan": "Kepala UPT Pusat Pengembangan Bisnis (Pusbangnis)"
+  },
+  {
+    "kode_jabatan": "JBT-014",
+    "nama_jabatan": "Sekretaris Pusbangnis"
+  },
+  {
+    "kode_jabatan": "JBT-015",
+    "nama_jabatan": "Ketua Tim BMN & Rumah Tangga"
+  },
+  {
+    "kode_jabatan": "JBT-016",
+    "nama_jabatan": "Manajer Unit Usaha BLU"
+  },
+  {
+    "kode_jabatan": "JBT-017",
+    "nama_jabatan": "Bendahara Pengeluaran/Penerimaan BLU"
+  },
+  {
+    "kode_jabatan": "JBT-018",
+    "nama_jabatan": "Ketua SPI"
+  },
+  {
+    "kode_jabatan": "JBT-019",
+    "nama_jabatan": "Bendahara BLU"
+  },
+  {
+    "kode_jabatan": "JBT-020",
+    "nama_jabatan": "Ketua LPM"
+  },
+  {
+    "kode_jabatan": "JBT-021",
+    "nama_jabatan": "Ketua Tim OKH"
+  },
+  {
+    "kode_jabatan": "JBT-022",
+    "nama_jabatan": "Sekretaris LPM"
+  },
+  {
+    "kode_jabatan": "JBT-023",
+    "nama_jabatan": "Kepala Bagian TU"
+  },
+  {
+    "kode_jabatan": "JBT-024",
+    "nama_jabatan": "Kepala Biro AAKK"
+  },
+  {
+    "kode_jabatan": "JBT-025",
+    "nama_jabatan": "Kepala Bagian Akademik"
+  },
+  {
+    "kode_jabatan": "JBT-026",
+    "nama_jabatan": "Kepala UPT PTIPD"
+  },
+  {
+    "kode_jabatan": "JBT-027",
+    "nama_jabatan": "Sekretaris UPT PTIPD"
+  },
+  {
+    "kode_jabatan": "JBT-028",
+    "nama_jabatan": "Koordinator Infrastruktur Jaringan & Keamanan Siber"
+  },
+  {
+    "kode_jabatan": "JBT-029",
+    "nama_jabatan": "Wakil Rektor Bidang Akademik"
+  },
+  {
+    "kode_jabatan": "JBT-030",
+    "nama_jabatan": "Wakil Rektor Bidang Kemahasiswaan"
+  },
+  {
+    "kode_jabatan": "JBT-031",
+    "nama_jabatan": "Ketua Tim Admisi"
+  },
+  {
+    "kode_jabatan": "JBT-032",
+    "nama_jabatan": "Wakil Dekan I"
+  },
+  {
+    "kode_jabatan": "JBT-033",
+    "nama_jabatan": "Wakil Dekan III"
+  },
+  {
+    "kode_jabatan": "JBT-034",
+    "nama_jabatan": "Ketua Program Studi"
+  },
+  {
+    "kode_jabatan": "JBT-035",
+    "nama_jabatan": "Tim Taskforce Pembukaan Prodi"
+  },
+  {
+    "kode_jabatan": "JBT-036",
+    "nama_jabatan": "Wakil Rektor Bidang Kerja Sama dan Pengembangan Lembaga"
+  },
+  {
+    "kode_jabatan": "JBT-037",
+    "nama_jabatan": "Kepala Pusat Layanan Internasional"
+  },
+  {
+    "kode_jabatan": "JBT-038",
+    "nama_jabatan": "Koordinator International Office"
+  },
+  {
+    "kode_jabatan": "JBT-039",
+    "nama_jabatan": "Kepala Pusat Kemahasiswaan"
+  },
+  {
+    "kode_jabatan": "JBT-040",
+    "nama_jabatan": "Koordinator Kemahasiswaan & MBKM"
+  },
+  {
+    "kode_jabatan": "JBT-041",
+    "nama_jabatan": "Kepala Bagian Akademik & Kemahasiswaan"
+  },
+  {
+    "kode_jabatan": "JBT-042",
+    "nama_jabatan": "Pengelola Beasiswa"
+  },
+  {
+    "kode_jabatan": "JBT-043",
+    "nama_jabatan": "Kepala Pusat Audit & Pengendalian Mutu"
+  },
+  {
+    "kode_jabatan": "JBT-044",
+    "nama_jabatan": "Kepala Pusat Pengembangan Standar Mutu"
+  },
+  {
+    "kode_jabatan": "JBT-045",
+    "nama_jabatan": "Kepala Lab"
+  },
+  {
+    "kode_jabatan": "JBT-046",
+    "nama_jabatan": "Ketua UPM Fakultas"
+  },
+  {
+    "kode_jabatan": "JBT-047",
+    "nama_jabatan": "Ketua GKM Prodi"
+  },
+  {
+    "kode_jabatan": "JBT-048",
+    "nama_jabatan": "Ketua LP2M"
+  },
+  {
+    "kode_jabatan": "JBT-049",
+    "nama_jabatan": "Kepala Pusat Pengembangan Kurikulum LPM"
+  },
+  {
+    "kode_jabatan": "JBT-050",
+    "nama_jabatan": "Sekretaris LP2M"
+  },
+  {
+    "kode_jabatan": "JBT-051",
+    "nama_jabatan": "Kepala Pusat Penelitian & Publikasi Ilmiah"
+  },
+  {
+    "kode_jabatan": "JBT-052",
+    "nama_jabatan": "Kepala UPT Perpustakaan"
+  },
+  {
+    "kode_jabatan": "JBT-053",
+    "nama_jabatan": "Kepala Pusat Publikasi Ilmiah & HAKI"
+  },
+  {
+    "kode_jabatan": "JBT-054",
+    "nama_jabatan": "Pengelola Rumah Jurnal UINSU"
+  },
+  {
+    "kode_jabatan": "JBT-055",
+    "nama_jabatan": "Kepala Pusat Pengabdian kepada Masyarakat"
+  },
+  {
+    "kode_jabatan": "JBT-056",
+    "nama_jabatan": "Koordinator Layanan Perpustakaan & Repository"
+  },
+  {
+    "kode_jabatan": "JBT-057",
+    "nama_jabatan": "Pustakawan Madya/Muda"
+  },
+  {
+    "kode_jabatan": "JBT-058",
+    "nama_jabatan": "Kepala Pusat Karier & Alumni (CDCC)"
+  },
+  {
+    "kode_jabatan": "JBT-059",
+    "nama_jabatan": "Ketua LSP UINSU"
+  },
+  {
+    "kode_jabatan": "JBT-060",
+    "nama_jabatan": "Kepala UPT Pusat Bahasa"
+  },
+  {
+    "kode_jabatan": "JBT-061",
+    "nama_jabatan": "Pengurus LSP UINSU"
+  },
+  {
+    "kode_jabatan": "JBT-062",
+    "nama_jabatan": "Sekretaris UPT Pusat Bahasa"
+  },
+  {
+    "kode_jabatan": "JBT-063",
+    "nama_jabatan": "Pengurus IKA UINSU"
+  },
+  {
+    "kode_jabatan": "JBT-064",
+    "nama_jabatan": "Ketua Tim Kerja Sama & Kelembagaan"
+  },
+  {
+    "kode_jabatan": "JBT-065",
+    "nama_jabatan": "Kepala UPT Ma'had Al-Jami'ah"
+  },
+  {
+    "kode_jabatan": "JBT-066",
+    "nama_jabatan": "Kepala Rumah Moderasi Beragama"
+  },
+  {
+    "kode_jabatan": "JBT-067",
+    "nama_jabatan": "Sekretaris UPT Ma'had"
+  },
+  {
+    "kode_jabatan": "JBT-068",
+    "nama_jabatan": "Koordinator Tahfidz & Ibadah Ma'had"
+  },
+  {
+    "kode_jabatan": "JBT-069",
+    "nama_jabatan": "Sekretaris SPI"
+  },
+  {
+    "kode_jabatan": "JBT-070",
+    "nama_jabatan": "Pengelola LBH UINSU"
+  },
+  {
+    "kode_jabatan": "JBT-071",
+    "nama_jabatan": "Kepala Pusat Pemeringkatan & Reputasi LPM"
+  },
+  {
+    "kode_jabatan": "JBT-072",
+    "nama_jabatan": "Wakil Direktur I Pascasarjana"
+  },
+  {
+    "kode_jabatan": "JBT-073",
+    "nama_jabatan": "Ketua Tim Admisi & Kerja Sama"
+  }
+]

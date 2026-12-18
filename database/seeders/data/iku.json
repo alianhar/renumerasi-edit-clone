@@ -1,0 +1,1807 @@
+[
+  {
+    "kode_iku": "IKU.UINSU.01",
+    "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+    "sasaran_indikator": "EBITDA margin",
+    "indikator_sasaran_program": "Persentase EBITDA Margin Operasional BLU UINSU Medan",
+    "deskripsi_indikator_sasaran_program": "Rasio surplus/defisit sebelum pendapatan/beban keuangan dan pajak ditambah penyusutan, amortisasi, dan cadangan piutang dibandingkan total pendapatan operasional (APBN RM + PNBP BLU) yang disahkan SP2B.",
+    "formula_perhitungan": "Realisasi: ((Pendapatan APBN RM + Pendapatan PNBP) - (Beban Operasional - Beban Keuangan - Pajak - Penyusutan/Amortisasi - Penyisihan Piutang)) / (Pendapatan APBN RM + Pendapatan PNBP) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "10",
+      "2027": "12",
+      "2028": "14",
+      "2029": "15"
+    },
+    "target_teks": {
+      "2026": "10%",
+      "2027": "12%",
+      "2028": "14%",
+      "2029": "15%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-005",
+        "JBT-006",
+        "JBT-007",
+        "JBT-008"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Keuangan BLU",
+      "Laporan Keuangan Audited",
+      "BIOS Kemenkeu"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.02",
+    "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+    "sasaran_indikator": "Jumlah pendapatan PNBP operasional",
+    "indikator_sasaran_program": "Realisasi Pendapatan PNBP Operasional BLU UINSU Medan yang Disahkan (SP2B)",
+    "deskripsi_indikator_sasaran_program": "Akumulasi pendapatan BLU yang diperoleh sebagai imbalan atas jasa layanan pendidikan dan layanan penunjang sah lainnya (tidak termasuk RM APBN) yang telah disahkan melalui SP2B pada tahun anggaran berjalan.",
+    "formula_perhitungan": "Realisasi: Total Pendapatan Operasional BLU (Jasa Layanan Pendidikan + Pendapatan Sah Lainnya) yang disahkan SP2B tahun berjalan Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Rupiah (Rp)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "173000000000",
+      "2027": "181650000000",
+      "2028": "190732500000",
+      "2029": "200269125000"
+    },
+    "target_teks": {
+      "2026": "Rp173.000.000.000",
+      "2027": "Rp181.650.000.000",
+      "2028": "Rp190.732.500.000",
+      "2029": "Rp200.269.125.000"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-005",
+        "JBT-006",
+        "JBT-009"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Keuangan BLU",
+      "SP2B SAKTI",
+      "BIOS Kemenkeu"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.03",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Jumlah pendapatan PNBP operasional",
+    "indikator_sasaran_program": "Jumlah Penghimpunan dan Penyaluran Dana Zakat, Infak, Sedekah, dan Wakaf (ZISWAF) Produktif untuk Pendidikan",
+    "deskripsi_indikator_sasaran_program": "Total dana Zakat, Infak, Sedekah (ZIS) melalui UPZ dan hasil pengembangan Wakaf Uang/Produktif yang terhimpun serta disalurkan secara akuntabel sebagai pelengkap pendanaan pendidikan.",
+    "formula_perhitungan": "Realisasi: Total Dana ZIS Terhimpun/Tersalurkan + Hasil Pengembangan Wakaf untuk Pendidikan (Rp) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Rupiah (Rp)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "1500000000",
+      "2027": "2000000000",
+      "2028": "2500000000",
+      "2029": "3000000000"
+    },
+    "target_teks": {
+      "2026": "Rp1.500.000.000",
+      "2027": "Rp2.000.000.000",
+      "2028": "Rp2.500.000.000",
+      "2029": "Rp3.000.000.000"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-010"
+      ],
+      "3": [
+        "JBT-011",
+        "JBT-012",
+        "JBT-005"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard UPZ",
+      "Laporan Keuangan Dana Kelolaan ZISWAF"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.04",
+    "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+    "sasaran_indikator": "Jumlah pendapatan BLU dari optimalisasi aset dan kerja sama",
+    "indikator_sasaran_program": "Jumlah Pendapatan BLU dari Optimalisasi Aset Tetap, Unit Bisnis, dan Kerja Sama Non-Tridharma",
+    "deskripsi_indikator_sasaran_program": "Realisasi pendapatan bruto BLU dari pendayagunaan aset tetap/BMN (sewa gedung, aula, lahan Sena/Tuntungan/Helvetia, peralatan), unit usaha berizin (Klinik, Hotel, Foodcourt, Bakery, Catering, Tour, Smart Water), dan KSO non-tridharma.",
+    "formula_perhitungan": "Realisasi: Pendapatan Optimalisasi Aset Tetap + Pendapatan Unit Usaha Pusbangnis + Pendapatan KSO Non-Tridharma (Rp) Capaian: (Realisasi / Target) x 100% (dengan penyesuaian insentif/disinsentif SOP & SI Aset)",
+    "satuan": "Rupiah (Rp)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "6500000000",
+      "2027": "8000000000",
+      "2028": "10000000000",
+      "2029": "12500000000"
+    },
+    "target_teks": {
+      "2026": "Rp6.500.000.000",
+      "2027": "Rp8.000.000.000",
+      "2028": "Rp10.000.000.000",
+      "2029": "Rp12.500.000.000"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-013"
+      ],
+      "3": [
+        "JBT-014",
+        "JBT-015",
+        "JBT-016"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Keuangan BLU",
+      "Laporan Pendapatan Pusbangnis",
+      "Laporan BMN"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.05",
+    "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+    "sasaran_indikator": "Jumlah pendapatan BLU dari optimalisasi aset dan kerja sama",
+    "indikator_sasaran_program": "Jumlah Pendapatan BLU dari Optimalisasi Aset Lancar (Pengelolaan Kas & Investasi Jangka Pendek)",
+    "deskripsi_indikator_sasaran_program": "Pengembalian finansial dari aktivitas penempatan kas menganggur (idle cash) pada instrumen investasi jangka pendek aman (Deposito Syariah/Konvensional 3-12 bulan, DOC) dan jasa lembaga keuangan sesuai PMK 129/2020 jo. PMK 202/2022.",
+    "formula_perhitungan": "Realisasi: Total Pendapatan Bagi Hasil/Bunga Deposito + Jasa Layanan Perbankan BLU yang disahkan SP2B Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Rupiah (Rp)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "4200000000",
+      "2027": "4500000000",
+      "2028": "4800000000",
+      "2029": "5200000000"
+    },
+    "target_teks": {
+      "2026": "Rp4.200.000.000",
+      "2027": "Rp4.500.000.000",
+      "2028": "Rp4.800.000.000",
+      "2029": "Rp5.200.000.000"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-013"
+      ],
+      "3": [
+        "JBT-005",
+        "JBT-017"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Keuangan BLU",
+      "Rekening Koran",
+      "SP2B SAKTI"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.06",
+    "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+    "sasaran_indikator": "Tingkat perencanaan dan pengelolaan rekening Badan Layanan Umum",
+    "indikator_sasaran_program": "Indeks Akurasi Perencanaan Kas, Likuiditas, dan Kepatuhan Pengelolaan Rekening BLU",
+    "deskripsi_indikator_sasaran_program": "Ukuran kualitas perencanaan keuangan, akurasi proyeksi pendapatan/belanja (RBA), ketepatan waktu pengesahan SP2B, izin pembukaan rekening dana kelolaan, rasio lancar, dan rasio optimalisasi kas BLU.",
+    "formula_perhitungan": "Realisasi: Komposit Skor BIOS Kemenkeu: (50% Rasio Lancar & Akurasi Proyeksi RBA/SP2B) + (50% Rasio Optimalisasi Kas & Kepatuhan Rekening) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Indeks (Skala 4)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "3.50",
+      "2027": "3.60",
+      "2028": "3.75",
+      "2029": "3.85"
+    },
+    "target_teks": {
+      "2026": "3,50",
+      "2027": "3,60",
+      "2028": "3,75",
+      "2029": "3,85"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-018"
+      ],
+      "3": [
+        "JBT-005",
+        "JBT-006",
+        "JBT-019"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Keuangan BLU",
+      "BIOS Kemenkeu",
+      "SAKTI"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.07",
+    "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+    "sasaran_indikator": "Indeks peningkatan efisiensi layanan BLU",
+    "indikator_sasaran_program": "Indeks Peningkatan Efisiensi Biaya dan Kepuasan Layanan Operasional BLU",
+    "deskripsi_indikator_sasaran_program": "Indikator gabungan yang mengukur pertumbuhan efisiensi penyelenggaraan layanan BLU (perbandingan biaya operasional terhadap output layanan akademik/manajemen) serta tingkat kepuasan pengguna layanan sesuai standar BAN-PT/LAM.",
+    "formula_perhitungan": "Realisasi: 50% Indeks Efisiensi Biaya Layanan ((Efisiensi t - Efisiensi t-1)/Efisiensi t-1) + 50% Indeks Survei Kepuasan Layanan Terintegrasi Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Indeks (Skala 4)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "3.20",
+      "2027": "3.35",
+      "2028": "3.50",
+      "2029": "3.65"
+    },
+    "target_teks": {
+      "2026": "3,20",
+      "2027": "3,35",
+      "2028": "3,50",
+      "2029": "3,65"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-020",
+        "JBT-003"
+      ],
+      "3": [
+        "JBT-005",
+        "JBT-021",
+        "JBT-022",
+        "JBT-023"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard LPM",
+      "Laporan Keuangan BLU"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.08",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Indeks peningkatan efisiensi layanan BLU",
+    "indikator_sasaran_program": "Persentase Pemenuhan Kapasitas dan Kualitas Infrastruktur Pembelajaran Terstandar Mutu",
+    "deskripsi_indikator_sasaran_program": "Persentase peningkatan volume kapasitas dan kelayakan kualitas sarana prasarana pembelajaran (gedung perkuliahan, lab, perpustakaan, meubelair, perangkat audio-visual, smart classroom) yang berfungsi optimal sesuai standar SN-Dikti/BAN-PT.",
+    "formula_perhitungan": "Realisasi: ((Kapasitas Infrastruktur Layak Tahun Berjalan / Total Kebutuhan Infrastruktur Standar) x 50%) + ((Peningkatan Kualitas BMN Layak Pakai) x 50%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "75",
+      "2027": "82",
+      "2028": "88",
+      "2029": "95"
+    },
+    "target_teks": {
+      "2026": "75%",
+      "2027": "82%",
+      "2028": "88%",
+      "2029": "95%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-024",
+        "JBT-003"
+      ],
+      "3": [
+        "JBT-015",
+        "JBT-025",
+        "JBT-007"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard SIMAK-BMN",
+      "Laporan Audit Infrastruktur Tahunan"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.09",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Indeks peningkatan efisiensi layanan BLU",
+    "indikator_sasaran_program": "Persentase Ketersediaan dan Keandalan Infrastruktur serta Layanan Teknologi Informasi Kampus",
+    "deskripsi_indikator_sasaran_program": "Tingkat ketersediaan infrastruktur jaringan internet kampus berkecepatan tinggi, kapasitas penyimpanan data center, keamanan informasi, pembaruan perangkat keras/lunak, serta kecepatan respons helpdesk TI sesuai SLA.",
+    "formula_perhitungan": "Realisasi: Rata-rata komposit: Uptime Jaringan (%) + Kepatuhan Keamanan Data (%) + Pemenuhan SLA Helpdesk & Standar Layanan TI (%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "85",
+      "2027": "90",
+      "2028": "95",
+      "2029": "98"
+    },
+    "target_teks": {
+      "2026": "85%",
+      "2027": "90%",
+      "2028": "95%",
+      "2029": "98%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-026",
+        "JBT-002"
+      ],
+      "3": [
+        "JBT-027",
+        "JBT-028"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Monitoring Jaringan",
+      "SLA UPT PTIPD"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.10",
+    "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+    "sasaran_indikator": "Persentase penyelesaian modernisasi pengelolaan BLU",
+    "indikator_sasaran_program": "Persentase Penyelesaian Modernisasi Tata Kelola, Digitalisasi ERP/BIOS, dan Skor Maturity Rating BLU",
+    "deskripsi_indikator_sasaran_program": "Tingkat penyelesaian digitalisasi tata kelola BLU (integrasi webservice BIOS, ERP keuangan/e-budgeting, CMS perbankan, dashboard kinerja, adopsi inovasi TI) serta capaian skor BLU Maturity Rating pada 6 aspek penilaian Kemenkeu.",
+    "formula_perhitungan": "Realisasi: (Skor Tahapan Modernisasi Sistem BLU & Integrasi BIOS x 60%) + ((Skor Maturity Rating / Target 4.0) x 40%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "90",
+      "2027": "95",
+      "2028": "98",
+      "2029": "100"
+    },
+    "target_teks": {
+      "2026": "90%",
+      "2027": "95%",
+      "2028": "98%",
+      "2029": "100%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-026",
+        "JBT-020",
+        "JBT-018"
+      ],
+      "3": [
+        "JBT-005",
+        "JBT-006",
+        "JBT-027",
+        "JBT-022"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Modernisasi BLU",
+      "BIOS Kemenkeu",
+      "Pustipada (UPT PTIPD)"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.11",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Persentase peningkatan jumlah mahasiswa pada PTK Islam",
+    "indikator_sasaran_program": "Persentase Pertumbuhan Bersih (Net Increase) Mahasiswa Aktif Jenjang S1, S2, S3, dan Profesi",
+    "deskripsi_indikator_sasaran_program": "Persentase selisih bersih jumlah mahasiswa aktif (registrasi/daftar ulang pada S1, S2, S3, dan Profesi yang tercatat di PDDIKTI/EMIS) tahun berjalan (n) dibandingkan tahun sebelumnya (n-1), tidak termasuk mahasiswa cuti/nonaktif.",
+    "formula_perhitungan": "Realisasi: ((Jumlah Mahasiswa Aktif Tahun n - Jumlah Mahasiswa Aktif Tahun n-1) / Jumlah Mahasiswa Aktif Tahun n-1) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "3.0",
+      "2027": "3.5",
+      "2028": "4.0",
+      "2029": "4.5"
+    },
+    "target_teks": {
+      "2026": "3,0%",
+      "2027": "3,5%",
+      "2028": "4,0%",
+      "2029": "4,5%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029",
+        "JBT-030"
+      ],
+      "2": [
+        "JBT-024",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-025",
+        "JBT-031",
+        "JBT-032",
+        "JBT-033",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD",
+      "PDDIKTI",
+      "EMIS PTKI"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.12",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Persentase peningkatan jumlah mahasiswa pada PTK Islam",
+    "indikator_sasaran_program": "Jumlah Pembukaan Program Studi Baru Berbasis Kebutuhan DUDI serta Penataan Nomenklatur Prodi",
+    "deskripsi_indikator_sasaran_program": "Jumlah program studi baru jenjang S1, S2, S3, dan Profesi yang memperoleh izin operasional resmi (termasuk Kedokteran, Sains/Teknologi, dan Pascasarjana) serta penyelesaian penataan nomenklatur prodi lama sesuai PMA/KMA.",
+    "formula_perhitungan": "Realisasi: Jumlah SK Izin Operasional Prodi Baru Terbit + Jumlah SK Penataan/Konversi Nomenklatur Prodi Tahun Berjalan Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Prodi",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "6",
+      "2027": "8",
+      "2028": "8",
+      "2029": "10"
+    },
+    "target_teks": {
+      "2026": "6 Prodi",
+      "2027": "8 Prodi",
+      "2028": "8 Prodi",
+      "2029": "10 Prodi"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-003",
+        "JBT-004",
+        "JBT-020",
+        "JBT-024"
+      ],
+      "3": [
+        "JBT-032",
+        "JBT-035",
+        "JBT-022",
+        "JBT-025"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard LPM",
+      "Aplikasi e-Prodi Kemenag-Kemendiktisaintek",
+      "PDDIKTI"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.13",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Persentase peningkatan jumlah mahasiswa pada PTK Islam",
+    "indikator_sasaran_program": "Jumlah Mahasiswa Asing Aktif pada Program Reguler (Full-Degree) dan Pertukaran Jangka Panjang",
+    "deskripsi_indikator_sasaran_program": "Jumlah individu berpaspor non-WNI yang terdaftar resmi sebagai mahasiswa aktif di SIAKAD/PDDIKTI pada program S1, S2, S3, atau program non-gelar minimal 1 semester (6 bulan), tidak termasuk kursus singkat/cuti.",
+    "formula_perhitungan": "Realisasi: Jumlah Mahasiswa Asing Aktif pada Tahun Akademik Berjalan (S1 + S2 + S3 + Exchange >= 6 bulan) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Orang",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "60",
+      "2027": "80",
+      "2028": "100",
+      "2029": "125"
+    },
+    "target_teks": {
+      "2026": "60 Orang",
+      "2027": "80 Orang",
+      "2028": "100 Orang",
+      "2029": "125 Orang"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-036"
+      ],
+      "2": [
+        "JBT-037",
+        "JBT-003",
+        "JBT-004",
+        "JBT-024"
+      ],
+      "3": [
+        "JBT-038",
+        "JBT-033",
+        "JBT-034",
+        "JBT-031"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD",
+      "PDDIKTI",
+      "Laporan International Office"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.14",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Persentase peningkatan jumlah mahasiswa pada PTK Islam",
+    "indikator_sasaran_program": "Persentase Mahasiswa Berprestasi Tingkat Nasional/Internasional dan Mengikuti Program MBKM/Mobilitas Global",
+    "deskripsi_indikator_sasaran_program": "Persentase mahasiswa aktif yang meraih kejuaraan akademik/non-akademik tingkat nasional (>=2 provinsi) atau internasional (>=2 negara), menjadi presenter konferensi internasional, atau mengikuti program MBKM/pertukaran mahasiswa.",
+    "formula_perhitungan": "Realisasi: (Jumlah Mahasiswa Aktif Berprestasi Nas/Int + Mahasiswa Presenter Int + Mahasiswa Peserta MBKM) / Total Mahasiswa Aktif x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "5.0",
+      "2027": "6.5",
+      "2028": "8.0",
+      "2029": "10.0"
+    },
+    "target_teks": {
+      "2026": "5,0%",
+      "2027": "6,5%",
+      "2028": "8,0%",
+      "2029": "10,0%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-030"
+      ],
+      "2": [
+        "JBT-003",
+        "JBT-024",
+        "JBT-039"
+      ],
+      "3": [
+        "JBT-033",
+        "JBT-034",
+        "JBT-040"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD (Menu SKKM/Prestasi)",
+      "Dashboard Kemahasiswaan"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.15",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Persentase peningkatan jumlah mahasiswa pada PTK Islam",
+    "indikator_sasaran_program": "Persentase Mahasiswa Penerima Beasiswa Afirmasi, Prestasi, KIP Kuliah, dan Lanjut Studi Pascasarjana",
+    "deskripsi_indikator_sasaran_program": "Proporsi mahasiswa aktif yang menerima bantuan pembiayaan pendidikan/beasiswa yang bersumber dari APBN (KIP Kuliah/Afirmasi), BLU UINSU (Prestasi/Asing/Fast-Track S2), maupun mitra eksternal/UPZ.",
+    "formula_perhitungan": "Realisasi: (Jumlah Mahasiswa Aktif Penerima Beasiswa Seluruh Skema / Total Mahasiswa Aktif) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "18.0",
+      "2027": "20.0",
+      "2028": "22.0",
+      "2029": "25.0"
+    },
+    "target_teks": {
+      "2026": "18,0%",
+      "2027": "20,0%",
+      "2028": "22,0%",
+      "2029": "25,0%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-030"
+      ],
+      "2": [
+        "JBT-024",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-041",
+        "JBT-033",
+        "JBT-042"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD",
+      "Dashboard Kemahasiswaan",
+      "Laporan Keuangan BLU"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.16",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Nilai Skor Rata-Rata Akreditasi Nasional (BAN-PT/LAM) Seluruh Program Studi",
+    "deskripsi_indikator_sasaran_program": "Rata-rata skor akreditasi aktif dari seluruh program studi (S1, S2, S3, Profesi) yang diterbitkan oleh BAN-PT atau Lembaga Akreditasi Mandiri (LAM) yang sah pada tahun pengukuran.",
+    "formula_perhitungan": "Realisasi: Total Skor Akreditasi Aktif Seluruh Program Studi / Jumlah Total Program Studi Terakreditasi Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Skor (Skala 400)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "335",
+      "2027": "345",
+      "2028": "355",
+      "2029": "365"
+    },
+    "target_teks": {
+      "2026": "335",
+      "2027": "345",
+      "2028": "355",
+      "2029": "365"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-020",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-022",
+        "JBT-043",
+        "JBT-032",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard LPM",
+      "Pangkalan Data BAN-PT",
+      "LAM"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.17",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Jumlah Program Studi dan Unit/Laboratorium yang Meraih Akreditasi/Sertifikasi Internasional",
+    "deskripsi_indikator_sasaran_program": "Akumulasi program studi yang memperoleh akreditasi penuh (bukan membership) dari lembaga akreditasi internasional yang diakui kementerian serta laboratorium/unit kerja yang terakreditasi ISO/KAN.",
+    "formula_perhitungan": "Realisasi: Jumlah Prodi Terakreditasi Internasional Aktif + Jumlah Laboratorium/Unit Terakreditasi Standar Mutu Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Prodi/Unit",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "6",
+      "2027": "10",
+      "2028": "15",
+      "2029": "20"
+    },
+    "target_teks": {
+      "2026": "6 Prodi/Unit",
+      "2027": "10 Prodi/Unit",
+      "2028": "15 Prodi/Unit",
+      "2029": "20 Prodi/Unit"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-020",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-022",
+        "JBT-044",
+        "JBT-032",
+        "JBT-045"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard LPM",
+      "Sertifikat Lembaga Akreditasi Internasional",
+      "KAN"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.18",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Persentase Pelaksanaan Siklus SPMI (PPEPP), Audit Mutu Internal (AMI), dan Kepuasan Pembelajaran (EDOM)",
+    "deskripsi_indikator_sasaran_program": "Persentase program studi yang melaksanakan siklus Penetapan, Pelaksanaan, Evaluasi, Pengendalian, dan Peningkatan (PPEPP) melalui Audit Mutu Internal (AMI) serta pemenuhan standar kepuasan pembelajaran berdasarkan EDOM.",
+    "formula_perhitungan": "Realisasi: (Persentase Prodi Ter-Audit AMI & Tindak Lanjut RTM x 60%) + (Persentase Capaian Skor Kepuasan EDOM >= 3.25 x 40%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "90",
+      "2027": "95",
+      "2028": "98",
+      "2029": "100"
+    },
+    "target_teks": {
+      "2026": "90%",
+      "2027": "95%",
+      "2028": "98%",
+      "2029": "100%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-020",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-022",
+        "JBT-046",
+        "JBT-047"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard SIM-SPMI LPM",
+      "SIAKAD (Modul EDOM)"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.19",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Persentase Program Studi dan Dosen yang Menerapkan Kurikulum OBE Berbasis Wahdatul 'Ulum dan Konvergensi Tridharma",
+    "deskripsi_indikator_sasaran_program": "Persentase dosen aktif tiap program studi yang mengimplementasikan pembelajaran berbasis Outcome-Based Education (OBE) dengan paradigma Wahdatul 'Ulum dan mengintegrasikan hasil penelitian/PkM ke dalam RPS dan bahan ajar.",
+    "formula_perhitungan": "Realisasi: (Jumlah Dosen dengan RPS Konvergensi Riset/PkM & OBE Terverifikasi / Total Dosen Aktif) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "45",
+      "2027": "60",
+      "2028": "75",
+      "2029": "90"
+    },
+    "target_teks": {
+      "2026": "45%",
+      "2027": "60%",
+      "2028": "75%",
+      "2029": "90%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-003",
+        "JBT-004",
+        "JBT-020",
+        "JBT-048"
+      ],
+      "3": [
+        "JBT-032",
+        "JBT-034",
+        "JBT-049"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Aplikasi OBE",
+      "SIAKAD",
+      "Dashboard LPM"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.20",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Jumlah Publikasi Ilmiah Dosen dan Mahasiswa pada Jurnal Nasional Terakreditasi (SINTA) dan Internasional Bereputasi (Scopus/WoS)",
+    "deskripsi_indikator_sasaran_program": "Total artikel ilmiah hasil penelitian dosen dan/atau kolaborasi dosen-mahasiswa yang dipublikasikan pada tahun berjalan di jurnal nasional terakreditasi SINTA (1-6), jurnal internasional bereputasi (Scopus/WoS), dan prosiding terindeks.",
+    "formula_perhitungan": "Realisasi: Jumlah Artikel Jurnal SINTA (1-6) + Artikel Jurnal Internasional Bereputasi (Scopus/WoS) + Artikel Prosiding Terindeks (Dosen & Mahasiswa) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Artikel",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "850",
+      "2027": "1000",
+      "2028": "1200",
+      "2029": "1450"
+    },
+    "target_teks": {
+      "2026": "850 Artikel",
+      "2027": "1.000 Artikel",
+      "2028": "1.200 Artikel",
+      "2029": "1.450 Artikel"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-048",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-050",
+        "JBT-051",
+        "JBT-032",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard LP2M",
+      "SINTA Kemendiktisaintek",
+      "Scopus/WoS"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.21",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Jumlah Luaran Hilirisasi Riset: Buku Ber-ISBN, Kekayaan Intelektual (HAKI/Paten), Sitasi, dan Jurnal Terakreditasi",
+    "deskripsi_indikator_sasaran_program": "Total luaran diseminasi dan hilirisasi penelitian berupa buku referensi/ajar/modul ber-ISBN, sertifikat HAKI/paten terdaftar, diseminasi seminar nas/int, karya tersitasi bereputasi, serta peningkatan akreditasi jurnal UINSU.",
+    "formula_perhitungan": "Realisasi: Jumlah Buku/Modul Ber-ISBN + Sertifikat HAKI/Paten + Prosiding Diseminasi + Jurnal Terakreditasi SINTA Baru/Naik Peringkat Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Luaran",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "350",
+      "2027": "420",
+      "2028": "500",
+      "2029": "600"
+    },
+    "target_teks": {
+      "2026": "350 Luaran",
+      "2027": "420 Luaran",
+      "2028": "500 Luaran",
+      "2029": "600 Luaran"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-048",
+        "JBT-003",
+        "JBT-052"
+      ],
+      "3": [
+        "JBT-053",
+        "JBT-054",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard LP2M",
+      "Repository UINSU",
+      "DJKI Kemenkumham",
+      "ARJUNA"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.22",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Jumlah Program PkM Berdampak Berbasis Madrasah/Pesantren/Masyarakat serta Luaran Publikasi & HAKI PkM",
+    "deskripsi_indikator_sasaran_program": "Total pelaksanaan pengabdian kepada masyarakat (PkM) berbasis roadmap dan lembaga afiliasi Kemenag/pesantren/madrasah yang melibatkan mahasiswa, serta luaran terukur berupa publikasi jurnal SINTA/internasional, buku, dan HAKI PkM.",
+    "formula_perhitungan": "Realisasi: Jumlah Kegiatan PkM Terlaksana (Mandiri/Kolaboratif/KKN Int) + Jumlah Luaran Publikasi/Buku/HAKI Hasil PkM Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Program/Luaran",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "300",
+      "2027": "360",
+      "2028": "430",
+      "2029": "500"
+    },
+    "target_teks": {
+      "2026": "300 Output",
+      "2027": "360 Output",
+      "2028": "430 Output",
+      "2029": "500 Output"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-048",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-055",
+        "JBT-032",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard LP2M",
+      "Litapdimas Kemenag",
+      "SINTA Kemendiktisaintek"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.23",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Indeks Mutu Layanan Literasi Perpustakaan Digital, Akreditasi Perpustakaan, dan Ketersediaan E-Journal Bereputasi",
+    "deskripsi_indikator_sasaran_program": "Indeks komposit kinerja layanan perpustakaan yang mencakup status akreditasi perpustakaan (Perpusnas), kecukupan koleksi buku & database e-journal internasional berlangganan, kompetensi pustakawan, dan kepuasan pemustaka.",
+    "formula_perhitungan": "Realisasi: Komposit Skor Akreditasi Perpustakaan + Rasio Kecukupan E-Journal/Koleksi + Indeks Kepuasan Pemustaka (Skala 4) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Indeks (Skala 4)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "3.40",
+      "2027": "3.55",
+      "2028": "3.70",
+      "2029": "3.85"
+    },
+    "target_teks": {
+      "2026": "3,40",
+      "2027": "3,55",
+      "2028": "3,70",
+      "2029": "3,85"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-052",
+        "JBT-020"
+      ],
+      "3": [
+        "JBT-056",
+        "JBT-057"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard UPT Perpustakaan",
+      "Laporan Akreditasi Perpusnas"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.24",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Persentase dosen dan tenaga kependidikan bersertifikat",
+    "indikator_sasaran_program": "Persentase Dosen dan Tenaga Kependidikan yang Memperoleh Sertifikasi Pendidik dan Sertifikasi Kompetensi Profesi",
+    "deskripsi_indikator_sasaran_program": "Perbandingan jumlah dosen dan tenaga kependidikan aktif (termasuk staf IT, pustakawan, pengelola Puspesa) yang memiliki sertifikasi pendidik (Serdos) atau sertifikasi kompetensi teknis/profesi diakui negara/industri terhadap total pegawai aktif.",
+    "formula_perhitungan": "Realisasi: (Jumlah Dosen & Tendik Aktif Bersertifikat Pendidik/Kompetensi Aktif / Total Dosen & Tendik Aktif) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "55",
+      "2027": "62",
+      "2028": "70",
+      "2029": "78"
+    },
+    "target_teks": {
+      "2026": "55%",
+      "2027": "62%",
+      "2028": "70%",
+      "2029": "78%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001",
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-021",
+        "JBT-007",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "SISTER Kemendiktisaintek",
+      "HRIS Kepegawaian UINSU"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.25",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Persentase dosen dan tenaga kependidikan bersertifikat",
+    "indikator_sasaran_program": "Persentase Dosen Berkualifikasi Doktor (S3), Jabatan Lektor Kepala/Guru Besar, dan Pemenuhan Rasio Dosen-Mahasiswa",
+    "deskripsi_indikator_sasaran_program": "Proporsi dosen tetap yang berkualifikasi akademik Doktor (S3) dan menduduki jabatan fungsional Lektor Kepala atau Guru Besar, disertai pemenuhan rasio dosen-mahasiswa dan kualifikasi S2 bagi tenaga kependidikan.",
+    "formula_perhitungan": "Realisasi: (Persentase Dosen S3 x 40%) + (Persentase Dosen Lektor Kepala & Guru Besar x 40%) + (Pemenuhan Rasio Dosen-Mahasiswa & Tendik x 20%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "42",
+      "2027": "48",
+      "2028": "54",
+      "2029": "60"
+    },
+    "target_teks": {
+      "2026": "42%",
+      "2027": "48%",
+      "2028": "54%",
+      "2029": "60%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001",
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-003",
+        "JBT-004"
+      ],
+      "3": [
+        "JBT-021",
+        "JBT-032",
+        "JBT-007",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "SISTER Kemendiktisaintek",
+      "PDDIKTI",
+      "HRIS Kepegawaian UINSU"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.26",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Persentase dosen dan tenaga kependidikan bersertifikat",
+    "indikator_sasaran_program": "Persentase Dosen yang Melaksanakan Kegiatan Tridharma di Luar Kampus dan Meraih Rekognisi/Duta Reputasi Nasional-Internasional",
+    "deskripsi_indikator_sasaran_program": "Persentase dosen tetap yang berkegiatan tridharma di kampus lain (termasuk QS100), menjadi praktisi industri, visiting professor/lecturer, keynote/invited speaker, mitra bestari jurnal bereputasi, atau instruktur moderasi beragama.",
+    "formula_perhitungan": "Realisasi: (Jumlah Dosen Aktif Berkegiatan Tridharma Luar Kampus & Meraih Rekognisi Nas/Int / Total Dosen Aktif) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "15",
+      "2027": "20",
+      "2028": "25",
+      "2029": "30"
+    },
+    "target_teks": {
+      "2026": "15%",
+      "2027": "20%",
+      "2028": "25%",
+      "2029": "30%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-003",
+        "JBT-004",
+        "JBT-048"
+      ],
+      "3": [
+        "JBT-032",
+        "JBT-034",
+        "JBT-037"
+      ]
+    },
+    "sumber_sistem": [
+      "SISTER (Menu Rekognisi & Tridharma)",
+      "Dashboard SDM UINSU"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.27",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Rata-rata masa tunggu lulusan memperoleh pekerjaan",
+    "indikator_sasaran_program": "Rata-Rata Masa Tunggu Lulusan (S1, S2, S3, Profesi) untuk Mendapatkan Pekerjaan Pertama",
+    "deskripsi_indikator_sasaran_program": "Jangka waktu rata-rata (dalam bulan) yang dibutuhkan lulusan S1, S2, S3, dan Profesi sejak tanggal keputusan yudisium hingga memperoleh pekerjaan pertama di sektor formal/informal/wirausaha berdasarkan data Tracer Study.",
+    "formula_perhitungan": "Realisasi: Total Bulan Masa Tunggu Seluruh Lulusan yang Bekerja / Jumlah Lulusan yang Bekerja (Kohort Tahun Sebelumnya) Capaian: (Target / Realisasi) x 100%",
+    "satuan": "Bulan",
+    "polaritas": "turun",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "6.0",
+      "2027": "5.5",
+      "2028": "5.0",
+      "2029": "4.5"
+    },
+    "target_teks": {
+      "2026": "6,0 Bulan",
+      "2027": "5,5 Bulan",
+      "2028": "5,0 Bulan",
+      "2029": "4,5 Bulan"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-030"
+      ],
+      "2": [
+        "JBT-003",
+        "JBT-004",
+        "JBT-020"
+      ],
+      "3": [
+        "JBT-058",
+        "JBT-033",
+        "JBT-034",
+        "JBT-022"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD",
+      "Sistem Tracer Study UINSU",
+      "Career Center"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.28",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Rata-rata masa tunggu lulusan memperoleh pekerjaan",
+    "indikator_sasaran_program": "Persentase Lulusan Tepat Waktu dan Lulusan Berhasil Bekerja, Berwirausaha, atau Melanjutkan Studi",
+    "deskripsi_indikator_sasaran_program": "Persentase kohort mahasiswa yang lulus tepat waktu sesuai masa studi normatif serta persentase lulusan S1, S2, dan S3 yang terserap bekerja, mendirikan usaha (wirausaha), atau melanjutkan studi/post-doc dalam 1 tahun setelah lulus.",
+    "formula_perhitungan": "Realisasi: (Persentase Kelulusan Tepat Waktu x 40%) + (Persentase Lulusan Bekerja/Wirausaha/Lanjut Studi x 60%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "75",
+      "2027": "78",
+      "2028": "82",
+      "2029": "85"
+    },
+    "target_teks": {
+      "2026": "75%",
+      "2027": "78%",
+      "2028": "82%",
+      "2029": "85%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029",
+        "JBT-030"
+      ],
+      "2": [
+        "JBT-003",
+        "JBT-004",
+        "JBT-024"
+      ],
+      "3": [
+        "JBT-032",
+        "JBT-033",
+        "JBT-034",
+        "JBT-058"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD",
+      "PDDIKTI",
+      "Sistem Tracer Study UINSU"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.29",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Rata-rata masa tunggu lulusan memperoleh pekerjaan",
+    "indikator_sasaran_program": "Persentase Lulusan yang Memiliki Sertifikat Kompetensi Profesi (BNSP/Internasional) dan Memenuhi Standar SKL Bahasa (TOEFL/TOAFL)",
+    "deskripsi_indikator_sasaran_program": "Persentase lulusan yang mengantongi sertifikat kompetensi keahlian dari LSP berlisensi BNSP/lembaga internasional serta memenuhi Standar Kompetensi Lulusan (SKL) kemampuan bahasa Inggris (TOEFL) dan Arab (TOAFL).",
+    "formula_perhitungan": "Realisasi: (Persentase Lulusan Bersertifikat Kompetensi LSP/Int x 50%) + (Persentase Lulusan Memenuhi SKL TOEFL & TOAFL x 50%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "65",
+      "2027": "75",
+      "2028": "85",
+      "2029": "95"
+    },
+    "target_teks": {
+      "2026": "65%",
+      "2027": "75%",
+      "2028": "85%",
+      "2029": "95%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029",
+        "JBT-030"
+      ],
+      "2": [
+        "JBT-059",
+        "JBT-060",
+        "JBT-003"
+      ],
+      "3": [
+        "JBT-061",
+        "JBT-062",
+        "JBT-032",
+        "JBT-033",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD (SKPI)",
+      "Dashboard LSP UINSU",
+      "UPT Pusat Bahasa"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.30",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Rata-rata masa tunggu lulusan memperoleh pekerjaan",
+    "indikator_sasaran_program": "Jumlah Kontribusi Pemberdayaan Alumni dan Lulusan Berkiprah/Berprestasi di Tingkat Nasional dan Internasional",
+    "deskripsi_indikator_sasaran_program": "Akumulasi kontribusi terverifikasi dari alumni pada 8 aspek (finansial/endowment, kurikulum, karier/magang, riset, reputasi, jaringan chapter, sosial, infrastruktur) serta lulusan yang meraih prestasi/kiprah tingkat nasional/internasional.",
+    "formula_perhitungan": "Realisasi: Jumlah Kontribusi Pemberdayaan Alumni Terverifikasi + Jumlah Lulusan Berkiprah/Berprestasi Tingkat Nasional & Internasional Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Kontribusi/Lulusan",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "500",
+      "2027": "750",
+      "2028": "1000",
+      "2029": "1250"
+    },
+    "target_teks": {
+      "2026": "500 Kontribusi",
+      "2027": "750 Kontribusi",
+      "2028": "1.000 Kontribusi",
+      "2029": "1.250 Kontribusi"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-030"
+      ],
+      "2": [
+        "JBT-003",
+        "JBT-004",
+        "JBT-020"
+      ],
+      "3": [
+        "JBT-058",
+        "JBT-033",
+        "JBT-063"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Alumni",
+      "Sistem Tracer Study UINSU",
+      "CDCC UINSU"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.31",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Persentase kerja sama aktif yang menghasilkan program peningkatan mutu",
+    "indikator_sasaran_program": "Persentase Kerja Sama (MoU/MoA/PKS) Dalam dan Luar Negeri yang Aktif Menghasilkan Program Peningkatan Mutu Tridharma",
+    "deskripsi_indikator_sasaran_program": "Proporsi dokumen kerja sama (MoU/MoA/PKS) yang masih berlaku dengan mitra lokal/regional, nasional, maupun internasional (industri, PT, pemerintah, NGO) yang telah diimplementasikan menjadi program peningkatan mutu pendidikan, riset, PkM, atau tata kelola.",
+    "formula_perhitungan": "Realisasi: (Jumlah MoU/MoA/PKS Aktif yang Ditindaklanjuti Menjadi Kegiatan Terbukti / Total MoU/MoA/PKS Berlaku) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "70",
+      "2027": "78",
+      "2028": "85",
+      "2029": "92"
+    },
+    "target_teks": {
+      "2026": "70%",
+      "2027": "78%",
+      "2028": "85%",
+      "2029": "92%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-036"
+      ],
+      "2": [
+        "JBT-024",
+        "JBT-003",
+        "JBT-004",
+        "JBT-020"
+      ],
+      "3": [
+        "JBT-064",
+        "JBT-033",
+        "JBT-037"
+      ]
+    },
+    "sumber_sistem": [
+      "Sistem Informasi Kerja Sama UINSU",
+      "Laporan Evaluasi Mitra"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.32",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Indeks keberagamaan mahasiswa Islam",
+    "indikator_sasaran_program": "Indeks Pemahaman, Sikap Moderasi Beragama, dan Praktik Keberagamaan Mahasiswa Islam",
+    "deskripsi_indikator_sasaran_program": "Skor rata-rata hasil survei dan asesmen terukur terhadap mahasiswa aktif mengenai pemahaman ajaran Islam moderat (wasathiyah), komitmen kebangsaan/toleransi/anti-kekerasan, serta pengamalan ibadah dan akhlak sosial.",
+    "formula_perhitungan": "Realisasi: Total Skor Survei Indeks Keberagamaan Seluruh Responden Mahasiswa / Jumlah Responden (Skala 0-100) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Nilai (Skala 100)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "81.5",
+      "2027": "82.5",
+      "2028": "83.5",
+      "2029": "85.0"
+    },
+    "target_teks": {
+      "2026": "81,5",
+      "2027": "82,5",
+      "2028": "83,5",
+      "2029": "85,0"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029",
+        "JBT-030"
+      ],
+      "2": [
+        "JBT-048",
+        "JBT-065",
+        "JBT-003"
+      ],
+      "3": [
+        "JBT-066",
+        "JBT-067",
+        "JBT-033"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Rumah Moderasi Beragama",
+      "UPT Ma'had Al-Jami'ah"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.33",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Indeks keberagamaan mahasiswa Islam",
+    "indikator_sasaran_program": "Persentase Mahasiswa Lulus Standar Kompetensi Lulusan (SKL) Tahfidz Al-Qur'an dan Pembinaan Ma'had",
+    "deskripsi_indikator_sasaran_program": "Persentase mahasiswa peserta yudisium/lulusan S1 yang telah lulus uji sertifikasi Standar Kompetensi Lulusan (SKL) hafalan Al-Qur'an minimal Juz 30 ditambah 1 juz dari Juz 1 s.d. 29 secara terverifikasi.",
+    "formula_perhitungan": "Realisasi: (Jumlah Mahasiswa Lulus Ujian SKL Tahfidz Al-Qur'an / Total Mahasiswa Calon Yudisium) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "90",
+      "2027": "93",
+      "2028": "96",
+      "2029": "100"
+    },
+    "target_teks": {
+      "2026": "90%",
+      "2027": "93%",
+      "2028": "96%",
+      "2029": "100%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-065",
+        "JBT-003",
+        "JBT-024"
+      ],
+      "3": [
+        "JBT-068",
+        "JBT-032",
+        "JBT-034"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD (Modul SKL)",
+      "Dashboard UPT Ma'had Al-Jami'ah"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.34",
+    "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+    "sasaran_indikator": "Nilai Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP)",
+    "indikator_sasaran_program": "Nilai Evaluasi Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP) UINSU Medan",
+    "deskripsi_indikator_sasaran_program": "Nilai hasil penilaian akuntabilitas kinerja instansi pemerintah yang mencakup keterpaduan perencanaan kinerja, pengukuran kinerja, pelaporan kinerja (LKjIP), dan evaluasi internal oleh Itjen Kemenag.",
+    "formula_perhitungan": "Realisasi: Skor Evaluasi SAKIP Resmi dari Inspektorat Jenderal Kemenag RI (atau Penilaian Mandiri Terverifikasi SPI) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Nilai (Skala 100)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "82.0",
+      "2027": "84.0",
+      "2028": "86.0",
+      "2029": "88.0"
+    },
+    "target_teks": {
+      "2026": "82,0 (A)",
+      "2027": "84,0 (A)",
+      "2028": "86,0 (A)",
+      "2029": "88,0 (A)"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-018",
+        "JBT-020",
+        "JBT-003"
+      ],
+      "3": [
+        "JBT-006",
+        "JBT-069",
+        "JBT-022",
+        "JBT-023"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Perencanaan & Kinerja",
+      "Laporan Hasil Evaluasi Itjen Kemenag"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.35",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Nilai Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP)",
+    "indikator_sasaran_program": "Persentase Penyelesaian dan Evaluasi Dokumen Perencanaan Strategis (VMTS, Renstra, Renop) serta Regulasi Kelembagaan (Statuta/Ortaker)",
+    "deskripsi_indikator_sasaran_program": "Tingkat penyelesaian dan evaluasi berkala dokumen perencanaan strategis (VMTS, Renstra, Renop), pemutakhiran regulasi kelembagaan (Statuta dan Ortaker), serta operasionalisasi Lembaga Bantuan Hukum (LBH) kampus.",
+    "formula_perhitungan": "Realisasi: (Jumlah Dokumen Perencanaan & Regulasi Kelembagaan yang Ditetapkan dan Dievaluasi / Total Target Dokumen) x 100% Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "90",
+      "2027": "95",
+      "2028": "100",
+      "2029": "100"
+    },
+    "target_teks": {
+      "2026": "90%",
+      "2027": "95%",
+      "2028": "100%",
+      "2029": "100%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001",
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-020",
+        "JBT-003"
+      ],
+      "3": [
+        "JBT-006",
+        "JBT-021",
+        "JBT-022",
+        "JBT-070"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Perencanaan",
+      "Tim OKH UINSU"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.36",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Nilai Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP)",
+    "indikator_sasaran_program": "Indeks Reformasi Birokrasi (RB), Kematangan SPIP, Opini Laporan Keuangan, dan Penyelesaian Tindak Lanjut Hasil Pemeriksaan",
+    "deskripsi_indikator_sasaran_program": "Capaian tata kelola pemerintahan yang bersih dan akuntabel yang diukur dari predikat opini laporan keuangan (WTP), indeks Reformasi Birokrasi/Zona Integritas, dan persentase penyelesaian tindak lanjut temuan audit eksternal/internal.",
+    "formula_perhitungan": "Realisasi: (Capaian Nilai RB/PMPZI x 35%) + (Opini Laporan Keuangan WTP x 30%) + (Persentase Tindak Lanjut Temuan Audit Selesai x 35%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "92",
+      "2027": "95",
+      "2028": "98",
+      "2029": "100"
+    },
+    "target_teks": {
+      "2026": "92%",
+      "2027": "95%",
+      "2028": "98%",
+      "2029": "100%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-018",
+        "JBT-003"
+      ],
+      "3": [
+        "JBT-021",
+        "JBT-005",
+        "JBT-069"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard SPI",
+      "Laporan Keuangan Audited",
+      "Portal PMPZI Kemenag"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.37",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Nilai Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP)",
+    "indikator_sasaran_program": "Persentase Unit Layanan Terstandarisasi ISO, Pemenuhan SOP Proses Bisnis, dan Indeks Budaya Kerja BerAKHLAK",
+    "deskripsi_indikator_sasaran_program": "Persentase unit layanan administrasi dan akademik yang menerapkan standar manajemen mutu/keamanan informasi internasional (ISO), memiliki SOP proses bisnis yang dievaluasi berkala, serta capaian survei budaya kerja pegawai.",
+    "formula_perhitungan": "Realisasi: (Persentase Unit Tersertifikasi ISO x 40%) + (Persentase SOP Disusun & Dievaluasi x 30%) + (Indeks Budaya Kerja Pegawai x 30%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "80",
+      "2027": "85",
+      "2028": "90",
+      "2029": "95"
+    },
+    "target_teks": {
+      "2026": "80%",
+      "2027": "85%",
+      "2028": "90%",
+      "2029": "95%"
+    },
+    "catatan": null,
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-020",
+        "JBT-026"
+      ],
+      "3": [
+        "JBT-021",
+        "JBT-022",
+        "JBT-023"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Tim OKH",
+      "Dashboard LPM"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.38",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Nilai skor rata-rata akreditasi program studi",
+    "indikator_sasaran_program": "Peningkatan Peringkat Reputasi dan Pemeringkatan Universitas Tingkat Internasional (THE Impact SDGs, QS Asia, dan UniRank)",
+    "deskripsi_indikator_sasaran_program": "Tingkat ketercapaian target pemeringkatan global UINSU Medan pada lembaga pemeringkatan kredibel (THE Impact SDGs, QS World/Asia University Rankings, dan UniRank World Islamic University) sebagai indikator rekognisi akademik global.",
+    "formula_perhitungan": "Realisasi: (Capaian THE Impact SDGs x 50%) + (Capaian Peringkat UniRank x 20%) + (Capaian Peringkat QS Asia WUR x 30%) Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Persen (%)",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "75",
+      "2027": "85",
+      "2028": "95",
+      "2029": "100"
+    },
+    "target_teks": {
+      "2026": "75%",
+      "2027": "85%",
+      "2028": "95%",
+      "2029": "100%"
+    },
+    "catatan": "Kelompok asli: KI - UINSU - Adopsi Model UIN Malang.",
+    "pic": {
+      "1": [
+        "JBT-036"
+      ],
+      "2": [
+        "JBT-020",
+        "JBT-026",
+        "JBT-048"
+      ],
+      "3": [
+        "JBT-071",
+        "JBT-027",
+        "JBT-050"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard Pusat Pemeringkatan LPM",
+      "Portal Resmi THE/QS/UniRank"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.39",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Indeks peningkatan efisiensi layanan BLU",
+    "indikator_sasaran_program": "Peningkatan Peringkat Kampus Berkelanjutan (UI GreenMetric) dan Efisiensi Konsumsi Energi/Air Kampus",
+    "deskripsi_indikator_sasaran_program": "Peringkat UINSU Medan dalam pemeringkatan keberlanjutan lingkungan kampus UI GreenMetric yang mencakup penataan ruang terbuka hijau (RTH), efisiensi energi/perubahan iklim, pengelolaan limbah/air, dan transportasi ramah lingkungan.",
+    "formula_perhitungan": "Realisasi: Peringkat Nasional UI GreenMetric Tahun Berjalan (Validasi Sertifikat Resmi UI GreenMetric) Capaian: (Target Peringkat / Realisasi Peringkat) x 100%",
+    "satuan": "Peringkat",
+    "polaritas": "turun",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "65",
+      "2027": "55",
+      "2028": "45",
+      "2029": "35"
+    },
+    "target_teks": {
+      "2026": "Peringkat 65",
+      "2027": "Peringkat 55",
+      "2028": "Peringkat 45",
+      "2029": "Peringkat 35"
+    },
+    "catatan": "Kelompok asli: KI - UINSU - Adopsi Model UIN Malang.",
+    "pic": {
+      "1": [
+        "JBT-001"
+      ],
+      "2": [
+        "JBT-002",
+        "JBT-020",
+        "JBT-003"
+      ],
+      "3": [
+        "JBT-015",
+        "JBT-071",
+        "JBT-007"
+      ]
+    },
+    "sumber_sistem": [
+      "Dashboard LPM",
+      "Portal Resmi UI GreenMetric"
+    ]
+  },
+  {
+    "kode_iku": "IKU.UINSU.40",
+    "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+    "sasaran_indikator": "Persentase peningkatan jumlah mahasiswa pada PTK Islam",
+    "indikator_sasaran_program": "Jumlah Mahasiswa Jalur Kelas Kerja Sama Mitra Strategis, Studi Berbasis Riset (By Research), dan Rekognisi Pembelajaran Lampau (RPL)",
+    "deskripsi_indikator_sasaran_program": "Jumlah mahasiswa aktif pada program Sarjana, Magister, dan Doktor yang direkrut melalui jalur kelas kerja sama institusional (PKS dengan pesantren/pemda/lembaga), jalur by research, maupun Rekognisi Pembelajaran Lampau (RPL).",
+    "formula_perhitungan": "Realisasi: Jumlah Mahasiswa Aktif Jalur Kelas Kerja Sama PKS + Jalur By Research + Jalur RPL Tahun Berjalan Capaian: (Realisasi / Target) x 100%",
+    "satuan": "Mahasiswa",
+    "polaritas": "naik",
+    "periode_waktu": "triwulan",
+    "status": "aktif",
+    "target": {
+      "2026": "150",
+      "2027": "225",
+      "2028": "300",
+      "2029": "400"
+    },
+    "target_teks": {
+      "2026": "150 Orang",
+      "2027": "225 Orang",
+      "2028": "300 Orang",
+      "2029": "400 Orang"
+    },
+    "catatan": "Kelompok asli: KI - UINSU - Adopsi Model UIN Malang.",
+    "pic": {
+      "1": [
+        "JBT-029"
+      ],
+      "2": [
+        "JBT-004",
+        "JBT-003",
+        "JBT-024"
+      ],
+      "3": [
+        "JBT-072",
+        "JBT-034",
+        "JBT-073"
+      ]
+    },
+    "sumber_sistem": [
+      "SIAKAD",
+      "PDDIKTI",
+      "Laporan Pascasarjana/Fakultas"
+    ]
+  }
+]

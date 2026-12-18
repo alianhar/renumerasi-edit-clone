@@ -29,7 +29,8 @@ Aturan paling sering dilanggar (ringkasan; rinciannya di file di atas):
 
 - Laravel `^13.17`, PHP `^8.3` (runtime 8.4), MySQL, Blade, Tailwind 4 (Vite), jQuery (AJAX), DataTables (client-side), SweetAlert2.
   Tanpa SPA/realtime. Session/cache/queue = `database`. PHPUnit 12 (bukan Pest), Laravel Pint.
-- Model memakai atribut Laravel 13 (`#[Fillable]`, `#[Hidden]`, `#[Table]`); contoh: `app/Models/User.php`.
+- Model memakai atribut Laravel 13 (`#[Fillable]`, `#[Hidden]`, `#[Table]`) dan **UUID (`HasUuids`, UUIDv7) untuk semua primary key**;
+  contoh: `app/Models/Iku.php`.
 - `php artisan test` · `vendor/bin/pint --test` · `npm run build` · `php artisan migrate --pretend`
 
 ## Keadaan Repo Saat Ini
@@ -38,9 +39,10 @@ Aturan paling sering dilanggar (ringkasan; rinciannya di file di atas):
   (`resources/views/layouts/*`), `SuperAdminSeeder`, 1 test auth.
 - Template masih memakai Tailwind CDN + CSS di `public/css/` + prototype di root (`index.html`, `app.js`, `styles.css`);
   akan dirapikan pada tugas fondasi (Vite, DataTables, SweetAlert, modul route, helper modal/AJAX). Jangan memperluas pola CDN itu.
-- Belum ada: modul master/IKU/IKI/pengguna, Policy, audit log, tabel domain. Skema masih DRAFT (`DATABASE.md`).
+- Sudah ada: skema database v1 (dekat `note.txt`, UUID) + model + factory + seeder referensi dari `database/seeders/data/*.json`.
+- Belum ada: halaman/modul master, IKU, IKI, pengguna; Policy; pencatatan audit log.
 - Modul admin awal: `master` (unit kerja, jabatan, satuan, sumber sistem), `iku`, `iki`, `pengguna` (user, role, audit log).
-  Pegawai ditunda. Data master diinput admin lewat UI (tanpa impor).
+  Pegawai ditunda. Data awal dari seeder; selanjutnya admin mengelola lewat UI.
 
 ## Istilah Domain
 
@@ -51,7 +53,8 @@ Aturan paling sering dilanggar (ringkasan; rinciannya di file di atas):
 - **IKI**: indikator individu, skema berbeda untuk Dosen dan Tendik, maksimal 150% (80% SKP + 70% insentif).
   IKI-1 = capaian SKP; IKI-2…5 = klaster insentif dengan sub-komponen dan skala nilai.
 - **SKP** Sasaran Kinerja Pegawai · **BLU** Badan Layanan Umum · **KONKIN** Kontrak Kinerja · **SK Rektor** = dasar penetapan 40 IKU.
-- Target/realisasi IKU dicatat **per unit kerja** (universitas = unit akar). Rumus Rupiah remunerasi belum ada (pertanyaan terbuka).
+- IKU disimpan **per tahun anggaran** (target universitas di `iku`); target/realisasi **per unit kerja** di `iku_unit_kerja`.
+  Rumus Rupiah remunerasi belum ada (pertanyaan terbuka).
 
 ## Dokumen Sumber (`docs/`)
 

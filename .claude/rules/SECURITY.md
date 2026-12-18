@@ -11,8 +11,8 @@
   Sesuaikan `TrustProxies` di `bootstrap/app.php` agar `$request->ip()` benar di balik proxy.
 - Password di-hash (cast `hashed`). Minimal 10 karakter untuk password baru; reset password oleh admin menghasilkan password acak
   (`Str::password(16)`) yang wajib diganti saat login pertama. Dilarang password default tetap.
-- **Temuan awal**: `SuperAdminSeeder` memakai password `password`. Wajib diganti: ambil dari env (`SEED_ADMIN_PASSWORD`) atau acak
-  dan tampilkan sekali di konsol; seeder menolak jalan di `production` bila password default.
+- Akun seeder: password dari `SEED_ADMIN_PASSWORD` (`config/seeder.php`); default `password` hanya `local`/`testing`, di luar itu
+  seeder menolak jalan. `DemoSeeder` (data fiktif) tidak pernah jalan di luar `local`/`testing`.
 - Perubahan state wajib POST/PUT/PATCH/DELETE + CSRF; dilarang lewat GET.
 
 ## 2. Otorisasi

@@ -11,7 +11,8 @@
 - Test: PHPUnit 12 (bukan Pest). Format: Laravel Pint.
 - Session, cache, queue memakai driver `database`. `Cache::tags()` tidak didukung; pakai key berawalan domain.
 - Model Laravel 13 memakai atribut: `#[Fillable([...])]`, `#[Hidden([...])]`, `#[Table(...)]`.
-  Ikuti pola `app/Models/User.php`. Jangan pakai properti `$fillable`/`$hidden`.
+  Ikuti pola `app/Models/User.php` / `app/Models/Iku.php`. Jangan pakai properti `$fillable`/`$hidden`.
+- Semua model memakai `HasUuids` (UUIDv7). Relasi many-to-many wajib `->using(KelasPivot::class)`. Detail: `DATABASE.md` §1.
 - Perintah verifikasi:
   - `php artisan test` (atau `--filter=NamaTest`)
   - `vendor/bin/pint --test` (perbaiki: `vendor/bin/pint`)
@@ -49,7 +50,6 @@ Kerjakan hanya di folder modul yang dipegang. Menyentuh file bersama: lihat `WOR
 - Ketergantungan satu arah: `Controller → Service → Model`. Dilarang Service memanggil Controller, dan dilarang
   dua Service saling memanggil (circular). Bila dua Service butuh logika sama, ekstrak ke Action kecil atau scope Model.
   Antar modul saling baca lewat Model/relasi, bukan memanggil Service modul lain.
-- Hirarki `unit_kerja` (`parent_id`) wajib guard anti-siklus: tolak `parent_id` yang sama dengan dirinya atau salah satu turunannya.
 
 ## 4. Kontrak AJAX
 
@@ -112,7 +112,8 @@ Keputusan tim: semua tabel client-side. Agar tidak berat, endpoint data WAJIB:
 - `tests/Feature/<Modul>/` dan `tests/Unit/`, `extends Tests\TestCase`, DB `use RefreshDatabase;` (SQLite `:memory:` dari `phpunit.xml`;
   jangan ubah konfigurasi DB test).
 - Setiap route baru: test role berwenang sukses + role lain ditolak (403) + validasi gagal (422) + guest ditolak.
-- Setiap invariant unik diuji (duplikat melempar `QueryException`): `iku_target (iku_id, unit_kerja_id, tahun)`, dsb.
+- Setiap invariant unik diuji (duplikat melempar `QueryException`): `iku (tahun_anggaran_id, kode_iku)`,
+  `iku_unit_kerja (iku_id, unit_kerja_id)`, dsb. Contoh: `tests/Feature/Database/SchemaTest.php`.
 - Perhitungan (capaian IKU, skor IKI) wajib ≥1 test angka konkret (input → hasil eksak, termasuk batas tier).
 - Bug fix wajib test regresi yang gagal sebelum perbaikan dan hijau sesudahnya.
 - Factory wajib untuk tiap model yang dipakai test (`HasFactory`).

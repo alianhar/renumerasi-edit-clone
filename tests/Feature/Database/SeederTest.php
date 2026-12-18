@@ -1,0 +1,179 @@
+<?php
+
+namespace Tests\Feature\Database;
+
+use App\Enums\AktorIki;
+use App\Enums\LevelPic;
+use App\Enums\Polaritas;
+use App\Models\Iki;
+use App\Models\IkiIku;
+use App\Models\Iku;
+use App\Models\IkuJabatan;
+use App\Models\IkuUnitKerja;
+use App\Models\Jabatan;
+use App\Models\KelompokIndikator;
+use App\Models\SasaranIndikator;
+use App\Models\SifatKomponen;
+use App\Models\SubIki;
+use App\Models\TahunAnggaran;
+use App\Models\UnitKerja;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Tests\TestCase;
+
+class SeederTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    public function test_reference_data_counts_match_the_documents(): void
+    {
+        $this->assertSame(4, TahunAnggaran::count());
+        $this->assertSame(18, UnitKerja::count());
+        $this->assertSame(3, KelompokIndikator::count());
+        $this->assertSame(13, SasaranIndikator::count());
+        $this->assertSame(6, SifatKomponen::count());
+        $this->assertSame(160, Iku::count(), '40 IKU x 4 tahun anggaran');
+        $this->assertSame(5, Iki::where('aktor', AktorIki::Dosen)->count());
+        $this->assertSame(5, Iki::where('aktor', AktorIki::Tendik)->count());
+        $this->assertSame(8, SubIki::count());
+    }
+
+    public function test_every_year_has_all_forty_iku(): void
+    {
+        foreach (TahunAnggaran::all() as $tahun) {
+            $this->assertSame(40, $tahun->iku()->count(), "tahun {$tahun->tahun}");
+        }
+
+        $this->assertTrue(TahunAnggaran::where('tahun', 2026)->value('aktif'));
+        $this->assertSame(1, TahunAnggaran::where('aktif', true)->count());
+    }
+
+    public function test_iku_targets_are_parsed_exactly(): void
+    {
+        $this->assertSame('200269125000.0000', $this->iku('IKU.UINSU.02', 2029)->target);
+        $this->assertSame('3.5000', $this->iku('IKU.UINSU.06', 2026)->target);
+        $this->assertSame('1450.0000', $this->iku('IKU.UINSU.20', 2029)->target);
+        $this->assertSame('82.0000', $this->iku('IKU.UINSU.34', 2026)->target);
+    }
+
+    public function test_lower_is_better_iku_have_turun_polarity(): void
+    {
+        $this->assertSame(Polaritas::Turun, $this->iku('IKU.UINSU.27', 2026)->polaritas);
+        $this->assertSame(Polaritas::Turun, $this->iku('IKU.UINSU.39', 2026)->polaritas);
+        $this->assertSame(Polaritas::Naik, $this->iku('IKU.UINSU.01', 2026)->polaritas);
+        $this->assertSame(2, Iku::where('polaritas', Polaritas::Turun)->distinct()->count('kode_iku'));
+    }
+
+    public function test_iku_has_pic_on_three_levels(): void
+    {
+        $iku = $this->iku('IKU.UINSU.01', 2026);
+        $pic1 = $iku->jabatanPic()->wherePivot('level_pic', LevelPic::Pic1->value)->pluck('nama_jabatan');
+
+        $this->assertSame(['Wakil Rektor Bidang AUPK'], $pic1->all());
+        $this->assertSame(
+            [1, 2, 3],
+            IkuJabatan::where('iku_id', $iku->id)->distinct()->orderBy('level_pic')->pluck('level_pic')
+                ->map(fn (LevelPic $l) => $l->value)->all(),
+        );
+        $this->assertGreaterThan(0, $iku->sumberSistem()->count());
+    }
+
+    public function test_kelompok_lives_on_iku_not_on_sasaran(): void
+    {
+        // Sasaran "Jumlah pendapatan PNBP operasional" membawahi IKU dari dua kelompok berbeda.
+        $kelompok = Iku::whereIn('kode_iku', ['IKU.UINSU.02', 'IKU.UINSU.03'])
+            ->whereHas('tahunAnggaran', fn ($q) => $q->where('tahun', 2026))
+            ->with('kelompokIndikator:id,nama')
+            ->get()
+            ->pluck('kelompokIndikator.nama', 'kode_iku');
+
+        $this->assertSame('Kontrak Kinerja (KK - Kemenkeu)', $kelompok['IKU.UINSU.02']);
+        $this->assertSame('Kontrak Kinerja Institusional (KI - UINSU)', $kelompok['IKU.UINSU.03']);
+    }
+
+    public function test_iki_tiers_are_stored_in_pengukuran_columns(): void
+    {
+        $kepuasan = SubIki::where('kode', 'IKI-2B')->where('aktor', AktorIki::Tendik)->firstOrFail();
+
+        $this->assertSame('15.00', $kepuasan->bobot);
+        $this->assertSame(['15.00', '10.00', '5.00'], [
+            $kepuasan->skor_pengukuran_1, $kepuasan->skor_pengukuran_2, $kepuasan->skor_pengukuran_3,
+        ]);
+        $this->assertSame('80.0000', $kepuasan->nilai_pengukuran_1_min);
+        $this->assertSame('69.9900', $kepuasan->nilai_pengukuran_3_max);
+
+        $iki1 = Iki::where('aktor', AktorIki::Dosen)->where('kode', 'IKI-1')->firstOrFail();
+        $this->assertSame('80.00', $iki1->bobot);
+        $this->assertSame('Wajib Dasar', $iki1->sifatKomponen->nama_komponen);
+    }
+
+    public function test_iki_is_mapped_to_iku_in_every_year(): void
+    {
+        $iki = Iki::where('aktor', AktorIki::Tendik)->where('kode', 'IKI-3')->firstOrFail();
+
+        // IKU.UINSU.24 dan 25 x 4 tahun.
+        $this->assertSame(8, IkiIku::where('iki_id', $iki->id)->count());
+    }
+
+    public function test_demo_data_is_seeded_for_active_year_only(): void
+    {
+        $this->assertSame(3, User::where('role', User::ROLE_PEGAWAI)->count());
+        $this->assertSame(120, IkuUnitKerja::count(), '40 IKU x 3 unit pada tahun aktif');
+        $this->assertSame(0, IkuUnitKerja::whereHas('iku.tahunAnggaran', fn ($q) => $q->where('tahun', '!=', 2026))->count());
+    }
+
+    public function test_seeding_twice_changes_nothing(): void
+    {
+        $before = $this->tableCounts();
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame($before, $this->tableCounts());
+    }
+
+    public function test_reseeding_does_not_reset_changed_superadmin_password(): void
+    {
+        $admin = User::where('username', 'superadmin')->firstOrFail();
+        $admin->update(['password' => 'sandi-baru-yang-panjang']);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertTrue(Hash::check('sandi-baru-yang-panjang', $admin->fresh()->password));
+    }
+
+    public function test_primary_keys_are_uuid_v7(): void
+    {
+        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first()] as $model) {
+            $this->assertTrue(Str::isUuid($model->getKey(), 7), $model::class.' id bukan UUIDv7');
+        }
+    }
+
+    private function iku(string $kode, int $tahun): Iku
+    {
+        return Iku::where('kode_iku', $kode)
+            ->whereHas('tahunAnggaran', fn ($q) => $q->where('tahun', $tahun))
+            ->firstOrFail();
+    }
+
+    /** @return array<string, int> */
+    private function tableCounts(): array
+    {
+        $tables = [
+            'users', 'tahun_anggaran', 'unit_kerja', 'jabatan', 'satuan', 'sumber_sistem', 'kelompok_indikator',
+            'sasaran_indikator', 'iku', 'iku_unit_kerja', 'katalog_kegiatan', 'verifikator', 'iku_sumber_sistem',
+            'dokumen_bukti', 'iku_jabatan', 'sifat_komponen', 'iki', 'sub_iki', 'iki_sistem_bukti', 'iki_iku',
+        ];
+
+        return collect($tables)->mapWithKeys(fn (string $t) => [$t => \DB::table($t)->count()])->all();
+    }
+}

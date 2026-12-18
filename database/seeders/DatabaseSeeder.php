@@ -10,10 +10,21 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Urutan penting: master -> IKU -> IKI (IKI memetakan ke IKU).
+     * DemoSeeder hanya jalan di local/testing.
      */
     public function run(): void
     {
-        $this->call(SuperAdminSeeder::class);
+        $this->call([
+            SuperAdminSeeder::class,
+            TahunAnggaranSeeder::class,
+            MasterSeeder::class,
+            IkuSeeder::class,
+            IkiSeeder::class,
+        ]);
+
+        if (app()->environment(['local', 'testing'])) {
+            $this->call(DemoSeeder::class);
+        }
     }
 }
