@@ -129,14 +129,23 @@
         </nav>
     </div>
 
+    @php
+        $authUser = auth()->user();
+        $authName = $authUser?->name ?? 'Pengguna';
+        $authWords = preg_split('/\s+/', trim($authName)) ?: [];
+        $authInitials = strtoupper(
+            implode('', array_map(fn ($word) => mb_substr($word, 0, 1), array_slice($authWords, 0, 2))),
+        );
+        $authIdentifier = $authUser?->username ?? $authUser?->email ?? '-';
+    @endphp
     <div class="p-4 border-t border-outline-variant">
         <div class="flex items-center gap-3 px-2.5 py-2 rounded bg-surface-container-low">
             <div
                 class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg shrink-0">
-                AF</div>
+                {{ $authInitials ?: 'U' }}</div>
             <div class="sidebar-label min-w-0">
-                <p class="font-title text-title-md text-on-surface truncate">Ahmad Fauzi Nasution</p>
-                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">198403122009121004</p>
+                <p class="font-title text-title-md text-on-surface truncate">{{ $authName }}</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums truncate">{{ $authIdentifier }}</p>
             </div>
         </div>
     </div>

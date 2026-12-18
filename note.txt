@@ -1,0 +1,139 @@
+master umum
+    - UNIT KERJA (ada disidenar)
+        - id
+        - nama_unit
+        - kode_unit
+
+    - PEGAWAI (ada disidenar)
+        SKIP DULU
+    
+    - JABATAN (ada disidenar)
+        -id
+        -kode JABATAN
+        -nama jabatan
+
+    - SATUAN (ada disidenar)
+        - id,
+        nama_satuan
+
+    - SUMBER SISTEM (ada disidenar)
+        id,
+        nama,
+        link (optional)
+
+IKU
+    MASTER
+        - KELOMPOK INDIKATOR (ada disidenar)
+            - id,
+            nama
+
+        - SASARAN / INDIKATOR INDUK KONKIN (ada disidenar)
+            fields: id,
+            id_kelompok_indikator
+
+    - IKU (ada disidenar)
+        fields: id,
+        kode_iku
+        id_sasaran_indikator,
+        indikator_sasaran_program,
+        deskripsi_indikator_sasaran_program,
+        tahun,
+        status (fungsinya ketika IKU udah tidak dipakai),
+        satuan,
+        target,
+        pembilang,
+        deskripsi pembilang,
+        penyebut,
+        deskripsi penyebut,
+        realisasi,
+        cacatan,
+        catatan_verifikasi (optional)
+        periode_waktu (tahunan, triwulan, semester)
+    
+    - KATALOG KEGIATAN (ada disidenar)
+        id,
+        id_iku,
+        kode_kegiatan,
+        nama_kegiatan,
+        output
+
+    - VERIFIKATOR(PIVOT dari SUMBER DATA IKU)
+        id,
+        id_unit_kerja,
+        id_iku
+
+    - SUMBER SISTEM(PIVOT dari SUMBER DATA IKU)
+        id,
+        id_iku,
+        id_sumber_sistem
+
+    - DOKUMEN BUKTI
+        id,
+        id_iku,
+        nama_dokumen
+
+    - PIVOT_IKU_JABATAN(PIVOT DARI PIC IKU)
+        id,
+        id_iku,
+        id_jabatan
+
+    
+IKI
+    master
+        Sifat Komponen
+            id,
+            nama_komponen
+
+
+    IKI
+
+        IKI 
+            id,
+            kode,
+            klaster (optional),
+            kriteria (optiomnal),
+            bobot (optional)
+            aktor (optional)
+            label_pengukuran_1 (optional)
+            nilai_pengukuran_1_max (optional)
+            nilai_pengukuran_1_min (optional)
+            label_pengukuran_2 (optional)
+            nilai_pengukuran_2_max (optional)
+            nilai_pengukuran_2_min (optional)
+            label_pengukuran_3 (optional)
+            nilai_pengukuran_3_max (optional)
+            nilai_pengukuran_3_min (optional)
+
+
+
+        SUB IKI
+            id
+            id_iki
+            kode
+            klaster,
+            kriteria,
+            bobot
+            aktor
+            label_pengukuran_1
+            nilai_pengukuran_1_max
+            nilai_pengukuran_1_min
+            label_pengukuran_2
+            nilai_pengukuran_2_max
+            nilai_pengukuran_2_min
+            label_pengukuran_3
+            nilai_pengukuran_3_max
+            nilai_pengukuran_3_min
+            
+        SISTEM BUKTI (PIVOT)
+            id
+            id_iki (nullabel)
+            id_sistem_bukti
+
+        PEMETAAN KODE IKU (PIVOT)
+            id
+            id_iku
+            id_iki
+
+
+
+
