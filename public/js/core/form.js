@@ -64,13 +64,24 @@
     });
   }
 
+  function fieldFor(form, base) {
+    return form.querySelector('[name="' + CSS.escape(base) + '"]') || form.querySelector('[name="' + CSS.escape(base + '[]') + '"]');
+  }
+
   function showErrors(form, errors) {
     errors = errors || {};
     var first = null;
+    var shown = {};
 
     Object.keys(errors).forEach(function (name) {
-      var input = byName(form, 'name', name);
-      var slot = byName(form, 'data-error-for', name);
+      var base = name.split('.')[0];
+      var input = fieldFor(form, base);
+      var slot = byName(form, 'data-error-for', base);
+      if (shown[base]) {
+        return;
+      }
+      shown[base] = true;
+
       if (input) {
         input.setAttribute('aria-invalid', 'true');
         first = first || input;
@@ -83,7 +94,7 @@
 
     // Error yang tidak punya field di form ditampilkan di atas form.
     var tanpaField = Object.keys(errors).filter(function (name) {
-      return !byName(form, 'name', name);
+      return !fieldFor(form, name.split('.')[0]);
     });
     var general = form.querySelector('[data-form-error]');
     if (general && tanpaField.length) {
@@ -96,15 +107,34 @@
     }
   }
 
+  /** Nama tanpa "[]" di belakang; null bila bukan field larik. */
+  function arrayName(name) {
+    return name.slice(-2) === '[]' ? name.slice(0, -2) : null;
+  }
+
   function values(form) {
     var data = {};
     fields(form).forEach(function (el) {
-      if (el.type === 'checkbox') {
+      var list = arrayName(el.name);
+
+      if (list) {
+        // name="x[]": kumpulkan ke larik (checkbox yang dicentang, atau isian teks yang tidak kosong).
+        data[list] = data[list] || [];
+        if (el.type === 'checkbox' || el.type === 'radio') {
+          if (el.checked) {
+            data[list].push(el.value);
+          }
+        } else if (el.value.trim() !== '') {
+          data[list].push(el.value.trim());
+        }
+      } else if (el.type === 'checkbox') {
         data[el.name] = el.checked;
       } else if (el.type === 'radio') {
         if (el.checked) {
           data[el.name] = el.value;
         }
+      } else if (el.hasAttribute('data-numeric')) {
+        data[el.name] = App.format.parseInput(el.value);
       } else {
         data[el.name] = el.value;
       }

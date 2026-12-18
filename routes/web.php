@@ -23,5 +23,6 @@ Route::middleware(['auth'])->group(function () {
     // Halaman admin (Gate 'admin' di AppServiceProvider). Otorisasi per aksi tetap lewat Policy.
     Route::middleware(['can:admin'])->group(function () {
         require __DIR__.'/modules/master.php';
+        require __DIR__.'/modules/iku.php';
     });
 });

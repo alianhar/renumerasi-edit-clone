@@ -34,7 +34,7 @@ return [
         'label' => 'Indikator Kinerja Utama',
         'ability' => 'admin',
         'items' => [
-            ['label' => 'Daftar IKU', 'icon' => 'target', 'route' => 'iku.index'],
+            ['label' => 'Daftar IKU', 'icon' => 'target', 'route' => 'iku.daftar.index'],
             ['label' => 'Katalog Kegiatan', 'icon' => 'list-checks', 'route' => 'iku.katalog.index'],
         ],
     ],

@@ -34,11 +34,14 @@
     aria: { orderable: 'Urutkan kolom ini', orderableReverse: 'Urutkan terbalik' }
   };
 
-  /** Escape teks untuk disisipkan ke HTML. */
+  /** Escape teks untuk disisipkan ke HTML, termasuk di dalam atribut (tanda kutip ikut di-escape). */
   function esc(value) {
-    var div = document.createElement('div');
-    div.textContent = value === null || value === undefined ? '' : value;
-    return div.innerHTML;
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   /** Renderer kolom teks yang aman (escape saat tampil, nilai asli untuk urut/cari). */
@@ -46,12 +49,19 @@
     return type === 'display' ? esc(data) : data;
   }
 
-  /** Tombol aksi baris berlabel teks + ikon. actions: ['view', 'edit', 'delete']. */
-  function actions(id, names) {
+  /**
+   * Tombol aksi baris berlabel teks + ikon. names: ['view', 'edit', 'delete'].
+   * hrefs (opsional): { edit: '/iku/1/ubah' } -> aksi itu dirender sebagai tautan <a> ke halaman lain.
+   */
+  function actions(id, names, hrefs) {
+    hrefs = hrefs || {};
     var html = (names || ['edit', 'delete']).map(function (name) {
       var a = ACTIONS[name];
-      return '<button type="button" class="ds-row-action ' + a.className + '" data-action="' + name + '" data-id="' + esc(id) + '">' +
-        a.icon + '<span>' + a.label + '</span></button>';
+      var isi = a.icon + '<span>' + a.label + '</span>';
+      if (hrefs[name]) {
+        return '<a class="ds-row-action ' + a.className + '" href="' + esc(hrefs[name]) + '">' + isi + '</a>';
+      }
+      return '<button type="button" class="ds-row-action ' + a.className + '" data-action="' + name + '" data-id="' + esc(id) + '">' + isi + '</button>';
     });
     return '<div class="ds-row-actions">' + html.join('') + '</div>';
   }
@@ -95,6 +105,10 @@
             return [String(row.id), row];
           }));
           table.clear().rows.add(rows).draw(false);
+          // Responsive menghitung kolom saat tabel masih kosong; hitung ulang setelah data masuk.
+          if (table.responsive && table.responsive.recalc) {
+            table.responsive.recalc();
+          }
           if (keepPage && page < table.page.info().pages) {
             table.page(page).draw(false);
           }

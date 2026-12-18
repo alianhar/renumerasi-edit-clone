@@ -45,8 +45,11 @@
     {{-- JS custom bersama (public/js/core): membentuk window.App. Urutan penting. --}}
     <script src="{{ asset_v('js/core/notify.js') }}"></script>
     <script src="{{ asset_v('js/core/ajax.js') }}"></script>
+    <script src="{{ asset_v('js/core/format.js') }}"></script>
     <script src="{{ asset_v('js/core/modal.js') }}"></script>
     <script src="{{ asset_v('js/core/form.js') }}"></script>
+    <script src="{{ asset_v('js/core/checklist.js') }}"></script>
+    <script src="{{ asset_v('js/core/repeater.js') }}"></script>
     <script src="{{ asset_v('js/core/datatable.js') }}"></script>
     <script src="{{ asset_v('js/core/layout.js') }}"></script>
 
