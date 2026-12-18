@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\Master\JabatanController;
 use App\Http\Controllers\Master\SatuanController;
+use App\Http\Controllers\Master\SumberSistemController;
+use App\Http\Controllers\Master\TahunAnggaranController;
+use App\Http\Controllers\Master\UnitKerjaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -9,11 +13,43 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('master')->name('master.')->group(function () {
+    Route::controller(TahunAnggaranController::class)->prefix('tahun-anggaran')->name('tahun-anggaran.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{tahunAnggaran}', 'update')->whereUuid('tahunAnggaran')->name('update');
+        Route::delete('/{tahunAnggaran}', 'destroy')->whereUuid('tahunAnggaran')->name('destroy');
+    });
+
+    Route::controller(UnitKerjaController::class)->prefix('unit-kerja')->name('unit-kerja.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{unitKerja}', 'update')->whereUuid('unitKerja')->name('update');
+        Route::delete('/{unitKerja}', 'destroy')->whereUuid('unitKerja')->name('destroy');
+    });
+
+    Route::controller(JabatanController::class)->prefix('jabatan')->name('jabatan.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{jabatan}', 'update')->whereUuid('jabatan')->name('update');
+        Route::delete('/{jabatan}', 'destroy')->whereUuid('jabatan')->name('destroy');
+    });
+
     Route::controller(SatuanController::class)->prefix('satuan')->name('satuan.')->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{satuan}', 'update')->whereUuid('satuan')->name('update');
         Route::delete('/{satuan}', 'destroy')->whereUuid('satuan')->name('destroy');
+    });
+
+    Route::controller(SumberSistemController::class)->prefix('sumber-sistem')->name('sumber-sistem.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{sumberSistem}', 'update')->whereUuid('sumberSistem')->name('update');
+        Route::delete('/{sumberSistem}', 'destroy')->whereUuid('sumberSistem')->name('destroy');
     });
 });

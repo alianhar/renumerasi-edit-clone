@@ -1,7 +1,7 @@
 {
   "version": 1,
   "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
-  "updatedAt": "2026-12-18T21:14:30.946Z",
+  "updatedAt": "2026-12-18T21:46:22.949Z",
   "tasks": {},
   "workers": {},
   "fileOwners": {
@@ -39,6 +39,244 @@
       "agent": "build",
       "tool": "edit",
       "at": "2026-12-18T19:23:02.620Z"
+    },
+    "app/Policies/TahunAnggaranPolicy.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:38:38.160Z"
+    },
+    "app/Http/Requests/Master/SimpanTahunAnggaranRequest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:38:38.182Z"
+    },
+    "app/Services/Master/TahunAnggaranService.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:38:38.223Z"
+    },
+    "app/Http/Controllers/Master/TahunAnggaranController.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:38:38.230Z"
+    },
+    "resources/views/master/tahun-anggaran/index.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:38:49.249Z"
+    },
+    "resources/views/master/tahun-anggaran/partials/modal-form.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:38:49.258Z"
+    },
+    "public/js/master/tahun-anggaran.js": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:38:49.268Z"
+    },
+    "app/Policies/UnitKerjaPolicy.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:01.931Z"
+    },
+    "app/Http/Requests/Master/SimpanUnitKerjaRequest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:01.937Z"
+    },
+    "app/Services/Master/UnitKerjaService.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:01.960Z"
+    },
+    "app/Http/Controllers/Master/UnitKerjaController.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:01.970Z"
+    },
+    "resources/views/master/unit-kerja/index.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:11.180Z"
+    },
+    "resources/views/master/unit-kerja/partials/modal-form.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "edit",
+      "at": "2026-12-18T21:39:16.545Z"
+    },
+    "public/js/master/unit-kerja.js": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:11.198Z"
+    },
+    "app/Policies/JabatanPolicy.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:28.263Z"
+    },
+    "app/Http/Requests/Master/SimpanJabatanRequest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:28.270Z"
+    },
+    "app/Services/Master/JabatanService.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:28.289Z"
+    },
+    "app/Http/Controllers/Master/JabatanController.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:28.292Z"
+    },
+    "resources/views/master/jabatan/index.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:38.384Z"
+    },
+    "resources/views/master/jabatan/partials/modal-form.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:38.390Z"
+    },
+    "public/js/master/jabatan.js": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:38.401Z"
+    },
+    "app/Models/SumberSistem.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "edit",
+      "at": "2026-12-18T21:39:47.871Z"
+    },
+    "app/Policies/SumberSistemPolicy.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:47.878Z"
+    },
+    "app/Http/Requests/Master/SimpanSumberSistemRequest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:39:47.879Z"
+    },
+    "app/Services/Master/SumberSistemService.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:40:05.069Z"
+    },
+    "app/Http/Controllers/Master/SumberSistemController.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:40:05.076Z"
+    },
+    "resources/views/master/sumber-sistem/index.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:40:05.098Z"
+    },
+    "resources/views/master/sumber-sistem/partials/modal-form.blade.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:40:05.101Z"
+    },
+    "public/js/master/sumber-sistem.js": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:40:05.102Z"
+    },
+    "routes/modules/master.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:40:11.439Z"
+    },
+    "tests/Feature/Master/TahunAnggaranTest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "edit",
+      "at": "2026-12-18T21:40:47.168Z"
+    },
+    "tests/Feature/Master/UnitKerjaTest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:40:58.477Z"
+    },
+    "tests/Feature/Master/JabatanTest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:41:12.677Z"
+    },
+    "tests/Feature/Master/SumberSistemTest.php": {
+      "sessionID": "ses_d756c7e62ffeyaKzX5RdgsNZ5n",
+      "taskID": null,
+      "agent": "build",
+      "tool": "write",
+      "at": "2026-12-18T21:41:27.331Z"
     }
   },
   "conflicts": []

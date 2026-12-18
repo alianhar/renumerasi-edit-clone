@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Services\Master;
+
+use App\Enums\AksiAudit;
+use App\Models\Jabatan;
+use App\Services\AuditLogger;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
+
+/**
+ * Logika bisnis Jabatan: daftar terbatas, tulis dalam transaksi + audit,
+ * optimistic lock, dan tolak hapus bila masih dipakai sebagai PIC IKU.
+ */
+class JabatanService
+{
+    /** Batas keras baris untuk DataTables client-side (ENGINEERING.md §5). */
+    public const BATAS_BARIS = 2000;
+
+    /** Kolom yang boleh masuk audit_log. */
+    private const AUDIT_KOLOM = ['kode_jabatan', 'nama_jabatan'];
+
+    public function __construct(private readonly AuditLogger $audit) {}
+
+    /**
+     * @return Collection<int, Jabatan>
+     */
+    public function daftar(): Collection
+    {
+        return Jabatan::query()
+            ->select(['id', 'kode_jabatan', 'nama_jabatan', 'updated_at'])
+            ->orderBy('kode_jabatan')
+            ->limit(self::BATAS_BARIS)
+            ->get();
+    }
+
+    /**
+     * @param  array{kode_jabatan: string, nama_jabatan: string}  $data
+     */
+    public function simpan(array $data): Jabatan
+    {
+        return DB::transaction(function () use ($data): Jabatan {
+            $jabatan = Jabatan::create([
+                'kode_jabatan' => $data['kode_jabatan'],
+                'nama_jabatan' => $data['nama_jabatan'],
+            ]);
+            $this->audit->catat(AksiAudit::Create, $jabatan, sesudah: $jabatan->only(self::AUDIT_KOLOM));
+
+            return $jabatan;
+        });
+    }
+
+    /**
+     * @param  array{kode_jabatan: string, nama_jabatan: string, updated_at: string}  $data
+     */
+    public function ubah(Jabatan $jabatan, array $data): Jabatan
+    {
+        return DB::transaction(function () use ($jabatan, $data): Jabatan {
+            $jabatan = Jabatan::query()->whereKey($jabatan->getKey())->lockForUpdate()->firstOrFail();
+
+            if (! $jabatan->updated_at->equalTo(Carbon::parse($data['updated_at']))) {
+                throw new ConflictHttpException('Data jabatan ini sudah diubah pengguna lain. Daftar akan dimuat ulang; silakan ulangi perubahan Anda.');
+            }
+
+            $sebelum = $jabatan->only(self::AUDIT_KOLOM);
+            $jabatan->update([
+                'kode_jabatan' => $data['kode_jabatan'],
+                'nama_jabatan' => $data['nama_jabatan'],
+            ]);
+            $this->audit->catat(AksiAudit::Update, $jabatan, $sebelum, $jabatan->only(self::AUDIT_KOLOM));
+
+            return $jabatan;
+        });
+    }
+
+    public function hapus(Jabatan $jabatan): void
+    {
+        DB::transaction(function () use ($jabatan): void {
+            $jabatan = Jabatan::query()->whereKey($jabatan->getKey())->lockForUpdate()->firstOrFail();
+
+            $dipakai = $jabatan->iku()->count();
+
+            if ($dipakai > 0) {
+                throw ValidationException::withMessages([
+                    'jabatan' => "Jabatan \"{$jabatan->nama_jabatan}\" masih dipakai oleh {$dipakai} data IKU, jadi tidak dapat dihapus.",
+                ]);
+            }
+
+            $sebelum = $jabatan->only(self::AUDIT_KOLOM);
+            $jabatan->delete();
+            $this->audit->catat(AksiAudit::Delete, $jabatan, sebelum: $sebelum);
+        });
+    }
+}

@@ -9,13 +9,13 @@
             <x-form.field name="nama_satuan" label="Nama satuan" required
                 helper="Contoh: Persen (%), Rupiah (Rp), Orang. Maksimal 50 karakter.">
                 <input id="nama_satuan" name="nama_satuan" type="text" maxlength="50" required autocomplete="off"
-                    class="ds-input" aria-describedby="nama_satuan-helper nama_satuan-error">
+                    placeholder="Contoh: Persen (%), Rupiah (Rp)" class="ds-input" aria-describedby="nama_satuan-helper nama_satuan-error">
             </x-form.field>
 
             <x-form.field name="keterangan" label="Keterangan"
                 helper="Opsional. Penjelasan singkat, misalnya cara membaca nilai atau arah capaian.">
                 <textarea id="keterangan" name="keterangan" rows="3" maxlength="500"
-                    class="ds-input" aria-describedby="keterangan-helper keterangan-error"></textarea>
+                    placeholder="Contoh: Persentase capaian (0-100%), semakin tinggi semakin baik" class="ds-input" aria-describedby="keterangan-helper keterangan-error"></textarea>
             </x-form.field>
         </div>
 
