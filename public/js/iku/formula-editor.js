@@ -11,12 +11,16 @@
     return div.innerHTML.replace(/\r?\n/g, '<br>');
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function mulai() {
     var form = document.querySelector('[data-form-iku]');
     var textarea = document.getElementById('formula_perhitungan');
-    if (!form || !textarea || !window.CKEDITOR || !window.CKEDITOR_MATH || !window.katex) {
+    if (!form || !textarea || form.dataset.formulaEditorMulai === '1') {
       return;
     }
+    if (!window.CKEDITOR || !window.CKEDITOR_MATH || !window.katex) {
+      return;
+    }
+    form.dataset.formulaEditorMulai = '1';
 
     // Plugin math belum menyediakan terjemahan Indonesia; lengkapi label yang tampil di toolbar/dialog.
     var terjemahan = window.CKEDITOR_TRANSLATIONS && window.CKEDITOR_TRANSLATIONS.id;
@@ -82,6 +86,15 @@
       perbaruiInvalid();
     }).catch(function () {
       // Bila CKEditor gagal dimuat, textarea biasa tetap bisa dipakai.
+      delete form.dataset.formulaEditorMulai;
     });
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mulai);
+  } else {
+    mulai();
+  }
+  window.addEventListener('load', mulai);
+  window.addEventListener('pageshow', mulai);
 })();
