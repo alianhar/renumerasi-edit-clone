@@ -96,4 +96,29 @@ class SubIkiTest extends TestCase
         $this->assertSame('10.00', $sub->skor_pengukuran_2);
         $this->assertSame('Tier 1', $sub->deskripsi_pengukuran_1);
     }
+
+    public function test_sub_iki_form_exposes_and_saves_tier_descriptions(): void
+    {
+        $admin = $this->admin();
+        $dosen = Iki::factory()->create(['aktor' => AktorIki::Dosen->value, 'kode' => 'IKI-3', 'bobot' => '20']);
+
+        $this->actingAs($admin)->get(route('iki.sub.index', $dosen))
+            ->assertOk()
+            ->assertSee('name="deskripsi_pengukuran_1"', false)
+            ->assertSee('name="deskripsi_pengukuran_3"', false);
+
+        $this->actingAs($admin)->postJson(route('iki.sub.store', $dosen), [
+            'klaster' => 'Publikasi Bereputasi',
+            'kriteria' => 'Publikasi ilmiah',
+            'bobot' => '15',
+            'label_pengukuran_1' => 'T-0',
+            'deskripsi_pengukuran_1' => 'Publikasi pada tahun berjalan.',
+            'nilai_pengukuran_1_min' => '0',
+            'nilai_pengukuran_1_max' => '0',
+            'skor_pengukuran_1' => '15',
+        ])->assertCreated();
+
+        $sub = SubIki::where('iki_id', $dosen->id)->firstOrFail();
+        $this->assertSame('Publikasi pada tahun berjalan.', $sub->deskripsi_pengukuran_1);
+    }
 }

@@ -148,6 +148,11 @@
                                         <input id="label_pengukuran_{{ $n }}" name="label_pengukuran_{{ $n }}" type="text" maxlength="255"
                                             value="{{ $v("label_pengukuran_{$n}") }}" placeholder="Contoh: Skor >= 80%" class="ds-input">
                                     </x-form.field>
+                                    <x-form.field name="deskripsi_pengukuran_{{ $n }}" label="Keterangan tingkat"
+                                        helper="Ditampilkan pada rubrik. Jika dikosongkan, label tingkat digunakan sebagai keterangan.">
+                                        <textarea id="deskripsi_pengukuran_{{ $n }}" name="deskripsi_pengukuran_{{ $n }}" rows="3" maxlength="2000"
+                                            class="ds-input">{{ $v("deskripsi_pengukuran_{$n}") }}</textarea>
+                                    </x-form.field>
                                     <div class="grid grid-cols-2 gap-3">
                                         <x-form.field name="nilai_pengukuran_{{ $n }}_min" label="Nilai min">
                                             <input id="nilai_pengukuran_{{ $n }}_min" name="nilai_pengukuran_{{ $n }}_min" type="text" inputmode="decimal"

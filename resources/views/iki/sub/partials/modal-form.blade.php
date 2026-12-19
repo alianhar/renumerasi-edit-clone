@@ -52,6 +52,10 @@
                             <x-form.field name="label_pengukuran_{{ $n }}" label="Label">
                                 <input name="label_pengukuran_{{ $n }}" type="text" maxlength="255" class="ds-input" placeholder="Label tier">
                             </x-form.field>
+                            <x-form.field name="deskripsi_pengukuran_{{ $n }}" label="Keterangan tingkat"
+                                helper="Ditampilkan pada rubrik. Jika dikosongkan, label tingkat digunakan sebagai keterangan.">
+                                <textarea name="deskripsi_pengukuran_{{ $n }}" rows="3" maxlength="2000" class="ds-input"></textarea>
+                            </x-form.field>
                             <div class="grid grid-cols-2 gap-2">
                                 <x-form.field name="nilai_pengukuran_{{ $n }}_min" label="Min">
                                     <input name="nilai_pengukuran_{{ $n }}_min" type="text" inputmode="decimal" data-numeric class="ds-input tabular-nums">

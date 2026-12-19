@@ -27,9 +27,9 @@ class SubIkiService
 
     private const AUDIT_KOLOM = [
         'iki_id', 'kode', 'klaster', 'kriteria', 'bobot', 'sifat_komponen_id',
-        'label_pengukuran_1', 'skor_pengukuran_1',
-        'label_pengukuran_2', 'skor_pengukuran_2',
-        'label_pengukuran_3', 'skor_pengukuran_3',
+        'label_pengukuran_1', 'deskripsi_pengukuran_1', 'skor_pengukuran_1',
+        'label_pengukuran_2', 'deskripsi_pengukuran_2', 'skor_pengukuran_2',
+        'label_pengukuran_3', 'deskripsi_pengukuran_3', 'skor_pengukuran_3',
     ];
 
     public function __construct(
@@ -237,7 +237,9 @@ class SubIkiService
 
         foreach ([1, 2, 3] as $n) {
             $dasar["label_pengukuran_{$n}"] = $data["label_pengukuran_{$n}"] ?? null;
-            $dasar["deskripsi_pengukuran_{$n}"] = $data["label_pengukuran_{$n}"] ?? null;
+            $dasar["deskripsi_pengukuran_{$n}"] = array_key_exists("deskripsi_pengukuran_{$n}", $data)
+                ? $data["deskripsi_pengukuran_{$n}"]
+                : ($data["label_pengukuran_{$n}"] ?? null);
             $dasar["nilai_pengukuran_{$n}_min"] = $data["nilai_pengukuran_{$n}_min"] ?? null;
             $dasar["nilai_pengukuran_{$n}_max"] = $data["nilai_pengukuran_{$n}_max"] ?? null;
             $dasar["skor_pengukuran_{$n}"] = $data["skor_pengukuran_{$n}"] ?? null;

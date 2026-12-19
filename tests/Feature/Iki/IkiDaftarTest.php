@@ -60,6 +60,28 @@ class IkiDaftarTest extends TestCase
             ->assertJsonPath('data.total_skor', 80);
     }
 
+    public function test_iki_form_exposes_and_saves_tier_descriptions(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->get(route('iki.create', ['aktor' => AktorIki::Dosen->value]))
+            ->assertOk()
+            ->assertSee('name="deskripsi_pengukuran_1"', false)
+            ->assertSee('name="deskripsi_pengukuran_3"', false);
+
+        $this->actingAs($admin)->postJson(route('iki.store'), [
+            'aktor' => AktorIki::Dosen->value,
+            'klaster' => 'Produktivitas Akademik',
+            'bobot' => '20',
+            'label_pengukuran_1' => 'Tingkat pertama',
+            'deskripsi_pengukuran_1' => 'Uraian khusus tingkat pertama.',
+            'skor_pengukuran_1' => '15',
+        ])->assertCreated();
+
+        $iki = Iki::where('aktor', AktorIki::Dosen->value)->firstOrFail();
+        $this->assertSame('Uraian khusus tingkat pertama.', $iki->deskripsi_pengukuran_1);
+    }
+
     public function test_iki_with_active_sub_cannot_be_deleted(): void
     {
         $admin = $this->admin();
