@@ -51,6 +51,7 @@ table.dataTable tbody td {
     vertical-align: middle;
     border-top: 1px solid var(--color-outline-variant);
     background-color: #ffffff;
+    transition: background-color 120ms ease;
 }
 
 /* Hapus seluruh shading abu-abu bawaan DataTables (stripe, order-column, hover memakai inset box-shadow). */
@@ -67,6 +68,13 @@ table.dataTable.hover > tbody > tr:hover > *,
 table.dataTable.display > tbody > tr:hover > * {
     box-shadow: none !important;
     background-color: #ffffff;
+}
+
+/* Sorotan baris saat kursor di atasnya; ditempatkan setelah reset agar menang dari warna putih bawaan. */
+table.dataTable > tbody > tr:hover > *,
+table.dataTable.hover > tbody > tr:hover > *,
+table.dataTable.display > tbody > tr:hover > * {
+    background-color: var(--color-surface-container-low);
 }
 
 table.dataTable td.dt-type-numeric,

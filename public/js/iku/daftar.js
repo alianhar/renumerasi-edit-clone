@@ -37,6 +37,8 @@
 
     var list = App.table.create('#tabel-iku', {
       url: urls.urlData,
+      // Detail dibuka lewat panel samping; matikan child row Responsive agar tidak ada tombol segitiga di kiri baris.
+      responsive: { details: false },
       columns: [
         { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
         { data: 'indikator', responsivePriority: 2, className: 'min-w-[18rem]', render: App.table.text },

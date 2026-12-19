@@ -74,6 +74,7 @@
    *  - columns: kolom DataTables (pakai App.table.text / App.table.actions untuk render)
    *  - params: objek/fungsi parameter query (filter tahun/unit, dsb.)
    *  - order: urutan awal, default [[0, 'asc']]
+   *  - responsive: opsi Responsive (default true; mis. { details: false } agar tidak ada ikon segitiga/baris anak)
    * Return: { table, reload(), find(id) }.
    */
   function create(selector, options) {
@@ -91,7 +92,7 @@
       data: [],
       columns: options.columns,
       order: options.order || [[0, 'asc']],
-      responsive: true,
+      responsive: options.responsive !== undefined ? options.responsive : true,
       autoWidth: false,
       deferRender: true,
       processing: true,
