@@ -29,7 +29,7 @@
       if (!nama) {
         return '';
       }
-      return '<span class="ds-badge ds-badge-primary">' + esc(nama) + '</span>';
+      return '<span class="ds-badge ds-badge-primary ds-badge-kelompok">' + esc(nama) + '</span>';
     }
 
     var list = App.table.create('#tabel-iku', {
