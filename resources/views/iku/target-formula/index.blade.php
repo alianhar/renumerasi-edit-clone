@@ -36,7 +36,7 @@
                     <label for="cari-iku" class="font-label text-label-md text-on-surface-variant">Cari IKU</label>
                     <input id="cari-iku" type="search" autocomplete="off" placeholder="Cari kode atau indikator…"
                         class="ds-input" data-filter-iku aria-describedby="cari-iku-helper">
-                    <p id="cari-iku-helper" class="font-body text-body-sm text-on-surface-variant">Ketik untuk menyaring daftar di bawah.</p>
+                    <p id="cari-iku-helper" class="font-body text-body-sm text-on-surface-variant">Ketik untuk menyaring daftar.</p>
                 </div>
 
                 <div class="tf-list" data-iku-list>
@@ -48,11 +48,11 @@
                                 : \Illuminate\Support\Number::format((float) $target, maxPrecision: 4, locale: 'id');
                         @endphp
                         <button type="button" class="iku-pick" data-iku-item data-id="{{ $item['id'] }}" aria-pressed="false">
-                            <span class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="iku-pick__kode font-mono text-mono-md text-primary font-semibold">{{ $item['kode_iku'] }}</span>
-                                <span class="font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap">{{ $tahun->tahun }}: {{ $targetTeks }}</span>
+                            <span class="flex flex-wrap items-start justify-between gap-x-2 gap-y-0.5">
+                                <span class="iku-pick__kode font-mono text-mono-md text-primary font-semibold shrink-0 leading-snug">{{ $item['kode_iku'] }}</span>
+                                <span class="text-right font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap leading-snug">{{ $tahun->tahun }}: {{ $targetTeks }}</span>
                             </span>
-                            <span class="font-body text-body-md text-on-surface text-pretty">{{ $item['indikator'] }}</span>
+                            <span class="iku-pick__indikator font-body text-body-md text-on-surface leading-snug">{{ $item['indikator'] }}</span>
                         </button>
                     @empty
                         <div class="p-4 rounded-lg border border-outline-variant bg-surface-container-low flex flex-col gap-2">

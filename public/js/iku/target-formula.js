@@ -317,6 +317,14 @@
       }
     });
 
+    // Saat halaman dibuka, tampilkan otomatis detail IKU paling atas di daftar.
+    if (itemList) {
+      var ikuPertama = itemList.querySelector('[data-iku-item]');
+      if (ikuPertama) {
+        muatDetail(ikuPertama.dataset.id, ikuPertama);
+      }
+    }
+
     $(panel).on('submit', '[data-form-simulasi]', function (event) {
       event.preventDefault();
       var form = this;
