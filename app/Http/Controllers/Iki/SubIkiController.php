@@ -21,6 +21,7 @@ class SubIkiController extends Controller
     public function index(Iki $iki): View
     {
         Gate::authorize('viewAny', SubIki::class);
+        abort_unless((bool) $iki->aktor?->mendukungSub(), 404, 'Kategori pegawai ini tidak menggunakan Sub IKI.');
 
         return view('iki.sub.index', [
             'pageTitle' => 'Sub IKI — '.$iki->kode,
@@ -33,6 +34,7 @@ class SubIkiController extends Controller
     public function data(Iki $iki): JsonResponse
     {
         Gate::authorize('viewAny', SubIki::class);
+        abort_unless((bool) $iki->aktor?->mendukungSub(), 404, 'Kategori pegawai ini tidak menggunakan Sub IKI.');
 
         $baris = $this->service->daftarBaris($iki);
         $totalBobot = round(array_sum(array_map(fn (array $b) => (float) $b['bobot'], $baris)), 2);

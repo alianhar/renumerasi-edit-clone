@@ -163,6 +163,13 @@ class SubIkiService
     {
         return DB::transaction(function () use ($iki, $subIki, $data): SubIki {
             $induk = Iki::query()->whereKey($iki->getKey())->lockForUpdate()->firstOrFail();
+
+            if (! $induk->aktor?->mendukungSub()) {
+                throw ValidationException::withMessages([
+                    'parent_iki_id' => "Kategori {$induk->aktor?->label()} tidak menggunakan Sub IKI.",
+                ]);
+            }
+
             $sub = SubIki::query()->whereKey($subIki->getKey())->lockForUpdate()->firstOrFail();
 
             if (! $sub->updated_at->equalTo(Carbon::parse($data['updated_at']))) {

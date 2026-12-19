@@ -88,8 +88,80 @@
       }
     }
 
+    function skorBerbedaDariMax(skorVal, maxVal) {
+      var skorBaku = App.format.parseInput(skorVal);
+      if (skorBaku === '') {
+        return false;
+      }
+      var maxBaku = App.format.parseInput(maxVal);
+      if (maxBaku === '') {
+        return true;
+      }
+      if (!isNaN(Number(skorBaku)) && !isNaN(Number(maxBaku))) {
+        return Number(skorBaku) !== Number(maxBaku);
+      }
+      return skorBaku !== maxBaku;
+    }
+
+    function resetStatusSkorManual() {
+      [1, 2, 3].forEach(function (n) {
+        var skorEl = form.querySelector('[name="skor_pengukuran_' + n + '"]');
+        if (skorEl) {
+          delete skorEl.dataset.manual;
+        }
+      });
+    }
+
+    function tandaiSkorManualSaatEdit() {
+      [1, 2, 3].forEach(function (n) {
+        var maxEl = form.querySelector('[name="nilai_pengukuran_' + n + '_max"]');
+        var skorEl = form.querySelector('[name="skor_pengukuran_' + n + '"]');
+        if (!maxEl || !skorEl) {
+          return;
+        }
+        if (skorBerbedaDariMax(skorEl.value, maxEl.value)) {
+          skorEl.dataset.manual = '1';
+        } else {
+          delete skorEl.dataset.manual;
+        }
+      });
+    }
+
+    // Auto-fill Skor (%) dari Nilai maks per tingkat; tetap bisa diubah manual.
+    [1, 2, 3].forEach(function (n) {
+      var maxEl = form.querySelector('[name="nilai_pengukuran_' + n + '_max"]');
+      var skorEl = form.querySelector('[name="skor_pengukuran_' + n + '"]');
+      if (!maxEl || !skorEl) {
+        return;
+      }
+
+      $(maxEl).on('input', function () {
+        if (skorEl.dataset.manual !== '1') {
+          skorEl.value = maxEl.value;
+        }
+      });
+
+      $(maxEl).on('blur', function () {
+        if (skorEl.dataset.manual !== '1') {
+          var baku = App.format.parseInput(maxEl.value);
+          skorEl.value = (baku !== '' && !isNaN(Number(baku)))
+            ? App.format.fromRaw(baku)
+            : maxEl.value;
+        }
+      });
+
+      $(skorEl).on('input', function () {
+        if (this.value.trim() !== '') {
+          this.dataset.manual = '1';
+        } else {
+          delete this.dataset.manual;
+        }
+      });
+    });
+
     $(root).on('click', '[data-action="create"]', function () {
       App.form.reset(form);
+      resetStatusSkorManual();
       isiChecklistSumber([]);
       if (kodePreview) {
         kodePreview.value = kodeBerikutnya;
@@ -105,7 +177,9 @@
         return;
       }
       App.form.reset(form);
+      resetStatusSkorManual();
       App.form.fill(form, row);
+      tandaiSkorManualSaatEdit();
       if (kodePreview) {
         kodePreview.value = row.kode;
       }

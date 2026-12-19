@@ -4,6 +4,8 @@ namespace Tests\Feature\Iki;
 
 use App\Enums\AktorIki;
 use App\Models\Iki;
+use App\Models\Iku;
+use App\Models\SifatKomponen;
 use App\Models\SubIki;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -67,5 +69,72 @@ class IkiDaftarTest extends TestCase
         $this->actingAs($admin)->deleteJson(route('iki.destroy', $iki))
             ->assertUnprocessable();
         $this->assertNotSoftDeleted($iki);
+    }
+
+    public function test_daftar_data_exposes_kode_iku_ringkas_and_sifat_komponen_fallback(): void
+    {
+        $admin = $this->admin();
+        $sifatWajib = SifatKomponen::factory()->create(['nama_komponen' => 'Wajib']);
+        $iki = Iki::factory()->create([
+            'aktor' => AktorIki::Dosen->value,
+            'kode' => 'IKI-2',
+            'bobot' => '20',
+            'sifat_komponen_id' => $sifatWajib->id,
+        ]);
+        SubIki::factory()->create([
+            'iki_id' => $iki->id,
+            'aktor' => AktorIki::Dosen->value,
+            'kode' => 'IKI-2A',
+            'bobot' => '10',
+            'sifat_komponen_id' => null,
+        ]);
+
+        $ikus = collect(['IKU.UINSU.01', 'IKU.UINSU.02', 'IKU.UINSU.03', 'IKU.UINSU.05'])
+            ->map(fn (string $kode) => Iku::factory()->create(['kode_iku' => $kode]));
+        $iki->iku()->sync($ikus->pluck('id')->all());
+
+        $this->actingAs($admin)->getJson(route('iki.data', ['aktor' => AktorIki::Dosen->value]))
+            ->assertOk()
+            ->assertJsonPath('data.0.kode_iku_ringkas', 'IKU.UINSU.01-03 & 05')
+            ->assertJsonPath('data.0.kode_iku', ['IKU.UINSU.01', 'IKU.UINSU.02', 'IKU.UINSU.03', 'IKU.UINSU.05'])
+            ->assertJsonPath('data.0.sifat_komponen', 'Wajib');
+    }
+
+    public function test_store_iki_falls_back_skor_pengukuran_from_max_without_overwriting_explicit_skor(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->postJson(route('iki.store'), [
+            'aktor' => AktorIki::Tendik->value,
+            'klaster' => 'Kedisiplinan & Layanan',
+            'bobot' => '30',
+            'kriteria' => 'Kriteria gabungan',
+            'label_pengukuran_1' => 'Tinggi',
+            'nilai_pengukuran_1_min' => '20',
+            'nilai_pengukuran_1_max' => '30',
+            'skor_pengukuran_1' => '',
+            'label_pengukuran_2' => 'Sedang',
+            'nilai_pengukuran_2_min' => '10',
+            'nilai_pengukuran_2_max' => '25',
+            'skor_pengukuran_2' => '15',
+        ])->assertCreated();
+
+        $iki = Iki::where('aktor', AktorIki::Tendik->value)->firstOrFail();
+        $this->assertSame('30.00', $iki->skor_pengukuran_1);
+        $this->assertSame('15.00', $iki->skor_pengukuran_2);
+    }
+
+    public function test_store_sub_iki_via_iki_store_is_rejected_for_tendik(): void
+    {
+        $admin = $this->admin();
+        $tendik = Iki::factory()->create(['aktor' => AktorIki::Tendik->value, 'kode' => 'IKI-2', 'bobot' => '30']);
+
+        $this->actingAs($admin)->postJson(route('iki.store'), [
+            'aktor' => AktorIki::Tendik->value,
+            'parent_iki_id' => $tendik->id,
+            'klaster' => 'Sub Tendik',
+            'kriteria' => 'Kriteria',
+            'bobot' => '10',
+        ])->assertUnprocessable()->assertJsonValidationErrors('parent_iki_id');
     }
 }

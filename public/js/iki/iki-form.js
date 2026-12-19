@@ -169,6 +169,57 @@
       }
     });
 
+    // Auto-fill Skor (%) dari Nilai maks per tingkat; tetap bisa diubah manual.
+    function skorBerbedaDariMax(skorVal, maxVal) {
+      var skorBaku = App.format.parseInput(skorVal);
+      if (skorBaku === '') {
+        return false;
+      }
+      var maxBaku = App.format.parseInput(maxVal);
+      if (maxBaku === '') {
+        return true;
+      }
+      if (!isNaN(Number(skorBaku)) && !isNaN(Number(maxBaku))) {
+        return Number(skorBaku) !== Number(maxBaku);
+      }
+      return skorBaku !== maxBaku;
+    }
+
+    [1, 2, 3].forEach(function (n) {
+      var maxEl = form.querySelector('[name="nilai_pengukuran_' + n + '_max"]');
+      var skorEl = form.querySelector('[name="skor_pengukuran_' + n + '"]');
+      if (!maxEl || !skorEl) {
+        return;
+      }
+
+      if (form.dataset.mode === 'edit' && skorBerbedaDariMax(skorEl.value, maxEl.value)) {
+        skorEl.dataset.manual = '1';
+      }
+
+      $(maxEl).on('input', function () {
+        if (skorEl.dataset.manual !== '1') {
+          skorEl.value = maxEl.value;
+        }
+      });
+
+      $(maxEl).on('blur', function () {
+        if (skorEl.dataset.manual !== '1') {
+          var baku = App.format.parseInput(maxEl.value);
+          skorEl.value = (baku !== '' && !isNaN(Number(baku)))
+            ? App.format.fromRaw(baku)
+            : maxEl.value;
+        }
+      });
+
+      $(skorEl).on('input', function () {
+        if (this.value.trim() !== '') {
+          this.dataset.manual = '1';
+        } else {
+          delete this.dataset.manual;
+        }
+      });
+    });
+
     $(form).on('input change', function () {
       berubah = true;
     });

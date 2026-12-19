@@ -86,7 +86,7 @@
         {
           data: 'kode',
           responsivePriority: 1,
-          className: 'min-w-[14rem]',
+          className: 'min-w-[12rem]',
           render: function (kode, type, row) {
             if (type !== 'display') {
               return (row.klaster_kode || '') + ' ' + (kode || '') + ' ' + (row.nama || '') + ' ' + (row.klaster_nama || '');
@@ -100,7 +100,7 @@
         },
         {
           data: 'sifat_komponen',
-          responsivePriority: 5,
+          responsivePriority: 3,
           render: function (val, type) {
             if (type !== 'display') {
               return val || '';
@@ -113,7 +113,7 @@
         {
           data: 'kriteria',
           responsivePriority: 4,
-          className: 'min-w-[18rem]',
+          className: 'min-w-[14rem] max-w-[24rem]',
           render: function (val, type) {
             if (type !== 'display') {
               return val || '';
@@ -123,12 +123,19 @@
         },
         {
           data: 'kode_iku',
-          responsivePriority: 6,
-          render: function (items, type) {
+          responsivePriority: 5,
+          render: function (items, type, row) {
+            var daftar = Array.isArray(items) ? items : [];
+            var ringkas = row.kode_iku_ringkas || '';
             if (type !== 'display') {
-              return (items || []).join(' ');
+              return (daftar.join(' ') + ' ' + ringkas).trim();
             }
-            return renderChips(items, 'ds-badge-neutral font-mono');
+            var teks = ringkas || daftar.join(', ');
+            if (!teks) {
+              return '<span class="font-body text-body-sm text-on-surface-variant">–</span>';
+            }
+            var judul = daftar.length ? daftar.join(', ') : teks;
+            return '<span class="ds-badge ds-badge-neutral font-mono" title="' + esc(judul) + '">' + esc(teks) + '</span>';
           }
         },
         {
@@ -163,7 +170,7 @@
           searchable: false,
           render: function (ikiId, type, row) {
             var base = App.table.actions(ikiId, ['view', 'edit', 'delete'], { edit: fill(urls.urlEdit, ikiId) });
-            if (!row.mendukung_sub && !row.is_sub) {
+            if (row.mendukung_sub !== true) {
               return base;
             }
             var subHref = esc(fill(urls.urlSub, ikiId));
@@ -301,7 +308,7 @@
       $.ajax({ url: fill(urls.urlShow, ikiId), method: 'GET', dataType: 'json', globalError: false })
         .done(function (response) {
           bodyDetail.innerHTML = renderDetail(response.data);
-          linkSub.hidden = !response.data.mendukung_sub && !(response.data.sub_iki && response.data.sub_iki.length);
+          linkSub.hidden = response.data.mendukung_sub !== true;
         })
         .fail(function (xhr) {
           bodyDetail.innerHTML = '<p class="px-4 py-3 rounded-md bg-error-container text-on-error-container font-body text-body-md" role="alert">' +

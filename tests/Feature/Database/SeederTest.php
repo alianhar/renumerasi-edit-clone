@@ -45,7 +45,7 @@ class SeederTest extends TestCase
         $this->assertSame(160, Iku::count(), '40 IKU x 4 tahun anggaran');
         $this->assertSame(5, Iki::where('aktor', AktorIki::Dosen)->count());
         $this->assertSame(5, Iki::where('aktor', AktorIki::Tendik)->count());
-        $this->assertSame(8, SubIki::count());
+        $this->assertSame(6, SubIki::count());
     }
 
     public function test_every_year_has_all_forty_iku(): void
@@ -106,14 +106,16 @@ class SeederTest extends TestCase
 
     public function test_iki_tiers_are_stored_in_pengukuran_columns(): void
     {
-        $kepuasan = SubIki::where('kode', 'IKI-2B')->where('aktor', AktorIki::Tendik)->firstOrFail();
+        $tendikIki2 = Iki::where('kode', 'IKI-2')->where('aktor', AktorIki::Tendik)->firstOrFail();
 
-        $this->assertSame('15.00', $kepuasan->bobot);
-        $this->assertSame(['15.00', '10.00', '5.00'], [
-            $kepuasan->skor_pengukuran_1, $kepuasan->skor_pengukuran_2, $kepuasan->skor_pengukuran_3,
+        $this->assertSame('30.00', $tendikIki2->bobot);
+        $this->assertSame('Wajib', $tendikIki2->sifatKomponen->nama_komponen);
+        $this->assertSame(0, $tendikIki2->subIki()->count());
+        $this->assertSame(['30.00', '20.00', '10.00'], [
+            $tendikIki2->skor_pengukuran_1, $tendikIki2->skor_pengukuran_2, $tendikIki2->skor_pengukuran_3,
         ]);
-        $this->assertSame('80.0000', $kepuasan->nilai_pengukuran_1_min);
-        $this->assertSame('69.9900', $kepuasan->nilai_pengukuran_3_max);
+        $this->assertSame('80.0000', $tendikIki2->nilai_pengukuran_1_min);
+        $this->assertSame('69.9900', $tendikIki2->nilai_pengukuran_3_max);
 
         $iki1 = Iki::where('aktor', AktorIki::Dosen)->where('kode', 'IKI-1')->firstOrFail();
         $this->assertSame('80.00', $iki1->bobot);

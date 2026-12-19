@@ -44,6 +44,7 @@
                 <summary class="font-label text-label-lg text-on-surface cursor-pointer min-h-11 flex items-center">
                     Skala pengukuran bertingkat (opsional, maks 3 tingkat)
                 </summary>
+                <p class="mt-2 font-body text-body-sm text-on-surface-variant">Skor (%) terisi otomatis dari Nilai maks dan tetap dapat diubah manual.</p>
                 <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
                     @foreach ([1, 2, 3] as $n)
                         <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-2.5">

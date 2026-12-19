@@ -39,6 +39,84 @@ class IkiService
     ) {}
 
     /**
+     * Ringkas daftar kode IKU yang berurutan menjadi rentang per prefix.
+     * Contoh: ['IKU.UINSU.01','IKU.UINSU.02','IKU.UINSU.03','IKU.UINSU.05'] => 'IKU.UINSU.01-03 & 05'.
+     *
+     * @param  array<int, string>  $kodes
+     */
+    public static function ringkasKodeIku(array $kodes): string
+    {
+        $berprefix = [];
+        $lainnya = [];
+
+        foreach ($kodes as $kode) {
+            $teks = trim((string) $kode);
+            if ($teks === '') {
+                continue;
+            }
+
+            if (preg_match('/^(.*?)(\d+)$/', $teks, $m)) {
+                $prefix = $m[1];
+                $angkaTeks = $m[2];
+                $angka = (int) $angkaTeks;
+
+                // Simpan representasi dengan padding paling panjang (mis. 01 alih-alih 1)
+                if (! isset($berprefix[$prefix][$angka]) || strlen($angkaTeks) > strlen($berprefix[$prefix][$angka])) {
+                    $berprefix[$prefix][$angka] = $angkaTeks;
+                }
+            } else {
+                $lainnya[$teks] = true;
+            }
+        }
+
+        ksort($berprefix, SORT_STRING);
+        $bagian = [];
+
+        foreach ($berprefix as $prefix => $petaAngka) {
+            ksort($petaAngka, SORT_NUMERIC);
+            $rentang = [];
+            $awalAngka = null;
+            $akhirAngka = null;
+            $awalTeks = '';
+            $akhirTeks = '';
+
+            foreach ($petaAngka as $angka => $angkaTeks) {
+                if ($awalAngka === null) {
+                    $awalAngka = $akhirAngka = $angka;
+                    $awalTeks = $akhirTeks = $angkaTeks;
+
+                    continue;
+                }
+
+                if ($angka === $akhirAngka + 1) {
+                    $akhirAngka = $angka;
+                    $akhirTeks = $angkaTeks;
+                } else {
+                    $rentang[] = $awalAngka === $akhirAngka ? $awalTeks : "{$awalTeks}-{$akhirTeks}";
+                    $awalAngka = $akhirAngka = $angka;
+                    $awalTeks = $akhirTeks = $angkaTeks;
+                }
+            }
+
+            if ($awalAngka !== null) {
+                $rentang[] = $awalAngka === $akhirAngka ? $awalTeks : "{$awalTeks}-{$akhirTeks}";
+            }
+
+            $bagian[] = $prefix.implode(' & ', $rentang);
+        }
+
+        if ($lainnya !== []) {
+            $daftarLain = array_keys($lainnya);
+            sort($daftarLain, SORT_STRING);
+            foreach ($daftarLain as $item) {
+                $bagian[] = $item;
+            }
+        }
+
+        return implode(' & ', $bagian);
+    }
+
+    /**
      * Baris tabel Daftar IKI siap tampil (klaster mandiri + sub IKI dalam 1 tabel informatif).
      * Seluruh relasi (sifatKomponen, sistemBukti, subIki, iki_iku) dimuat lewat eager loading / 1 batch query.
      *
@@ -84,6 +162,7 @@ class IkiService
         foreach ($daftar as $iki) {
             $plafonBobot += (float) ($iki->bobot ?? 0);
             $kodeIku = $ikuPerIki->get($iki->id, []);
+            $kodeIkuRingkas = self::ringkasKodeIku($kodeIku);
             foreach ($kodeIku as $k) {
                 $semuaKodeIku[$k] = true;
             }
@@ -118,9 +197,10 @@ class IkiService
                         'klaster_bobot' => round((float) $iki->bobot, 2),
                         'kode' => $sub->kode,
                         'nama' => $sub->klaster,
-                        'sifat_komponen' => $sub->sifatKomponen?->nama_komponen,
+                        'sifat_komponen' => $sub->sifatKomponen?->nama_komponen ?? $iki->sifatKomponen?->nama_komponen,
                         'kriteria' => $sub->kriteria,
                         'kode_iku' => $kodeIku,
+                        'kode_iku_ringkas' => $kodeIkuRingkas,
                         'sistem_bukti' => $bukti,
                         'bobot' => round((float) $sub->bobot, 2),
                         'updated_at' => $sub->updated_at?->toJSON(),
@@ -152,6 +232,7 @@ class IkiService
                     'sifat_komponen' => $iki->sifatKomponen?->nama_komponen,
                     'kriteria' => $iki->kriteria,
                     'kode_iku' => $kodeIku,
+                    'kode_iku_ringkas' => $kodeIkuRingkas,
                     'sistem_bukti' => $bukti,
                     'bobot' => round((float) $iki->bobot, 2),
                     'updated_at' => $iki->updated_at?->toJSON(),

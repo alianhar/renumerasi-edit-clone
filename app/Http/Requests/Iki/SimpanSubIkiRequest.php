@@ -33,12 +33,24 @@ class SimpanSubIkiRequest extends FormRequest
             $label = $this->input("label_pengukuran_{$n}");
             if (is_string($label)) {
                 $trimmed = trim($label);
-                $bersih["label_pengukuran_{$n}"] = $trimmed === '' ? null : $trimmed;
+                $label = $trimmed === '' ? null : $trimmed;
+                $bersih["label_pengukuran_{$n}"] = $label;
             }
             foreach (["nilai_pengukuran_{$n}_min", "nilai_pengukuran_{$n}_max", "skor_pengukuran_{$n}"] as $angka) {
                 if ($this->input($angka) === '') {
                     $bersih[$angka] = null;
                 }
+            }
+
+            $skor = array_key_exists("skor_pengukuran_{$n}", $bersih)
+                ? $bersih["skor_pengukuran_{$n}"]
+                : $this->input("skor_pengukuran_{$n}");
+            $max = array_key_exists("nilai_pengukuran_{$n}_max", $bersih)
+                ? $bersih["nilai_pengukuran_{$n}_max"]
+                : $this->input("nilai_pengukuran_{$n}_max");
+
+            if ($label !== null && $skor === null && $max !== null && is_numeric($max)) {
+                $bersih["skor_pengukuran_{$n}"] = $max;
             }
         }
 

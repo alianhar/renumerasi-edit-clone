@@ -215,62 +215,40 @@
     "kode": "IKI-2",
     "klaster": "Kedisiplinan Kehadiran & Mutu Layanan Prima",
     "bobot": "30.00",
-    "kriteria": null,
-    "sifat_komponen": null,
-    "pengukuran": [],
-    "sistem_bukti": [],
+    "kriteria": "Kehadiran fisik 100% tanpa keterlambatan atau ketidakhadiran tanpa keterangan dalam satu tahun (kecuali alasan sakit/dispensasi resmi), serta indeks kepuasan layanan dari pengguna (mahasiswa, dosen, atau unit/mitra lain) mencapai standar yang ditetapkan unit tanpa komplain layanan yang terbukti: • Skor kepuasan & kehadiran >= 80% = 30% • Skor kepuasan & kehadiran 70% - 79,9% = 20% • Skor kepuasan & kehadiran < 70% = 10%",
+    "sifat_komponen": "Wajib",
+    "pengukuran": [
+      {
+        "label": "Skor kepuasan & kehadiran >= 80%",
+        "min": "80",
+        "max": "100",
+        "skor": "30.00"
+      },
+      {
+        "label": "Skor kepuasan & kehadiran 70% - 79,9%",
+        "min": "70",
+        "max": "79.99",
+        "skor": "20.00"
+      },
+      {
+        "label": "Skor kepuasan & kehadiran < 70%",
+        "min": "0",
+        "max": "69.99",
+        "skor": "10.00"
+      }
+    ],
+    "sistem_bukti": [
+      "Sistem Presensi Biometrik",
+      "HRIS Kepegawaian UINSU",
+      "Dashboard Survei Kepuasan Layanan LPM/Unit Kerja"
+    ],
     "catatan": null,
     "iku": [
       "IKU.UINSU.37",
       "IKU.UINSU.07",
       "IKU.UINSU.23"
     ],
-    "sub_iki": [
-      {
-        "kode": "IKI-2A",
-        "klaster": "Kehadiran Fisik",
-        "kriteria": "Kehadiran fisik 100% tanpa keterlambatan atau ketidakhadiran tanpa keterangan dalam satu tahun (kecuali alasan sakit/dispensasi resmi). Ketidakhadiran tanpa keterangan (alpa) dihitung proporsional pada rentang 21 hari kerja: Bobot = 15% x [1 - (Jumlah Alpa / 21)].",
-        "bobot": "15.00",
-        "sifat_komponen": null,
-        "pengukuran": [],
-        "sistem_bukti": [
-          "Sistem Presensi Biometrik",
-          "HRIS Kepegawaian UINSU"
-        ],
-        "catatan": "Penilaian proporsional: bobot = 15% x [1 - (jumlah alpa / 21)]. Tidak memakai kolom label_pengukuran."
-      },
-      {
-        "kode": "IKI-2B",
-        "klaster": "Indeks Kepuasan Layanan",
-        "kriteria": "Indeks kepuasan layanan dari pengguna (mahasiswa, dosen, atau unit/mitra lain) mencapai standar yang ditetapkan unit tanpa komplain layanan yang terbukti: • Skor Kepuasan >= 80% = 15% • Skor Kepuasan 70% - 79,9% = 10% • Skor Kepuasan < 70% = 5%",
-        "bobot": "15.00",
-        "sifat_komponen": null,
-        "pengukuran": [
-          {
-            "label": "Skor kepuasan >= 80%",
-            "min": "80",
-            "max": "100",
-            "skor": "15.00"
-          },
-          {
-            "label": "Skor kepuasan 70% - 79,9%",
-            "min": "70",
-            "max": "79.99",
-            "skor": "10.00"
-          },
-          {
-            "label": "Skor kepuasan < 70%",
-            "min": "0",
-            "max": "69.99",
-            "skor": "5.00"
-          }
-        ],
-        "sistem_bukti": [
-          "Dashboard Survei Kepuasan Layanan LPM/Unit Kerja"
-        ],
-        "catatan": null
-      }
-    ]
+    "sub_iki": []
   },
   {
     "aktor": "Tendik",

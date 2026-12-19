@@ -42,4 +42,57 @@ class SubIkiTest extends TestCase
         $this->actingAs($admin)->deleteJson(route('iki.sub.destroy', ['iki' => $ikiLain, 'subIki' => $sub]))
             ->assertNotFound();
     }
+
+    public function test_tendik_klaster_rejects_sub_iki_management(): void
+    {
+        $admin = $this->admin();
+        $tendik = Iki::factory()->create(['aktor' => AktorIki::Tendik->value, 'kode' => 'IKI-2', 'bobot' => '30']);
+
+        $this->actingAs($admin)->get(route('iki.sub.index', $tendik))->assertNotFound();
+        $this->actingAs($admin)->getJson(route('iki.sub.data', $tendik))->assertNotFound();
+
+        $this->actingAs($admin)->postJson(route('iki.sub.store', $tendik), [
+            'klaster' => 'Sub Tendik',
+            'kriteria' => 'Kriteria',
+            'bobot' => '15',
+        ])->assertUnprocessable()->assertJsonValidationErrors('parent_iki_id');
+
+        $subLegacy = SubIki::factory()->create([
+            'iki_id' => $tendik->id,
+            'aktor' => AktorIki::Tendik->value,
+            'kode' => 'IKI-2A',
+            'bobot' => '15',
+        ]);
+
+        $this->actingAs($admin)->putJson(route('iki.sub.update', ['iki' => $tendik, 'subIki' => $subLegacy]), [
+            'klaster' => 'Ubah Sub Tendik',
+            'kriteria' => 'Kriteria',
+            'bobot' => '15',
+            'updated_at' => $subLegacy->updated_at->toJSON(),
+        ])->assertUnprocessable()->assertJsonValidationErrors('parent_iki_id');
+    }
+
+    public function test_sub_iki_falls_back_skor_pengukuran_from_max_without_overwriting_explicit_skor(): void
+    {
+        $admin = $this->admin();
+        $dosen = Iki::factory()->create(['aktor' => AktorIki::Dosen->value, 'kode' => 'IKI-3', 'bobot' => '20']);
+
+        $this->actingAs($admin)->postJson(route('iki.sub.store', $dosen), [
+            'klaster' => 'Publikasi Bereputasi',
+            'kriteria' => 'Publikasi ilmiah',
+            'bobot' => '15',
+            'label_pengukuran_1' => 'Tier 1',
+            'nilai_pengukuran_1_min' => '10',
+            'nilai_pengukuran_1_max' => '15',
+            'skor_pengukuran_1' => null,
+            'label_pengukuran_2' => 'Tier 2',
+            'nilai_pengukuran_2_min' => '5',
+            'nilai_pengukuran_2_max' => '12',
+            'skor_pengukuran_2' => '10',
+        ])->assertCreated();
+
+        $sub = SubIki::where('iki_id', $dosen->id)->firstOrFail();
+        $this->assertSame('15.00', $sub->skor_pengukuran_1);
+        $this->assertSame('10.00', $sub->skor_pengukuran_2);
+    }
 }

@@ -135,7 +135,7 @@
 
                     <div class="flex flex-col gap-3">
                         <span class="font-label text-label-lg text-on-surface">Skala pengukuran bertingkat (opsional, maks 3 tingkat)</span>
-                        <p class="font-body text-body-sm text-on-surface-variant">Kosongkan seluruh tingkat bila komponen ini dinilai langsung tanpa tier.</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">Kosongkan seluruh tingkat bila komponen ini dinilai langsung tanpa tier. Skor (%) terisi otomatis dari Nilai maks dan tetap dapat diubah manual.</p>
 
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                             @foreach ([1, 2, 3] as $n)
