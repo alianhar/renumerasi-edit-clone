@@ -101,7 +101,9 @@ body.ds-modal-open {
 .ds-modal--right {
     display: block;
     padding: 0;
+    /* clip (bukan hidden) mencegah overlay ikut tergeser saat fokus/scroll ke panel yang sedang beranimasi. */
     overflow: hidden;
+    overflow: clip;
     background-color: transparent;
 }
 

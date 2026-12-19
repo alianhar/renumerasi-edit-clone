@@ -39,6 +39,8 @@
     state.set(modal, { dirty: false, trigger: options.trigger || document.activeElement });
     stack.push(modal);
     modal.hidden = false;
+    modal.scrollLeft = 0;
+    modal.scrollTop = 0;
     document.body.classList.add('ds-modal-open');
 
     // Nilai yang diubah terprogram sebelum modal dibuka (mis. pilihan otomatis) ikut tampil.
@@ -49,7 +51,8 @@
     var target = modal.querySelector('[autofocus]') || focusables(modal).filter(function (el) {
       return !el.matches('[data-modal-close]');
     })[0];
-    (target || modal.querySelector('[role="dialog"]')).focus();
+    // Jangan biarkan fokus menggeser overlay saat panel masih beranimasi dari luar layar.
+    (target || modal.querySelector('[role="dialog"]')).focus({ preventScroll: true });
   }
 
   /** Tutup modal. options.force = true melewati konfirmasi. Promise<boolean>: true bila tertutup. */
