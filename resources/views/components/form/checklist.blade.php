@@ -7,6 +7,10 @@
     // id yang sudah dipilih
     'selected' => [],
     'helper' => null,
+    // true = hanya boleh satu pilihan; pilihan lain dinonaktifkan sampai pilihan dicabut.
+    'single' => false,
+    // nama grup untuk membatasi pilihan yang sama antar-checklist single (mis. PIC 1/2/3).
+    'group' => null,
 ])
 
 @php
@@ -18,7 +22,9 @@
     Daftar centang dengan kotak cari (public/js/core/checklist.js). Dikirim App.form sebagai larik.
     Teks pilihan dirender dengan {{ }} (aman dari XSS).
 --}}
-<fieldset class="flex flex-col gap-2" data-checklist>
+<fieldset class="flex flex-col gap-2" data-checklist
+    @if ($single) data-checklist-single @endif
+    @if ($group) data-checklist-group="{{ $group }}" @endif>
     <legend class="font-label text-label-lg text-on-surface">{{ $label }}</legend>
     @if ($helper)
         <p id="{{ $dasar }}-helper" class="font-body text-body-sm text-on-surface-variant">{{ $helper }}</p>

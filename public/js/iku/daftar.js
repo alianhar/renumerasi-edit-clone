@@ -99,6 +99,13 @@
         : '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
     }
 
+    // Formula sudah dibersihkan di server (Service IKU) sebelum dikirim ke halaman.
+    function blokFormula(html) {
+      return html
+        ? '<div class="ds-formula-html font-body text-body-md text-on-surface">' + html + '</div>'
+        : '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
+    }
+
     function bagian(judul, isi) {
       return '<section class="flex flex-col gap-2"><h3 class="font-title text-title-lg text-on-surface">' + esc(judul) + '</h3>' + isi + '</section>';
     }
@@ -133,7 +140,7 @@
 
       html += bagian('Sasaran / indikator induk KONKIN', blokTeks(d.sasaran));
       html += bagian('Deskripsi indikator', blokTeks(d.deskripsi));
-      html += bagian('Formula perhitungan (dari SK)', blokTeks(d.formula_perhitungan));
+      html += bagian('Formula perhitungan (dari SK)', blokFormula(d.formula_perhitungan));
       if (d.deskripsi_pembilang || d.deskripsi_penyebut) {
         html += bagian('Pembilang', blokTeks(d.deskripsi_pembilang)) + bagian('Penyebut', blokTeks(d.deskripsi_penyebut));
       }
@@ -166,6 +173,9 @@
         .done(function (response) {
           var d = response.data;
           bodyDetail.innerHTML = renderDetail(d);
+          if (App.formula) {
+            App.formula.render(bodyDetail);
+          }
           linkUnit.href = fill(urls.urlUnit, d.id);
           if (!terkunci) {
             linkUbah.href = fill(urls.urlEdit, d.id);
@@ -244,7 +254,15 @@
           elR('rumus').textContent = d.rumus_capaian;
           elR('catatan-rumus').textContent = d.catatan_rumus || '';
           elR('catatan-rumus').classList.toggle('hidden', !d.catatan_rumus);
-          elR('formula').textContent = d.formula_perhitungan || 'Belum diisi.';
+          var kotakFormula = elR('formula');
+          if (d.formula_perhitungan) {
+            kotakFormula.innerHTML = d.formula_perhitungan;
+            if (App.formula) {
+              App.formula.render(kotakFormula);
+            }
+          } else {
+            kotakFormula.textContent = 'Belum diisi.';
+          }
           formR.elements.updated_at.value = d.updated_at;
           formR.elements.realisasi.value = App.format.fromRaw(d.realisasi);
           formR.elements.catatan.value = d.catatan || '';

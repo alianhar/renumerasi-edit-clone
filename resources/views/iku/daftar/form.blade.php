@@ -91,13 +91,15 @@
                 <x-form.field name="indikator_sasaran_program" label="Indikator Kinerja Utama (IKU)" required
                     helper="Nama lengkap IKU seperti tertulis di SK Rektor. Maksimal 1.000 karakter.">
                     <textarea id="indikator_sasaran_program" name="indikator_sasaran_program" rows="3" maxlength="1000" required
-                        class="ds-input" aria-describedby="indikator_sasaran_program-helper indikator_sasaran_program-error">{{ $v('indikator_sasaran_program') }}</textarea>
+                        placeholder="Contoh: Persentase lulusan yang terserap di dunia kerja" class="ds-input"
+                        aria-describedby="indikator_sasaran_program-helper indikator_sasaran_program-error">{{ $v('indikator_sasaran_program') }}</textarea>
                 </x-form.field>
 
                 <x-form.field name="deskripsi_indikator_sasaran_program" label="Deskripsi IKU"
                     helper="Opsional. Definisi operasional dan kriteria validitas dari SK.">
                     <textarea id="deskripsi_indikator_sasaran_program" name="deskripsi_indikator_sasaran_program" rows="4" maxlength="5000"
-                        class="ds-input" aria-describedby="deskripsi_indikator_sasaran_program-helper deskripsi_indikator_sasaran_program-error">{{ $v('deskripsi_indikator_sasaran_program') }}</textarea>
+                        placeholder="Tuliskan definisi operasional dan kriteria validitas IKU dari SK…" class="ds-input"
+                        aria-describedby="deskripsi_indikator_sasaran_program-helper deskripsi_indikator_sasaran_program-error">{{ $v('deskripsi_indikator_sasaran_program') }}</textarea>
                 </x-form.field>
 
                 <fieldset class="flex flex-col gap-1.5">
@@ -153,34 +155,38 @@
                 </fieldset>
 
                 <x-form.field name="formula_perhitungan" label="Formula perhitungan"
-                    helper="Opsional. Salin teks cara menghitung realisasi dan capaian dari SK. Ditampilkan sebagai panduan pada kalkulator.">
+                    helper="Opsional. Tulis cara menghitung realisasi dan capaian dari SK. Gunakan tombol rumus matematika di toolbar editor untuk menyisipkan formula.">
                     <textarea id="formula_perhitungan" name="formula_perhitungan" rows="5" maxlength="5000"
-                        class="ds-input" aria-describedby="formula_perhitungan-helper formula_perhitungan-error">{{ $v('formula_perhitungan') }}</textarea>
+                        placeholder="Contoh: Capaian = (Realisasi / Target) × 100%" class="ds-input"
+                        aria-describedby="formula_perhitungan-helper formula_perhitungan-error">{{ $v('formula_perhitungan') }}</textarea>
                 </x-form.field>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <x-form.field name="deskripsi_pembilang" label="Deskripsi pembilang" helper="Opsional, informasi saja. Apa yang dihitung sebagai pembilang.">
                         <textarea id="deskripsi_pembilang" name="deskripsi_pembilang" rows="3" maxlength="1000"
-                            class="ds-input" aria-describedby="deskripsi_pembilang-helper deskripsi_pembilang-error">{{ $v('deskripsi_pembilang') }}</textarea>
+                            placeholder="Contoh: Jumlah lulusan yang terserap di dunia kerja" class="ds-input"
+                            aria-describedby="deskripsi_pembilang-helper deskripsi_pembilang-error">{{ $v('deskripsi_pembilang') }}</textarea>
                     </x-form.field>
                     <x-form.field name="deskripsi_penyebut" label="Deskripsi penyebut" helper="Opsional, informasi saja. Apa yang dihitung sebagai penyebut.">
                         <textarea id="deskripsi_penyebut" name="deskripsi_penyebut" rows="3" maxlength="1000"
-                            class="ds-input" aria-describedby="deskripsi_penyebut-helper deskripsi_penyebut-error">{{ $v('deskripsi_penyebut') }}</textarea>
+                            placeholder="Contoh: Jumlah lulusan" class="ds-input"
+                            aria-describedby="deskripsi_penyebut-helper deskripsi_penyebut-error">{{ $v('deskripsi_penyebut') }}</textarea>
                     </x-form.field>
                 </div>
 
                 <x-form.field name="catatan" label="Catatan" helper="Opsional. Catatan untuk IKU pada tahun ini; juga tampil di isian realisasi dan dikosongkan saat IKU disalin ke tahun lain.">
                     <textarea id="catatan" name="catatan" rows="3" maxlength="2000"
-                        class="ds-input" aria-describedby="catatan-helper catatan-error">{{ $v('catatan') }}</textarea>
+                        placeholder="Contoh: Catatan untuk IKU tahun ini (opsional)" class="ds-input"
+                        aria-describedby="catatan-helper catatan-error">{{ $v('catatan') }}</textarea>
                 </x-form.field>
             </x-form.section>
 
             {{-- 3. PIC --}}
-            <x-form.section title="3. Penanggung jawab (PIC)" description="Pilih jabatan yang bertanggung jawab di tiap tingkat. Satu jabatan boleh dipilih di lebih dari satu tingkat.">
+            <x-form.section title="3. Penanggung jawab (PIC)" description="Pilih satu jabatan untuk setiap tingkat. Jabatan yang sudah dipilih di satu tingkat tidak dapat dipilih di tingkat lain.">
                 <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
-                    <x-form.checklist name="pic_1[]" label="PIC 1 — Wakil Rektor" :items="$itemJabatan" :selected="$nilai['pic_1'] ?? []" />
-                    <x-form.checklist name="pic_2[]" label="PIC 2 — Pimpinan Unit/Dekan/Biro" :items="$itemJabatan" :selected="$nilai['pic_2'] ?? []" />
-                    <x-form.checklist name="pic_3[]" label="PIC 3 — Pelaksana Teknis" :items="$itemJabatan" :selected="$nilai['pic_3'] ?? []" />
+                    <x-form.checklist name="pic_1[]" label="PIC 1" :items="$itemJabatan" :selected="$nilai['pic_1'] ?? []" :single="true" group="pic" />
+                    <x-form.checklist name="pic_2[]" label="PIC 2" :items="$itemJabatan" :selected="$nilai['pic_2'] ?? []" :single="true" group="pic" />
+                    <x-form.checklist name="pic_3[]" label="PIC 3" :items="$itemJabatan" :selected="$nilai['pic_3'] ?? []" :single="true" group="pic" />
                 </div>
             </x-form.section>
 
@@ -199,13 +205,22 @@
 
                     <div data-repeater class="flex flex-col gap-3">
                         <div data-repeater-list class="flex flex-col gap-3">
-                            @foreach ($nilai['dokumen_bukti'] ?? [] as $nama)
+                            @php($dokumenBukti = $nilai['dokumen_bukti'] ?? [])
+                            @if (empty($dokumenBukti))
                                 <div data-repeater-row class="flex flex-wrap items-center gap-3">
-                                    <input type="text" name="dokumen_bukti[]" value="{{ $nama }}" maxlength="255" autocomplete="off"
-                                        aria-label="Nama dokumen bukti" class="ds-input flex-1 min-w-64">
+                                    <input type="text" name="dokumen_bukti[]" value="" maxlength="255" autocomplete="off"
+                                        aria-label="Nama dokumen bukti" class="ds-input flex-1 min-w-64" placeholder="Contoh: Laporan Keuangan Audited">
                                     <x-button variant="secondary" icon="trash-2" data-repeater-remove>Hapus baris</x-button>
                                 </div>
-                            @endforeach
+                            @else
+                                @foreach ($dokumenBukti as $nama)
+                                    <div data-repeater-row class="flex flex-wrap items-center gap-3">
+                                        <input type="text" name="dokumen_bukti[]" value="{{ $nama }}" maxlength="255" autocomplete="off"
+                                            aria-label="Nama dokumen bukti" class="ds-input flex-1 min-w-64" placeholder="Contoh: Laporan Keuangan Audited">
+                                        <x-button variant="secondary" icon="trash-2" data-repeater-remove>Hapus baris</x-button>
+                                    </div>
+                                @endforeach
+                            @endif
                         </div>
                         <template data-repeater-template>
                             <div data-repeater-row class="flex flex-wrap items-center gap-3">
@@ -231,6 +246,25 @@
     </section>
 @endsection
 
+@section('style')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ckeditor5@49.3.1/dist/browser/ckeditor5.css"
+        integrity="sha384-3Zl8xHfwf9Antk/qapcW/utRZ/6tf60kKGDzP50RxM8twU5f9z8HgPIiWlyDkVhd" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@isaul32/ckeditor5-math@49.2.0/dist/browser/index.css"
+        integrity="sha384-4oSl+53Ons61qULGAM4yVLgzgJQ/tVzlFpDYVQpsVg3w5EUKUYBs1JhhKodOEsw6" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ asset_v('css/iku/formula.css') }}">
+@endsection
+
 @section('script')
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+        integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ckeditor5@49.3.1/dist/browser/ckeditor5.umd.js"
+        integrity="sha384-9wqm2BjD+zA4qASdB/iYiBgvwdjUpuA6IwM2Fm9o9z8ocEMykAZirWzHYm1h/aWA" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ckeditor5@49.3.1/dist/translations/id.umd.js"
+        integrity="sha384-I15ougRBN4d7WH6UDDngaEq4RPMyjE2IZsl25py6DKlwzuHGt+//Vp0d5Pi7CTPR" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@isaul32/ckeditor5-math@49.2.0/dist/browser/index.umd.js"
+        integrity="sha384-pOL7GYMJy3IXQCDIsq+Q93e2kKiy9Sgcts5fUz73X0GrP0hwmx2NVrmFIEnK3rVK" crossorigin="anonymous"></script>
     <script src="{{ asset_v('js/iku/iku-form.js') }}"></script>
+    <script src="{{ asset_v('js/iku/formula-editor.js') }}"></script>
 @endsection

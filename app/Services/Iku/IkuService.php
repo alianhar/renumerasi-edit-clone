@@ -118,7 +118,7 @@ class IkuService
             'satuan' => $iku->satuan?->nama_satuan,
             'indikator' => $iku->indikator_sasaran_program,
             'deskripsi' => $iku->deskripsi_indikator_sasaran_program,
-            'formula_perhitungan' => $iku->formula_perhitungan,
+            'formula_perhitungan' => $this->bersihkanFormula($iku->formula_perhitungan),
             'polaritas_label' => $iku->polaritas->label(),
             'periode_label' => $iku->periode_waktu->label(),
             'status' => $iku->status->value,
@@ -160,7 +160,7 @@ class IkuService
             'tahun_terkunci' => (bool) $iku->tahunAnggaran?->terkunci,
             'satuan' => $iku->satuan?->nama_satuan,
             'indikator' => $iku->indikator_sasaran_program,
-            'formula_perhitungan' => $iku->formula_perhitungan,
+            'formula_perhitungan' => $this->bersihkanFormula($iku->formula_perhitungan),
             'target' => $iku->target,
             'realisasi' => $iku->realisasi,
             'capaian' => $this->capaian->hitung($iku->polaritas, $iku->target, $iku->realisasi),
@@ -402,12 +402,15 @@ class IkuService
             ->findOrFail($data['sasaran_indikator_id']);
         $atribut['kelompok_indikator_id'] = $sasaran->kelompok_indikator_id;
         $atribut['target'] = ($atribut['target'] ?? null) === null || $atribut['target'] === '' ? null : $atribut['target'];
+        if (array_key_exists('formula_perhitungan', $atribut)) {
+            $atribut['formula_perhitungan'] = $this->bersihkanFormula($atribut['formula_perhitungan']);
+        }
 
         return $atribut;
     }
 
     /**
-     * Samakan relasi dengan pilihan di form: PIC (satu jabatan boleh di lebih dari satu level),
+     * Samakan relasi dengan pilihan di form: PIC (satu jabatan per level, tidak boleh sama antar level),
      * sumber sistem, verifikator, dan dokumen bukti.
      *
      * @param  array<string, mixed>  $data
@@ -470,6 +473,92 @@ class IkuService
         }
         if ($baruDokumen !== []) {
             DokumenBukti::query()->insert($baruDokumen);
+        }
+    }
+
+    /**
+     * Bersihkan HTML formula dari CKEditor: hanya format dasar dan span rumus matematika yang dipertahankan.
+     * Nilai kosong (mis. editor hanya berisi <p>&nbsp;</p>) dikembalikan sebagai null.
+     */
+    private function bersihkanFormula(?string $html): ?string
+    {
+        if ($html === null || trim($html) === '') {
+            return null;
+        }
+
+        $dokumen = new \DOMDocument('1.0', 'UTF-8');
+        $sebelum = libxml_use_internal_errors(true);
+        $dimuat = $dokumen->loadHTML(
+            '<?xml encoding="UTF-8"><div id="formula-root">'.$html.'</div>',
+            LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NONET
+        );
+        libxml_clear_errors();
+        libxml_use_internal_errors($sebelum);
+        $root = $dimuat ? $dokumen->getElementById('formula-root') : null;
+        if (! $root) {
+            return null;
+        }
+
+        foreach (iterator_to_array($root->childNodes) as $anak) {
+            $this->bersihkanNodeFormula($anak);
+        }
+
+        $hasil = '';
+        foreach (iterator_to_array($root->childNodes) as $anak) {
+            $hasil .= $dokumen->saveHTML($anak);
+        }
+        $teks = str_replace("\xC2\xA0", ' ', html_entity_decode(strip_tags($hasil), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        if (trim($teks) === '') {
+            return null;
+        }
+
+        return trim($hasil);
+    }
+
+    private function bersihkanNodeFormula(\DOMNode $node): void
+    {
+        if ($node instanceof \DOMComment) {
+            $node->parentNode?->removeChild($node);
+
+            return;
+        }
+        if (! $node instanceof \DOMElement) {
+            return;
+        }
+
+        $tag = strtolower($node->tagName);
+        if (in_array($tag, ['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math', 'template'], true)) {
+            $node->parentNode?->removeChild($node);
+
+            return;
+        }
+
+        foreach (iterator_to_array($node->childNodes) as $anak) {
+            $this->bersihkanNodeFormula($anak);
+        }
+
+        $diizinkan = ['p', 'br', 'strong', 'b', 'em', 'i', 'ul', 'ol', 'li', 'span'];
+        if (! in_array($tag, $diizinkan, true)) {
+            while ($node->firstChild) {
+                $node->parentNode?->insertBefore($node->firstChild, $node);
+            }
+            $node->parentNode?->removeChild($node);
+
+            return;
+        }
+
+        $adalahMath = $tag === 'span' && preg_match('/\bmath-tex\b/', (string) $node->getAttribute('class')) === 1;
+        foreach (iterator_to_array($node->attributes) as $atribut) {
+            $node->removeAttribute($atribut->nodeName);
+        }
+
+        if ($tag === 'span' && ! $adalahMath) {
+            while ($node->firstChild) {
+                $node->parentNode?->insertBefore($node->firstChild, $node);
+            }
+            $node->parentNode?->removeChild($node);
+        } elseif ($adalahMath) {
+            $node->setAttribute('class', 'math-tex');
         }
     }
 

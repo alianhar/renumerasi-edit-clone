@@ -9,6 +9,7 @@ use App\Models\Iku;
 use App\Services\TahunAnggaranAktif;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 /**
  * Dipakai untuk tambah (POST /iku) dan ubah (PUT /iku/{iku}). Tahun anggaran TIDAK diterima dari klien:
@@ -70,6 +71,38 @@ class SimpanIkuRequest extends FormRequest
 
             // Optimistic lock: nilai updated_at yang dilihat pengguna saat membuka form ubah.
             'updated_at' => $iku ? ['required', 'date'] : ['nullable', 'prohibited'],
+        ];
+    }
+
+    /**
+     * PIC tiap tingkat maksimal satu jabatan dan satu jabatan tidak boleh dipakai di dua tingkat.
+     *
+     * @return array<int, callable>
+     */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                $tingkat = ['pic_1' => 'PIC 1', 'pic_2' => 'PIC 2', 'pic_3' => 'PIC 3'];
+                $dipakai = [];
+
+                foreach ($tingkat as $kolom => $label) {
+                    $nilai = $this->input($kolom);
+                    if (! is_array($nilai)) {
+                        continue;
+                    }
+                    if (count($nilai) > 1) {
+                        $validator->errors()->add($kolom, "{$label} hanya boleh memilih satu jabatan.");
+                    }
+                    foreach (array_unique(array_filter($nilai, 'is_string')) as $id) {
+                        if (isset($dipakai[$id])) {
+                            $validator->errors()->add($kolom, "Jabatan ini sudah dipilih di {$dipakai[$id]}, jadi tidak bisa dipilih lagi di {$label}.");
+                        } else {
+                            $dipakai[$id] = $label;
+                        }
+                    }
+                }
+            },
         ];
     }
 

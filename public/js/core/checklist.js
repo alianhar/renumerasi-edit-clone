@@ -20,11 +20,60 @@
   }
 
   function refresh(box) {
-    var count = box.querySelectorAll('input[type="checkbox"]:checked').length;
+    var selected = box.querySelectorAll('input[type="checkbox"]:checked');
     var label = box.querySelector('[data-checklist-count]');
-    if (label) {
-      label.textContent = count === 0 ? 'Belum ada yang dipilih' : count + ' dipilih';
+    if (!label) {
+      return;
     }
+    if (box.hasAttribute('data-checklist-single')) {
+      var item = selected.length ? selected[0].closest('[data-checklist-item]') : null;
+      label.textContent = item ? 'Dipilih: ' + item.textContent.trim() : 'Belum ada yang dipilih';
+      return;
+    }
+    label.textContent = selected.length === 0 ? 'Belum ada yang dipilih' : selected.length + ' dipilih';
+  }
+
+  function singleBoxes(box) {
+    var group = box.getAttribute('data-checklist-group');
+    if (!group) {
+      return [box];
+    }
+    return Array.prototype.slice.call(document.querySelectorAll('[data-checklist][data-checklist-single][data-checklist-group="' + CSS.escape(group) + '"]'));
+  }
+
+  /** Terapkan aturan checklist single: satu pilihan per kotak dan nilai tidak boleh sama antar kotak satu grup. */
+  function syncSingle(box) {
+    var boxes = singleBoxes(box);
+    var terpilih = boxes.map(function (b) {
+      return Array.prototype.map.call(b.querySelectorAll('input[type="checkbox"]:checked'), function (c) {
+        return c.value;
+      });
+    });
+
+    boxes.forEach(function (b, index) {
+      var checks = Array.prototype.slice.call(b.querySelectorAll('input[type="checkbox"]'));
+      checks.forEach(function (check) {
+        var lainDiBox = checks.some(function (other) {
+          return other !== check && other.checked;
+        });
+        var diBoxLain = boxes.some(function (otherBox, otherIndex) {
+          return otherIndex !== index && terpilih[otherIndex].indexOf(check.value) !== -1;
+        });
+        // Pilihan yang sedang tercentang tetap aktif agar bisa dicabut lebih dulu.
+        check.disabled = !check.checked && (lainDiBox || diBoxLain);
+        var item = check.closest('[data-checklist-item]');
+        if (item) {
+          item.classList.toggle('cursor-pointer', !check.disabled);
+          item.classList.toggle('cursor-not-allowed', check.disabled);
+          item.classList.toggle('bg-surface-container-low', check.disabled);
+          if (check.disabled) {
+            item.setAttribute('aria-disabled', 'true');
+          } else {
+            item.removeAttribute('aria-disabled');
+          }
+        }
+      });
+    });
   }
 
   function filter(box, query) {
@@ -61,12 +110,35 @@
 
   document.addEventListener('change', function (event) {
     var box = event.target.closest('[data-checklist]');
-    if (box && event.target.matches('input[type="checkbox"]')) {
-      refresh(box);
+    if (!box || !event.target.matches('input[type="checkbox"]')) {
+      return;
     }
+    if (box.hasAttribute('data-checklist-single')) {
+      if (event.target.checked) {
+        box.querySelectorAll('input[type="checkbox"]:checked').forEach(function (other) {
+          if (other !== event.target) {
+            other.checked = false;
+          }
+        });
+      }
+      syncSingle(box);
+    }
+    refresh(box);
   });
 
   document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('[data-checklist]').forEach(refresh);
+    var groupSelesai = {};
+    document.querySelectorAll('[data-checklist]').forEach(function (box) {
+      refresh(box);
+      if (box.hasAttribute('data-checklist-single')) {
+        var group = box.getAttribute('data-checklist-group');
+        if (!group) {
+          syncSingle(box);
+        } else if (!groupSelesai[group]) {
+          groupSelesai[group] = true;
+          syncSingle(box);
+        }
+      }
+    });
   });
 })();

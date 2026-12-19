@@ -92,7 +92,7 @@ class IkuDaftarTest extends TestCase
             'status' => 'aktif',
             'target' => '85',
             'pic_1' => [$this->jabatan[0]->id],
-            'pic_2' => [$this->jabatan[0]->id, $this->jabatan[1]->id],
+            'pic_2' => [$this->jabatan[1]->id],
             'pic_3' => [$this->jabatan[2]->id],
             'sumber_sistem_ids' => [$this->sumber[0]->id],
             'verifikator_ids' => [$this->unit[0]->id],
@@ -266,7 +266,56 @@ class IkuDaftarTest extends TestCase
             ->assertViewIs('iku.daftar.form')
             ->assertSee($this->kelompok->nama)
             ->assertSee($this->jabatan[0]->nama_jabatan)
+            ->assertSee('Indikator Kinerja Utama (IKU)')
+            ->assertSee('Deskripsi IKU')
+            ->assertSee('PIC 1')
+            ->assertSee('PIC 2')
+            ->assertSee('PIC 3')
+            ->assertDontSee('Wakil Rektor')
+            ->assertSee('placeholder="Contoh: Persentase lulusan yang terserap di dunia kerja"', false)
+            ->assertSee('Tambah dokumen bukti')
             ->assertSee('Simpan IKU');
+    }
+
+    public function test_pic_must_be_single_per_level_and_unique_across_levels(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->postJson(route('iku.daftar.store'), $this->payload([
+            'pic_1' => [$this->jabatan[0]->id, $this->jabatan[1]->id],
+        ]))->assertJsonValidationErrors('pic_1');
+
+        $this->actingAs($admin)->postJson(route('iku.daftar.store'), $this->payload([
+            'pic_1' => [$this->jabatan[0]->id],
+            'pic_2' => [$this->jabatan[0]->id],
+        ]))->assertJsonValidationErrors('pic_2');
+
+        $this->actingAs($admin)->postJson(route('iku.daftar.store'), $this->payload([
+            'pic_1' => [$this->jabatan[2]->id],
+            'pic_2' => [$this->jabatan[1]->id],
+            'pic_3' => [$this->jabatan[2]->id],
+        ]))->assertJsonValidationErrors('pic_3');
+
+        $this->assertSame(0, Iku::count());
+    }
+
+    public function test_formula_html_is_sanitized_and_math_span_preserved(): void
+    {
+        $formula = '<p>Capaian <span class="math-tex">\\(x^2\\)</span></p><script>alert(1)</script><ul><li onclick="x">Butir</li></ul>';
+
+        $this->actingAs($this->admin())->postJson(route('iku.daftar.store'), $this->payload([
+            'kode_iku' => 'IKU.UJI.03',
+            'formula_perhitungan' => $formula,
+        ]))->assertCreated();
+
+        $iku = Iku::where('kode_iku', 'IKU.UJI.03')->firstOrFail();
+        $this->assertStringNotContainsString('<script', $iku->formula_perhitungan);
+        $this->assertStringNotContainsString('onclick', $iku->formula_perhitungan);
+        $this->assertStringContainsString('<span class="math-tex">\\(x^2\\)</span>', $iku->formula_perhitungan);
+
+        $this->actingAs($this->admin())->getJson(route('iku.daftar.show', $iku))
+            ->assertOk()
+            ->assertJsonPath('data.formula_perhitungan', fn ($html) => str_contains($html, 'math-tex') && ! str_contains($html, '<script'));
     }
 
     public function test_store_creates_iku_with_all_relations_and_audit(): void
@@ -284,11 +333,11 @@ class IkuDaftarTest extends TestCase
         $this->assertSame('85.0000', $iku->target);
         $this->assertNull($iku->realisasi);
 
-        // PIC: satu jabatan boleh di dua level.
+        // PIC: satu jabatan per level dan tidak sama antar level.
         $this->assertDatabaseHas('iku_jabatan', ['iku_id' => $iku->id, 'jabatan_id' => $this->jabatan[0]->id, 'level_pic' => 1]);
-        $this->assertDatabaseHas('iku_jabatan', ['iku_id' => $iku->id, 'jabatan_id' => $this->jabatan[0]->id, 'level_pic' => 2]);
+        $this->assertDatabaseHas('iku_jabatan', ['iku_id' => $iku->id, 'jabatan_id' => $this->jabatan[1]->id, 'level_pic' => 2]);
         $this->assertDatabaseHas('iku_jabatan', ['iku_id' => $iku->id, 'jabatan_id' => $this->jabatan[2]->id, 'level_pic' => 3]);
-        $this->assertSame(4, IkuJabatan::where('iku_id', $iku->id)->count());
+        $this->assertSame(3, IkuJabatan::where('iku_id', $iku->id)->count());
         $this->assertDatabaseHas('iku_sumber_sistem', ['iku_id' => $iku->id, 'sumber_sistem_id' => $this->sumber[0]->id]);
         $this->assertDatabaseHas('verifikator', ['iku_id' => $iku->id, 'unit_kerja_id' => $this->unit[0]->id]);
         $this->assertEqualsCanonicalizing(['Laporan A', 'Laporan B'], $iku->dokumenBukti()->pluck('nama_dokumen')->all());
@@ -297,7 +346,7 @@ class IkuDaftarTest extends TestCase
         $this->assertSame('CREATE', $log->aksi);
         $this->assertSame($admin->id, $log->user_id);
         $this->assertSame('IKU.UJI.01', $log->payload_diff['sesudah']['kode_iku']);
-        $this->assertEqualsCanonicalizing([$this->jabatan[0]->id, $this->jabatan[1]->id], $log->payload_diff['sesudah']['pic_2']);
+        $this->assertSame([$this->jabatan[1]->id], $log->payload_diff['sesudah']['pic_2']);
 
         $respons->assertSessionHas('status', 'IKU "IKU.UJI.01" berhasil ditambahkan.');
     }

@@ -1,0 +1,147 @@
+/*
+ * Editor formula IKU (CKEditor 5 + plugin rumus KaTeX) dan tampilan formula HTML tersanitasi.
+ * Mengikuti token aplikasi dan ukuran teks pengguna senior (DESIGN.md §2).
+ */
+
+.ds-formula-editor {
+    --ck-border-radius: var(--radius-md);
+    --ck-color-base-border: var(--color-surface-container-high);
+    --ck-color-base-background: var(--color-surface-container-lowest);
+    --ck-color-text: var(--color-on-surface);
+    --ck-color-focus-border: var(--color-primary);
+    --ck-color-toolbar-background: var(--color-surface-container-lowest);
+    --ck-color-toolbar-border: var(--color-surface-container-high);
+    --ck-color-button-default-hover-background: var(--color-surface-container-low);
+    --ck-color-button-on-background: var(--color-primary-container);
+    --ck-color-button-on-color: var(--color-on-primary-container);
+    font-family: var(--font-body);
+}
+
+.ds-formula-editor .ck.ck-toolbar {
+    padding: 0.25rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--color-surface-container-high);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+}
+
+.ds-formula-editor .ck.ck-toolbar .ck-toolbar__items {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.ds-formula-editor .ck.ck-button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-label-md);
+}
+
+.ds-formula-editor .ck.ck-button.ck-on {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+}
+
+.ds-formula-editor .ck.ck-editor__main > .ck-editor__editable {
+    min-height: 10rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-surface-container-high);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    font-size: var(--text-body-md);
+    line-height: 1.5;
+}
+
+.ds-formula-editor .ck.ck-editor__main > .ck-editor__editable.ck-focused {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+    box-shadow: none;
+}
+
+.ds-formula-editor.ds-formula-invalid .ck.ck-editor__main > .ck-editor__editable {
+    border-color: var(--color-error);
+}
+
+.ds-formula-editor .ck.ck-editor__main > .ck-editor__editable .ck-placeholder::before {
+    color: var(--color-outline);
+    opacity: 1;
+}
+
+.ds-formula-editor .ck-content p {
+    margin: 0 0 0.5rem;
+}
+
+.ds-formula-editor .ck-content p:last-child {
+    margin-bottom: 0;
+}
+
+.ds-formula-editor .ck-content ul,
+.ds-formula-editor .ck-content ol {
+    margin: 0 0 0.5rem;
+    padding-left: 1.5rem;
+}
+
+.ds-formula-editor .ck-content ul {
+    list-style: disc;
+}
+
+.ds-formula-editor .ck-content ol {
+    list-style: decimal;
+}
+
+.ds-formula-editor .ck-content .katex-display,
+.ds-formula-html .katex-display {
+    margin: 0.5rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.ds-formula-editor .ck-content .math-tex,
+.ds-formula-html .math-tex {
+    white-space: nowrap;
+}
+
+/* Tampilan formula tersanitasi di modal detail dan realisasi. */
+.ds-formula-html {
+    overflow-wrap: anywhere;
+}
+
+.ds-formula-html p {
+    margin: 0 0 0.5rem;
+}
+
+.ds-formula-html p:last-child {
+    margin-bottom: 0;
+}
+
+.ds-formula-html ul,
+.ds-formula-html ol {
+    margin: 0 0 0.5rem;
+    padding-left: 1.5rem;
+}
+
+.ds-formula-html ul {
+    list-style: disc;
+}
+
+.ds-formula-html ol {
+    list-style: decimal;
+}
+
+.ds-formula-html li {
+    margin-bottom: 0.25rem;
+}
+
+.ds-formula-html strong,
+.ds-formula-html b {
+    font-weight: 700;
+}
+
+.ds-formula-html em,
+.ds-formula-html i {
+    font-style: italic;
+}

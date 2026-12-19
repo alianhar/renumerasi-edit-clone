@@ -37,7 +37,8 @@ class SecurityHeaders
                 // SweetAlert2 dan DataTables menulis atribut style inline.
                 "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
                 "img-src 'self' data:",
-                "font-src 'self'",
+                // Font KaTeX (rumus matematika) diambil dari jsDelivr yang sama dengan library lain.
+                "font-src 'self' https://cdn.jsdelivr.net",
                 "connect-src 'self'",
                 "frame-ancestors 'none'",
                 "base-uri 'self'",

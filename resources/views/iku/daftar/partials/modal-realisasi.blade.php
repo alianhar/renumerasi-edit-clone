@@ -30,7 +30,7 @@
 
             <details class="rounded-md border border-outline-variant px-4 py-3">
                 <summary class="font-label text-label-lg text-on-surface cursor-pointer min-h-11 flex items-center">Cara menghitung realisasi menurut SK</summary>
-                <p class="mt-2 font-body text-body-md text-on-surface whitespace-pre-line" data-r="formula"></p>
+                <div class="mt-2 font-body text-body-md text-on-surface ds-formula-html" data-r="formula"></div>
             </details>
 
             <x-form.field name="realisasi" label="Realisasi"

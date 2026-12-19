@@ -91,9 +91,15 @@
 @endpush
 
 @section('style')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ asset_v('css/iku/formula.css') }}">
     <link rel="stylesheet" href="{{ asset_v('css/iku/daftar.css') }}">
 @endsection
 
 @section('script')
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+        integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script src="{{ asset_v('js/core/formula.js') }}"></script>
     <script src="{{ asset_v('js/iku/daftar.js') }}"></script>
 @endsection
