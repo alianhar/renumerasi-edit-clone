@@ -36,6 +36,27 @@ class LayoutTest extends TestCase
             ->assertDontSee(route('master.satuan.index'), false);
     }
 
+    public function test_kepegawaian_submenus_are_moved_into_data_master(): void
+    {
+        $menu = collect(config('menu'));
+
+        $this->assertNull($menu->firstWhere('label', 'Kepegawaian'), 'Grup Kepegawaian sudah tidak ada di sidebar');
+
+        $master = $menu->firstWhere('label', 'Data Master');
+        $this->assertNotNull($master);
+        $ruteMaster = collect($master['items'])->pluck('route')->all();
+
+        foreach ([
+            'kepegawaian.pangkat.index',
+            'kepegawaian.jenis.index',
+            'kepegawaian.kategori.index',
+            'kepegawaian.unor.index',
+            'kepegawaian.pegawai.index',
+        ] as $rute) {
+            $this->assertContains($rute, $ruteMaster);
+        }
+    }
+
     public function test_app_name_comes_from_config(): void
     {
         config(['app.name' => 'Nama Uji Coba']);

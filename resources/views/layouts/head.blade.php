@@ -19,3 +19,4 @@
 <link rel="stylesheet" href="{{ asset_v('css/core/modal.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/core/sweetalert.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/core/select.css') }}">
+<link rel="stylesheet" href="{{ asset_v('css/core/sidebar.css') }}">

@@ -64,11 +64,11 @@
             borderWidth: 2,
             borderColor: '#CBD5E1',
             edgeColor: '#94A3B8',
-            edgeColorHover: '#4F46E5',
+            edgeColorHover: '#1B4332',
             nodeTemplate: function (d) {
-              var border = d.level <= 2 ? '#4F46E5' : '#CBD5E1';
+              var border = d.level <= 2 ? '#1B4332' : '#CBD5E1';
               return '<div style="height:100%;padding:10px 12px;border:2px solid ' + border + ';border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;font-family:Inter,sans-serif;box-sizing:border-box;">'
-                + '<div style="display:flex;justify-content:space-between;gap:6px;"><span style="font-size:11px;font-weight:700;color:#4F46E5;text-transform:uppercase;">' + esc(d.jenis_unor) + ' (Lv.' + esc(d.level) + ')</span><span style="font-size:11px;font-family:JetBrains Mono,monospace;color:#475569;">' + esc(d.kode) + '</span></div>'
+                + '<div style="display:flex;justify-content:space-between;gap:6px;"><span style="font-size:11px;font-weight:700;color:#1B4332;text-transform:uppercase;">' + esc(d.jenis_unor) + ' (Lv.' + esc(d.level) + ')</span><span style="font-size:11px;font-family:JetBrains Mono,monospace;color:#475569;">' + esc(d.kode) + '</span></div>'
                 + '<div style="font-size:13px;font-weight:700;color:#0F172A;line-height:1.3;">' + esc(d.nama) + '</div>'
                 + '<div style="font-size:11px;color:#475569;text-align:right;"><b>' + esc(d.jumlah_pegawai) + ' Pegawai</b></div>'
                 + '</div>';

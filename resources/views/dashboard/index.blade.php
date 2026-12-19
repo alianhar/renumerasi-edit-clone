@@ -214,8 +214,8 @@
                         <defs>
                             <linearGradient id="skpAreaGrad" x1="0" y1="0" x2="0"
                                 y2="1">
-                                <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.18"></stop>
-                                <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.01"></stop>
+                                <stop offset="0%" stop-color="#1B4332" stop-opacity="0.18"></stop>
+                                <stop offset="100%" stop-color="#1B4332" stop-opacity="0.01"></stop>
                             </linearGradient>
                         </defs>
                         <!-- Gridlines & Y-Axis -->
@@ -243,12 +243,12 @@
                             points="56,168 110,156 164,144 218,132 272,121 326,108 380,94 434,82 488,71 542,60 596,49 650,40">
                         </polyline>
                         <!-- Pegawai Realisasi Line -->
-                        <polyline fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"
+                        <polyline fill="none" stroke="#1B4332" stroke-width="2.5" stroke-linecap="round"
                             stroke-linejoin="round"
                             points="56,164 110,151 164,136 218,124 272,112 326,96 380,82 434,69 488,56 542,46 596,38 650,33">
                         </polyline>
                         <!-- Data Points -->
-                        <g fill="#FFFFFF" stroke="#4F46E5" stroke-width="2">
+                        <g fill="#FFFFFF" stroke="#1B4332" stroke-width="2">
                             <circle cx="56" cy="164" r="3.5"></circle>
                             <circle cx="110" cy="151" r="3.5"></circle>
                             <circle cx="164" cy="136" r="3.5"></circle>
@@ -260,7 +260,7 @@
                             <circle cx="488" cy="56" r="3.5"></circle>
                             <circle cx="542" cy="46" r="3.5"></circle>
                             <circle cx="596" cy="38" r="3.5"></circle>
-                            <circle cx="650" cy="33" r="4.5" fill="#4F46E5"></circle>
+                            <circle cx="650" cy="33" r="4.5" fill="#1B4332"></circle>
                         </g>
                         <!-- X-Axis Labels -->
                         <g fill="#475569" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">
@@ -293,16 +293,16 @@
                         </g>
                         <!-- Grouped Bars per Triwulan -->
                         <!-- TW I: 31% vs 26% -->
-                        <rect x="96" y="136" width="34" height="52" rx="6" fill="#4F46E5"></rect>
+                        <rect x="96" y="136" width="34" height="52" rx="6" fill="#1B4332"></rect>
                         <rect x="136" y="144" width="34" height="44" rx="6" fill="#047857"></rect>
                         <!-- TW II: 55% vs 48% -->
-                        <rect x="248" y="96" width="34" height="92" rx="6" fill="#4F46E5"></rect>
+                        <rect x="248" y="96" width="34" height="92" rx="6" fill="#1B4332"></rect>
                         <rect x="288" y="107" width="34" height="81" rx="6" fill="#047857"></rect>
                         <!-- TW III: 78% vs 70% -->
-                        <rect x="400" y="57" width="34" height="131" rx="6" fill="#4F46E5"></rect>
+                        <rect x="400" y="57" width="34" height="131" rx="6" fill="#1B4332"></rect>
                         <rect x="440" y="70" width="34" height="118" rx="6" fill="#047857"></rect>
                         <!-- TW IV: 92.4% vs 88% -->
-                        <rect x="552" y="33" width="34" height="155" rx="6" fill="#4F46E5"></rect>
+                        <rect x="552" y="33" width="34" height="155" rx="6" fill="#1B4332"></rect>
                         <rect x="592" y="40" width="34" height="148" rx="6" fill="#047857"></rect>
                         <g fill="#475569" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">
                             <text x="133" y="212">Triwulan I</text>
@@ -331,7 +331,7 @@
                             <circle cx="80" cy="80" r="60" fill="none" stroke="#047857"
                                 stroke-width="18" stroke-dasharray="209.4 377" stroke-dashoffset="0"></circle>
                             <!-- 3/9 Progres = 33.3% of 377 = 125.7 -->
-                            <circle cx="80" cy="80" r="60" fill="none" stroke="#4F46E5"
+                            <circle cx="80" cy="80" r="60" fill="none" stroke="#1B4332"
                                 stroke-width="18" stroke-dasharray="125.7 377" stroke-dashoffset="-209.4"></circle>
                             <!-- 1/9 Menunggu = 11.1% of 377 = 41.9 -->
                             <circle cx="80" cy="80" r="60" fill="none" stroke="#C2410C"

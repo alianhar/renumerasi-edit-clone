@@ -16,15 +16,15 @@
  * "static": semua variabel token selalu dikeluarkan agar bisa dipakai CSS di public/.
  */
 @theme static {
-    /* Warna merek */
-    --color-primary: #4f46e5;
+    /* Warna merek: hijau tua (#1B4332) + mint lembut (#D8F3DF) */
+    --color-primary: #1b4332;
     --color-on-primary: #ffffff;
-    --color-primary-container: #eef2ff;
-    --color-on-primary-container: #3730a3;
-    --color-secondary: #0369a1;
-    --color-on-secondary: #ffffff;
-    --color-secondary-container: #e0f2fe;
-    --color-on-secondary-container: #075985;
+    --color-primary-container: #d8f3df;
+    --color-on-primary-container: #14532d;
+    --color-secondary: #d8f3df;
+    --color-on-secondary: #1b4332;
+    --color-secondary-container: #edf9f0;
+    --color-on-secondary-container: #1b4332;
     --color-tertiary: #c2410c;
     --color-on-tertiary: #ffffff;
     --color-tertiary-container: #fff7ed;
@@ -62,7 +62,7 @@
     --color-outline-variant: #e2e8f0;
     --color-inverse-surface: #0f172a;
     --color-inverse-on-surface: #f8fafc;
-    --color-inverse-primary: #a5b4fc;
+    --color-inverse-primary: #95d5b2;
 
     /* Font */
     --font-display: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
@@ -254,7 +254,7 @@
 
     .ds-input:focus {
         border-color: var(--color-primary);
-        outline: 2px solid var(--color-primary-container);
+        outline: 2px solid var(--color-primary);
         outline-offset: 0;
     }
 

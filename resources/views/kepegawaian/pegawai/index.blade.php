@@ -15,7 +15,7 @@
 
         <x-page-header title="Data Pegawai"
             description="Kelola profil pegawai, penempatan UNOR, atasan langsung, riwayat jabatan, serta riwayat pangkat dan golongan."
-            :breadcrumbs="[['label' => 'Kepegawaian'], ['label' => 'Data Pegawai']]">
+            :breadcrumbs="[['label' => 'Data Master'], ['label' => 'Data Pegawai']]">
             <x-slot:actions>
                 <x-button icon="plus" data-action="create">Tambah Pegawai</x-button>
             </x-slot:actions>

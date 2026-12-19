@@ -17,7 +17,7 @@
 
   var swalBase = {
     confirmButtonText: 'Tutup',
-    confirmButtonColor: '#4F46E5',
+    confirmButtonColor: '#1B4332',
     heightAuto: false
   };
 

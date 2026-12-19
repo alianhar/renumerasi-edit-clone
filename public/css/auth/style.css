@@ -5,12 +5,12 @@
    Ukuran teks minimum 14px (DESIGN.md §2).
    ========================================================================== */
 :root {
-  /* Brand */
-  --color-primary: #4F46E5;
+  /* Brand: hijau tua (#1B4332) + mint lembut (#D8F3DF) */
+  --color-primary: #1B4332;
   --color-on-primary: #FFFFFF;
-  --color-primary-container: #EEF2FF;
-  --color-on-primary-container: #3730A3;
-  --color-inverse-primary: #A5B4FC;
+  --color-primary-container: #D8F3DF;
+  --color-on-primary-container: #1B4332;
+  --color-inverse-primary: #95D5B2;
 
   /* Status */
   --color-error: #DC2626;

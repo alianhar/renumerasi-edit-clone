@@ -23,7 +23,7 @@
         {{-- Header persis layout AI Studio: Judul + UNOR ID Pill + Tombol Struktur UNOR --}}
         <x-page-header title="Data Profil Pegawai"
             description="Identitas kepegawaian, riwayat kepangkatan, struktur Unit Organisasi (UNOR), dan relasi unit kerja."
-            :breadcrumbs="[['label' => 'Kepegawaian'], ['label' => 'Data Pegawai', 'url' => route('kepegawaian.pegawai.index')], ['label' => $pegawai->namaBergelar()]]">
+            :breadcrumbs="[['label' => 'Data Master'], ['label' => 'Data Pegawai', 'url' => route('kepegawaian.pegawai.index')], ['label' => $pegawai->namaBergelar()]]">
             <x-slot:actions>
                 <div class="flex flex-wrap items-center gap-2">
                     @if ($pegawai->unor)

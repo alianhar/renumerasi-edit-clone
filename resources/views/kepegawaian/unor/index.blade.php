@@ -10,7 +10,7 @@
 
         <x-page-header title="UNOR (Unit Organisasi)"
             description="Kelola struktur organisasi berbasis parent_id dan lihat bagan pohon organisasi secara langsung."
-            :breadcrumbs="[['label' => 'Kepegawaian'], ['label' => 'UNOR']]">
+            :breadcrumbs="[['label' => 'Data Master'], ['label' => 'UNOR']]">
             <x-slot:actions>
                 <x-button variant="secondary" icon="git-branch" data-action="open-tree">Lihat Bagan Org Chart</x-button>
                 <x-button icon="plus" data-action="create">Tambah UNOR</x-button>
