@@ -23,8 +23,13 @@
       return '<span class="ds-badge ds-badge-primary ds-badge-kelompok">' + esc(nama || '-') + '</span>';
     }
 
-    function badgeInfo(label, nilai) {
-      return '<span class="ds-badge ds-badge-neutral">' + esc(label) + ': ' + esc(nilai || '-') + '</span>';
+    function ikonSvg(paths) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+    }
+
+    function judulKartu(ikon, judul) {
+      return '<div class="iku-card__head"><span class="iku-card__icon">' + ikon + '</span>' +
+        '<h3 class="iku-card__title">' + esc(judul) + '</h3></div>';
     }
 
     var list = App.table.create('#tabel-iku', {
@@ -89,7 +94,7 @@
       }
       return '<div class="flex flex-wrap items-center gap-2">' +
         items.map(function (item) {
-          return '<span class="ds-badge ds-badge-neutral">' + esc(item) + '</span>';
+          return '<span class="ds-badge ds-badge-neutral iku-badge">' + esc(item) + '</span>';
         }).join('') + '</div>';
     }
 
@@ -109,81 +114,84 @@
     function daftarPic(pic) {
       pic = pic || {};
       var tingkat = [[1, 'PIC 1'], [2, 'PIC 2'], [3, 'PIC 3']];
-      var adaIsi = false;
-      var baris = tingkat.map(function (item) {
+      return '<div class="iku-pic-list">' + tingkat.map(function (item) {
         var nama = Array.isArray(pic[item[0]]) ? pic[item[0]] : [];
-        if (nama.length) {
-          adaIsi = true;
-        }
-        return '<p class="font-body text-body-md text-on-surface">' +
-          '<span class="font-label text-label-md text-on-surface-variant">' + item[1] + ': </span>' +
+        return '<div class="iku-pic-row">' +
+          '<span class="iku-pic-level">' + item[1] + '</span>' +
+          '<span class="iku-pic-nama">' +
           (nama.length ? nama.map(esc).join(', ') : '<span class="text-on-surface-variant">Belum diisi</span>') +
-          '</p>';
-      }).join('');
-      if (!adaIsi) {
-        return '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
-      }
-      return '<div class="flex flex-col gap-1">' + baris + '</div>';
+          '</span></div>';
+      }).join('') + '</div>';
     }
+
+    var IKON = {
+      sasaran: ikonSvg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
+      target: ikonSvg('<path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m7 19 5 3 5-3"/>'),
+      pic: ikonSvg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
+      formula: ikonSvg('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/>')
+    };
 
     function renderDetail(d) {
       var html = '';
+      var statusAktif = d.status === 'aktif';
 
-      // Judul: kode IKU di atas, indikator sasaran program sebagai judul utama.
-      html += '<div class="flex flex-col gap-2">' +
-        '<span class="font-mono text-mono-md text-primary font-semibold">' + esc(d.kode_iku) + '</span>' +
-        '<h3 class="font-headline text-headline-md text-on-surface">' + esc(d.indikator) + '</h3>' +
-        '</div>';
-
-      // Ringkasan badge: kelompok indikator, satuan, periode.
-      html += '<div class="flex flex-wrap items-center gap-2">' +
-        badgeKelompok(d.kelompok) +
-        badgeInfo('Satuan', d.satuan) +
-        badgeInfo('Periode', d.periode_label) +
-        '</div>';
+      // Hero: identitas IKU dan ringkasan metadata.
+      html += '<section class="iku-hero">' +
+        '<div class="iku-hero__top">' +
+          '<span class="iku-hero__kode">' + esc(d.kode_iku) + '</span>' +
+          badgeKelompok(d.kelompok) +
+          '<span class="ds-badge ds-badge-neutral">Tahun ' + esc(d.tahun || '-') + '</span>' +
+          (statusAktif
+            ? '<span class="ds-badge ds-badge-success">Aktif</span>'
+            : '<span class="ds-badge ds-badge-neutral">Nonaktif</span>') +
+          (d.tahun_terkunci ? '<span class="ds-badge ds-badge-warning">Terkunci</span>' : '') +
+        '</div>' +
+        '<h3 class="iku-hero__judul">' + esc(d.indikator) + '</h3>' +
+        '<div class="iku-hero__chips">' +
+          '<span class="iku-chip">Satuan <strong>' + esc(d.satuan || '-') + '</strong></span>' +
+          '<span class="iku-chip">Periode <strong>' + esc(d.periode_label || '-') + '</strong></span>' +
+          '<span class="iku-chip">Polaritas <strong>' + esc(d.polaritas_label || '-') + '</strong></span>' +
+        '</div>' +
+        '</section>';
 
       // Kotak sasaran / indikator induk KONKIN.
-      html += '<section class="p-4 rounded-lg border border-outline-variant bg-surface-container-low flex flex-col gap-2">' +
-        '<h3 class="font-title text-title-lg text-on-surface">SASARAN / INDIKATOR INDUK KONKIN</h3>' +
+      html += '<section class="iku-card">' +
+        judulKartu(IKON.sasaran, 'Sasaran / Indikator Induk KONKIN') +
         blokTeks(d.sasaran) +
         '</section>';
 
       // Target akhir (sementara belum ada isian) dan PIC.
-      html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
-        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
-          '<h3 class="font-title text-title-lg text-on-surface">Target Akhir</h3>' +
-          '<p class="font-body text-body-md text-on-surface-variant">Belum diisi</p>' +
-        '</div>' +
-        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
-          '<h3 class="font-title text-title-lg text-on-surface">PIC</h3>' +
+      html += '<div class="iku-grid-dua">' +
+        '<section class="iku-card">' +
+          judulKartu(IKON.target, 'Target Akhir') +
+          '<div class="iku-empty-nilai">Belum diisi</div>' +
+        '</section>' +
+        '<section class="iku-card">' +
+          judulKartu(IKON.pic, 'PIC') +
           daftarPic(d.pic) +
-        '</div>' +
+        '</section>' +
         '</div>';
 
       // Formula & sumber data.
-      html += '<section class="flex flex-col gap-3">' +
-        '<h3 class="font-title text-title-lg text-on-surface">FORMULA & SUMBER DATA</h3>' +
-        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
-          '<span class="font-label text-label-md text-on-surface-variant">Formula perhitungan</span>' +
+      html += '<section class="iku-card">' +
+        judulKartu(IKON.formula, 'Formula & Sumber Data') +
+        '<div class="iku-formula-box">' +
+          '<span class="iku-label-kecil">Formula perhitungan</span>' +
           blokFormula(d.formula_perhitungan) +
-          (d.catatan_rumus
-            ? '<p class="px-4 py-3 rounded-md bg-warning-container text-on-warning-container font-body text-body-md">' + esc(d.catatan_rumus) + '</p>'
-            : '') +
+          (d.catatan_rumus ? '<p class="iku-alert-warning">' + esc(d.catatan_rumus) + '</p>' : '') +
         '</div>' +
-        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-3">' +
-          '<div class="flex flex-col gap-1">' +
-            '<span class="font-label text-label-md text-on-surface-variant">Sumber data</span>' +
+        '<div class="iku-meta-grid">' +
+          '<div class="iku-meta-item iku-meta-item--wide">' +
+            '<span class="iku-label-kecil">Sumber data</span>' +
             daftarBadge(d.sumber_sistem) +
           '</div>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-            '<div class="flex flex-col gap-1">' +
-              '<span class="font-label text-label-md text-on-surface-variant">Unit verifikator</span>' +
-              daftarBadge(d.verifikator) +
-            '</div>' +
-            '<div class="flex flex-col gap-1">' +
-              '<span class="font-label text-label-md text-on-surface-variant">Dokumen bukti</span>' +
-              daftarBadge(d.dokumen_bukti) +
-            '</div>' +
+          '<div class="iku-meta-item">' +
+            '<span class="iku-label-kecil">Unit verifikator</span>' +
+            daftarBadge(d.verifikator) +
+          '</div>' +
+          '<div class="iku-meta-item">' +
+            '<span class="iku-label-kecil">Dokumen bukti</span>' +
+            daftarBadge(d.dokumen_bukti) +
           '</div>' +
         '</div>' +
         '</section>';
@@ -193,7 +201,10 @@
 
     function bukaDetail(id, trigger) {
       detailTrigger = trigger || null;
-      bodyDetail.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Memuat detail…</p>';
+      bodyDetail.innerHTML = '<div class="iku-detail-state" role="status">' +
+        '<span class="iku-spinner" aria-hidden="true"></span>' +
+        '<p class="font-body text-body-md text-on-surface-variant">Memuat detail IKU…</p>' +
+        '</div>';
       linkUbah.hidden = true;
       btnRealisasiDetail.hidden = true;
       btnHapusDetail.hidden = true;
@@ -217,13 +228,21 @@
           }
         })
         .fail(function (xhr) {
-          bodyDetail.innerHTML = '<p class="px-4 py-3 rounded-md bg-error-container text-on-error-container font-body text-body-md" role="alert">' +
-            esc(App.ajax.messageFrom(xhr, 'Detail IKU gagal dimuat.')) + '</p>';
+          bodyDetail.innerHTML = '<div class="iku-detail-state">' +
+            '<p class="iku-alert-error" role="alert">' +
+            esc(App.ajax.messageFrom(xhr, 'Detail IKU gagal dimuat.')) + '</p>' +
+            '<button type="button" class="inline-flex items-center justify-center min-h-11 px-4 rounded-md border border-surface-container-high bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low" data-detail-retry data-id="' +
+            esc(id) + '">Coba lagi</button>' +
+            '</div>';
         });
     }
 
     $(root).on('click', '[data-action="view"]', function () {
       bukaDetail(this.dataset.id, this);
+    });
+
+    $(modalDetail).on('click', '[data-detail-retry]', function () {
+      bukaDetail(this.dataset.id, detailTrigger);
     });
 
     // Klik baris membuka detail dari samping; tombol/tautan di dalam baris tetap menjalankan aksinya.
