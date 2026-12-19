@@ -2,9 +2,6 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Enums\AksiAudit;
-use App\Models\User;
-use App\Services\AuditLogger;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
@@ -70,7 +67,6 @@ class LoginRequest extends FormRequest
 
         if (! Auth::attempt([$field => $login, 'password' => $this->input('password')], $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
-            $this->catatGagal($field, $login);
 
             throw ValidationException::withMessages([
                 'login' => 'Username/email atau kata sandi salah.',
@@ -102,21 +98,6 @@ class LoginRequest extends FormRequest
     public function throttleKey(): string
     {
         return 'login|'.Str::transliterate(Str::lower($this->loginValue()));
-    }
-
-    /**
-     * Audit login gagal tanpa menyimpan isian mentah: pengguna kadang mengetik kata sandi di kolom
-     * username. Simpan user_id bila akunnya ada, dan isian yang disamarkan (3 huruf pertama).
-     */
-    private function catatGagal(string $field, string $login): void
-    {
-        $userId = User::query()->where($field, $login)->value('id');
-
-        app(AuditLogger::class)->catat(
-            AksiAudit::LoginGagal,
-            sesudah: ['login' => Str::mask($login, '*', 3)],
-            userId: $userId,
-        );
     }
 
     private function loginValue(): string

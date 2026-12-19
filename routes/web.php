@@ -24,5 +24,7 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['can:admin'])->group(function () {
         require __DIR__.'/modules/master.php';
         require __DIR__.'/modules/iku.php';
+        require __DIR__.'/modules/iki.php';
+        require __DIR__.'/modules/pengguna.php';
     });
 });

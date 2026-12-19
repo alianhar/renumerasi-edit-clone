@@ -68,7 +68,7 @@ class LayoutTest extends TestCase
             ->assertSessionHasErrors('tahun_anggaran_id');
     }
 
-    public function test_login_success_failure_and_logout_are_audited(): void
+    public function test_login_and_logout_do_not_bloat_audit_log(): void
     {
         $this->seed(SuperAdminSeeder::class);
 
@@ -76,21 +76,7 @@ class LayoutTest extends TestCase
         $this->post('/login', ['login' => 'superadmin', 'password' => 'password']);
         $this->post('/logout');
 
-        $this->assertSame(['LOGIN_GAGAL', 'LOGIN', 'LOGOUT'], AuditLog::orderBy('created_at')->orderBy('id')->pluck('aksi')->all());
-        $gagal = AuditLog::where('aksi', 'LOGIN_GAGAL')->first();
-        $this->assertSame(User::where('username', 'superadmin')->value('id'), $gagal->user_id);
-        // Isian login disamarkan: pengguna kadang mengetik kata sandi di kolom username.
-        $this->assertSame(['login' => 'sup*******'], $gagal->payload_diff['sesudah']);
-    }
-
-    public function test_failed_login_for_unknown_account_is_masked_and_has_no_user(): void
-    {
-        $this->post('/login', ['login' => 'KataSandiRahasia123', 'password' => 'apa saja']);
-
-        $gagal = AuditLog::where('aksi', 'LOGIN_GAGAL')->firstOrFail();
-        $this->assertNull($gagal->user_id);
-        $this->assertSame('Kat****************', $gagal->payload_diff['sesudah']['login']);
-        $this->assertStringNotContainsString('KataSandiRahasia123', json_encode($gagal->payload_diff));
+        $this->assertSame(0, AuditLog::count());
     }
 
     public function test_login_throttle_is_per_account_not_per_ip(): void

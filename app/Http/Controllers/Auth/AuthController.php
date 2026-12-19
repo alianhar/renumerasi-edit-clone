@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Enums\AksiAudit;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,11 +11,10 @@ use Illuminate\View\View;
 
 /**
  * Login & logout. Validasi, pembatasan percobaan, dan pengecekan kredensial ada di LoginRequest.
+ * Pencatatan audit difokuskan pada aksi perubahan data (CREATE/UPDATE/DELETE) agar log tidak membengkak.
  */
 class AuthController extends Controller
 {
-    public function __construct(private readonly AuditLogger $audit) {}
-
     /**
      * Tampilkan halaman masuk.
      */
@@ -34,7 +31,6 @@ class AuthController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
-        $this->audit->catat(AksiAudit::Login, userId: Auth::id());
 
         return redirect()->intended(route('dashboard'));
     }
@@ -44,8 +40,6 @@ class AuthController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        $this->audit->catat(AksiAudit::Logout);
-
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
