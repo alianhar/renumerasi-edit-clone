@@ -50,12 +50,34 @@
     }
     var form = modal.querySelector('[data-form-katalog]');
     var pilihanIku = form.elements.iku_id;
+    var kodeInput = form.elements.kode_kegiatan;
+
+    function kodeSetelah(kode) {
+      var cocok = /^(.*-KEG-)(\d+)$/i.exec(kode || '');
+      if (!cocok) {
+        return kode;
+      }
+      var nomor = String(parseInt(cocok[2], 10) + 1);
+      return cocok[1] + (nomor.length < 2 ? '0' + nomor : nomor);
+    }
+
+    function perbaruiKode() {
+      if (form.dataset.mode === 'edit') {
+        return;
+      }
+      var opsi = pilihanIku.options[pilihanIku.selectedIndex];
+      kodeInput.value = opsi && opsi.value ? (opsi.dataset.kode || '') : '';
+    }
+
+    $(pilihanIku).on('change', perbaruiKode);
 
     $(root).on('click', '[data-action="create"]', function () {
       App.form.reset(form);
       form.dataset.mode = 'create';
       delete form.dataset.id;
       pilihanIku.disabled = false;
+      kodeInput.readOnly = true;
+      kodeInput.classList.add('bg-surface-container-low');
       // Bila daftar sedang disaring pada satu IKU, jadikan itu pilihan awal.
       var terpilih = document.getElementById('filter-iku').value;
       if (terpilih) {
@@ -65,6 +87,7 @@
           }
         });
       }
+      perbaruiKode();
       App.modal.open(modal, { title: 'Tambah Kegiatan', trigger: this });
     });
 
@@ -74,6 +97,8 @@
         return;
       }
       App.form.reset(form);
+      kodeInput.readOnly = false;
+      kodeInput.classList.remove('bg-surface-container-low');
       App.form.fill(form, row);
       pilihanIku.disabled = true; // IKU dikunci saat ubah (tidak ikut dikirim)
       form.dataset.mode = 'edit';
@@ -113,6 +138,12 @@
         method: editing ? 'PUT' : 'POST'
       })
         .then(function (response) {
+          if (!editing && response.data && response.data.kode_kegiatan) {
+            var opsi = pilihanIku.options[pilihanIku.selectedIndex];
+            if (opsi) {
+              opsi.dataset.kode = kodeSetelah(response.data.kode_kegiatan);
+            }
+          }
           return App.modal.close(modal, { force: true }).then(function () {
             App.notify.success(response.message);
             list.reload();

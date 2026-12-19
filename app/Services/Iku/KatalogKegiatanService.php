@@ -60,31 +60,62 @@ class KatalogKegiatanService
     /**
      * IKU pada tahun terpilih untuk pilihan di filter dan modal.
      *
-     * @return array<int, array{id: string, kode: string, indikator: string}>
+     * @return array<int, array{id: string, kode: string, indikator: string, kode_berikutnya: string}>
      */
     public function pilihanIku(TahunAnggaran $tahun): array
     {
-        return Iku::query()
+        $daftar = Iku::query()
             ->where('tahun_anggaran_id', $tahun->getKey())
             ->orderBy('kode_iku')
             ->limit(self::BATAS_BARIS)
-            ->get(['id', 'kode_iku', 'indikator_sasaran_program'])
-            ->map(fn (Iku $iku) => ['id' => $iku->id, 'kode' => $iku->kode_iku, 'indikator' => $iku->indikator_sasaran_program])
+            ->get(['id', 'kode_iku', 'indikator_sasaran_program']);
+
+        $maksimal = $this->petaNomorTerakhir(
+            KatalogKegiatan::withTrashed()->pluck('kode_kegiatan')->all()
+        );
+
+        return $daftar
+            ->map(fn (Iku $iku) => [
+                'id' => $iku->id,
+                'kode' => $iku->kode_iku,
+                'indikator' => $iku->indikator_sasaran_program,
+                'kode_berikutnya' => $this->formatKode(
+                    $iku->kode_iku,
+                    ($maksimal[strtolower($iku->kode_iku)] ?? 0) + 1
+                ),
+            ])
             ->all();
     }
 
     /**
-     * @param  array{iku_id: string, kode_kegiatan: string, nama_kegiatan: string, output?: ?string}  $data
+     * Kode kegiatan berikutnya untuk sebuah IKU: {kode_iku}-KEG-XX, XX = nomor tertinggi + 1.
+     */
+    public function kodeBerikutnya(Iku $iku): string
+    {
+        $daftarKode = KatalogKegiatan::withTrashed()->pluck('kode_kegiatan')->all();
+
+        return $this->formatKode($iku->kode_iku, $this->nomorTerakhir($iku->kode_iku, $daftarKode) + 1);
+    }
+
+    /**
+     * @param  array{iku_id: string, nama_kegiatan: string, output?: ?string}  $data
      */
     public function simpan(array $data): KatalogKegiatan
     {
         return DB::transaction(function () use ($data): KatalogKegiatan {
-            $iku = Iku::query()->findOrFail($data['iku_id'], ['id', 'tahun_anggaran_id']);
+            $iku = Iku::query()
+                ->whereKey($data['iku_id'])
+                ->lockForUpdate()
+                ->firstOrFail(['id', 'tahun_anggaran_id', 'kode_iku']);
             $this->guard->pastikanTerbuka($iku->tahun_anggaran_id);
+
+            // Kunci baris katalog agar dua admin tidak mendapat nomor urut yang sama.
+            $daftarKode = KatalogKegiatan::withTrashed()->lockForUpdate()->pluck('kode_kegiatan')->all();
+            $kode = $this->formatKode($iku->kode_iku, $this->nomorTerakhir($iku->kode_iku, $daftarKode) + 1);
 
             $kegiatan = KatalogKegiatan::create([
                 'iku_id' => $iku->getKey(),
-                'kode_kegiatan' => $data['kode_kegiatan'],
+                'kode_kegiatan' => $kode,
                 'nama_kegiatan' => $data['nama_kegiatan'],
                 'output' => $data['output'] ?? null,
             ]);
@@ -133,5 +164,43 @@ class KatalogKegiatanService
     private function tahunId(KatalogKegiatan $kegiatan): string
     {
         return Iku::withTrashed()->whereKey($kegiatan->iku_id)->value('tahun_anggaran_id');
+    }
+
+    /**
+     * @param  array<int, string>  $daftarKode
+     */
+    private function nomorTerakhir(string $kodeIku, array $daftarKode): int
+    {
+        $pola = '/^'.preg_quote($kodeIku.'-KEG-', '/').'(\d+)$/i';
+        $maksimal = 0;
+        foreach ($daftarKode as $kode) {
+            if (preg_match($pola, (string) $kode, $cocok)) {
+                $maksimal = max($maksimal, (int) $cocok[1]);
+            }
+        }
+
+        return $maksimal;
+    }
+
+    /**
+     * @param  array<int, string>  $daftarKode
+     * @return array<string, int>
+     */
+    private function petaNomorTerakhir(array $daftarKode): array
+    {
+        $peta = [];
+        foreach ($daftarKode as $kode) {
+            if (preg_match('/^(.+)-KEG-(\d+)$/i', (string) $kode, $cocok)) {
+                $prefix = strtolower($cocok[1]);
+                $peta[$prefix] = max($peta[$prefix] ?? 0, (int) $cocok[2]);
+            }
+        }
+
+        return $peta;
+    }
+
+    private function formatKode(string $kodeIku, int $nomor): string
+    {
+        return $kodeIku.'-KEG-'.str_pad((string) $nomor, 2, '0', STR_PAD_LEFT);
     }
 }

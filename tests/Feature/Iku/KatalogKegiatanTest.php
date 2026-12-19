@@ -42,7 +42,6 @@ class KatalogKegiatanTest extends TestCase
     {
         return [
             'iku_id' => $this->iku->id,
-            'kode_kegiatan' => 'KEG-01',
             'nama_kegiatan' => 'Penyusunan laporan keuangan',
             'output' => 'Laporan keuangan',
             ...$timpa,
@@ -135,13 +134,14 @@ class KatalogKegiatanTest extends TestCase
     {
         $admin = $this->admin();
 
-        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['kode_kegiatan' => '  KEG-01  ']))
+        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['kode_kegiatan' => '  KODE-DIABAIKAN  ']))
             ->assertCreated()
             ->assertJsonPath('success', true)
-            ->assertJsonPath('message', 'Kegiatan "KEG-01" berhasil ditambahkan.');
+            ->assertJsonPath('message', 'Kegiatan "IKU.UJI.01-KEG-01" berhasil ditambahkan.')
+            ->assertJsonPath('data.kode_kegiatan', 'IKU.UJI.01-KEG-01');
 
         $kegiatan = KatalogKegiatan::where('iku_id', $this->iku->id)->firstOrFail();
-        $this->assertSame('KEG-01', $kegiatan->kode_kegiatan);
+        $this->assertSame('IKU.UJI.01-KEG-01', $kegiatan->kode_kegiatan);
 
         $log = AuditLog::where('entitas_id', $kegiatan->id)->firstOrFail();
         $this->assertSame('CREATE', $log->aksi);
@@ -156,20 +156,36 @@ class KatalogKegiatanTest extends TestCase
         $this->assertNull(KatalogKegiatan::firstOrFail()->output);
     }
 
-    public function test_code_is_unique_per_iku_including_deleted_but_reusable_on_another_iku(): void
+    public function test_code_is_generated_sequentially_per_prefix_from_highest_including_deleted(): void
     {
+        $this->kegiatan(['kode_kegiatan' => 'IKU.UJI.01-KEG-01']);
+        $this->kegiatan(['kode_kegiatan' => 'IKU.UJI.01-KEG-05']);
+        $terhapus = $this->kegiatan(['kode_kegiatan' => 'IKU.UJI.01-KEG-09']);
+        $terhapus->delete();
+        $this->kegiatan(['kode_kegiatan' => 'KEG-99']); // format lain tanpa prefix tidak memengaruhi nomor.
+
         $iku2 = Iku::factory()->create(['tahun_anggaran_id' => $this->tahun->id, 'kode_iku' => 'IKU.UJI.02']);
-        $ada = $this->kegiatan(['kode_kegiatan' => 'KEG-01']);
+        $this->kegiatan(['kode_kegiatan' => 'IKU.UJI.02-KEG-03'], $iku2);
         $admin = $this->admin();
 
-        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload())
-            ->assertUnprocessable()
-            ->assertJsonPath('errors.kode_kegiatan.0', 'Kode kegiatan ini sudah dipakai pada IKU tersebut (mungkin pada kegiatan yang pernah dihapus).');
+        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['kode_kegiatan' => 'KODE-BEBAS']))
+            ->assertCreated()
+            ->assertJsonPath('data.kode_kegiatan', 'IKU.UJI.01-KEG-10');
 
-        $ada->delete();
-        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload())->assertUnprocessable();
+        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['iku_id' => $iku2->id]))
+            ->assertCreated()
+            ->assertJsonPath('data.kode_kegiatan', 'IKU.UJI.02-KEG-04');
+    }
 
-        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['iku_id' => $iku2->id]))->assertCreated();
+    public function test_index_shows_next_code_placeholder_for_each_iku(): void
+    {
+        $this->kegiatan(['kode_kegiatan' => 'IKU.UJI.01-KEG-07']);
+        $terhapus = $this->kegiatan(['kode_kegiatan' => 'IKU.UJI.01-KEG-08']);
+        $terhapus->delete();
+
+        $this->actingAs($this->admin())->get(route('iku.katalog.index'))
+            ->assertOk()
+            ->assertSee('data-kode="IKU.UJI.01-KEG-09"', false);
     }
 
     public function test_store_validation(): void
@@ -182,14 +198,14 @@ class KatalogKegiatanTest extends TestCase
 
         $this->actingAs($admin)->postJson(route('iku.katalog.store'), [])
             ->assertJsonPath('errors.iku_id.0', 'Pilih IKU yang menaungi kegiatan ini.')
-            ->assertJsonValidationErrors(['kode_kegiatan', 'nama_kegiatan']);
+            ->assertJsonValidationErrors(['iku_id', 'nama_kegiatan']);
         // IKU dari tahun lain atau yang sudah dihapus tidak diterima.
         $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['iku_id' => $ikuLain->id]))
             ->assertJsonPath('errors.iku_id.0', 'IKU yang dipilih tidak ada pada tahun anggaran ini.');
         $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['iku_id' => $ikuDihapus->id]))
             ->assertJsonValidationErrors('iku_id');
-        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['kode_kegiatan' => str_repeat('K', 51)]))
-            ->assertJsonValidationErrors('kode_kegiatan');
+        $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['nama_kegiatan' => '']))
+            ->assertJsonValidationErrors('nama_kegiatan');
         $this->actingAs($admin)->postJson(route('iku.katalog.store'), $this->payload(['updated_at' => now()->toJSON()]))
             ->assertJsonValidationErrors('updated_at');
         $this->assertSame(0, KatalogKegiatan::count());

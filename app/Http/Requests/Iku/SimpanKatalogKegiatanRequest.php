@@ -31,20 +31,26 @@ class SimpanKatalogKegiatanRequest extends FormRequest
         $tahunId = app(TahunAnggaranAktif::class)->terpilih()?->getKey();
         $ikuId = $kegiatan instanceof KatalogKegiatan ? $kegiatan->iku_id : $this->input('iku_id');
 
-        return [
+        $aturan = [
             'iku_id' => $kegiatan
                 ? ['prohibited']
                 : ['required', 'uuid', Rule::exists('iku', 'id')->where('tahun_anggaran_id', $tahunId)->whereNull('deleted_at')],
-            'kode_kegiatan' => [
-                'required', 'string', 'max:50',
-                // Termasuk kegiatan yang sudah dihapus (soft delete), sesuai unique index di database.
-                Rule::unique('katalog_kegiatan', 'kode_kegiatan')->where('iku_id', $ikuId)->ignore($kegiatan?->getKey()),
-            ],
             'nama_kegiatan' => ['required', 'string', 'max:2000'],
             'output' => ['nullable', 'string', 'max:2000'],
             // Optimistic lock: nilai updated_at yang dilihat pengguna saat membuka form ubah.
             'updated_at' => $kegiatan ? ['required', 'date'] : ['nullable', 'prohibited'],
         ];
+
+        // Saat tambah, kode kegiatan dibuat otomatis oleh Service dari kode IKU; hanya ubah yang memvalidasi isian.
+        if ($kegiatan) {
+            $aturan['kode_kegiatan'] = [
+                'required', 'string', 'max:50',
+                // Termasuk kegiatan yang sudah dihapus (soft delete), sesuai unique index di database.
+                Rule::unique('katalog_kegiatan', 'kode_kegiatan')->where('iku_id', $ikuId)->ignore($kegiatan->getKey()),
+            ];
+        }
+
+        return $aturan;
     }
 
     /**

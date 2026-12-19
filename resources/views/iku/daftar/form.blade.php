@@ -88,13 +88,13 @@
                     </p>
                 </x-form.field>
 
-                <x-form.field name="indikator_sasaran_program" label="Indikator sasaran program" required
+                <x-form.field name="indikator_sasaran_program" label="Indikator Kinerja Utama (IKU)" required
                     helper="Nama lengkap IKU seperti tertulis di SK Rektor. Maksimal 1.000 karakter.">
                     <textarea id="indikator_sasaran_program" name="indikator_sasaran_program" rows="3" maxlength="1000" required
                         class="ds-input" aria-describedby="indikator_sasaran_program-helper indikator_sasaran_program-error">{{ $v('indikator_sasaran_program') }}</textarea>
                 </x-form.field>
 
-                <x-form.field name="deskripsi_indikator_sasaran_program" label="Deskripsi indikator"
+                <x-form.field name="deskripsi_indikator_sasaran_program" label="Deskripsi IKU"
                     helper="Opsional. Definisi operasional dan kriteria validitas dari SK.">
                     <textarea id="deskripsi_indikator_sasaran_program" name="deskripsi_indikator_sasaran_program" rows="4" maxlength="5000"
                         class="ds-input" aria-describedby="deskripsi_indikator_sasaran_program-helper deskripsi_indikator_sasaran_program-error">{{ $v('deskripsi_indikator_sasaran_program') }}</textarea>

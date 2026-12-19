@@ -75,14 +75,15 @@
                         <select id="iku_id" name="iku_id" required class="ds-input" aria-describedby="iku_id-helper iku_id-error">
                             <option value="">Pilih IKU…</option>
                             @foreach ($iku as $item)
-                                <option value="{{ $item['id'] }}">{{ $item['kode'] }} — {{ \Illuminate\Support\Str::limit($item['indikator'], 80) }}</option>
+                                <option value="{{ $item['id'] }}" data-kode="{{ $item['kode_berikutnya'] }}">{{ $item['kode'] }} — {{ \Illuminate\Support\Str::limit($item['indikator'], 80) }}</option>
                             @endforeach
                         </select>
                     </x-form.field>
 
-                    <x-form.field name="kode_kegiatan" label="Kode kegiatan" required helper="Unik pada satu IKU. Contoh: KEG-01">
+                    <x-form.field name="kode_kegiatan" label="Kode kegiatan" required
+                        helper="Dibuat otomatis dari kode IKU yang dipilih, format: {kode IKU}-KEG-XX. Contoh: IKU.UINSU.01-KEG-01">
                         <input id="kode_kegiatan" name="kode_kegiatan" type="text" maxlength="50" required autocomplete="off"
-                            placeholder="Contoh: KEG-01" class="ds-input font-mono" aria-describedby="kode_kegiatan-helper kode_kegiatan-error">
+                            placeholder="Pilih IKU terlebih dahulu" class="ds-input font-mono" aria-describedby="kode_kegiatan-helper kode_kegiatan-error">
                     </x-form.field>
 
                     <x-form.field name="nama_kegiatan" label="Nama kegiatan" required helper="Maksimal 2.000 karakter.">

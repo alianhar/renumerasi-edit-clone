@@ -50,7 +50,10 @@ class KatalogKegiatanController extends Controller
     {
         $kegiatan = $this->service->simpan($request->validated());
 
-        return $this->success("Kegiatan \"{$kegiatan->kode_kegiatan}\" berhasil ditambahkan.", ['id' => $kegiatan->id], 201);
+        return $this->success("Kegiatan \"{$kegiatan->kode_kegiatan}\" berhasil ditambahkan.", [
+            'id' => $kegiatan->id,
+            'kode_kegiatan' => $kegiatan->kode_kegiatan,
+        ], 201);
     }
 
     public function update(SimpanKatalogKegiatanRequest $request, KatalogKegiatan $katalogKegiatan): JsonResponse
