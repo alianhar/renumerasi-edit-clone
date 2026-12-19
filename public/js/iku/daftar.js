@@ -25,38 +25,35 @@
         : '<span class="ds-badge ds-badge-neutral">Nonaktif</span>';
     }
 
-    // Kolom angka: tampil berformat, urut/cari memakai nilai asli.
-    function angkaKolom(formatter) {
-      return function (data, type, row) {
-        if (type === 'display') {
-          return esc(formatter(data, row));
-        }
-        return data === null || data === undefined ? -1 : Number(data);
-      };
-    }
-
     var list = App.table.create('#tabel-iku', {
       url: urls.urlData,
+      order: [[1, 'asc']],
       // Detail dibuka lewat panel samping; matikan child row Responsive agar tidak ada tombol segitiga di kiri baris.
       responsive: { details: false },
       columns: [
-        { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
-        { data: 'indikator', responsivePriority: 2, className: 'min-w-[18rem]', render: App.table.text },
-        { data: 'kelompok', responsivePriority: 9, render: App.table.text },
-        { data: 'satuan', responsivePriority: 8, render: App.table.text },
-        { data: 'target', responsivePriority: 5, className: 'ds-num whitespace-nowrap', render: angkaKolom(function (v, row) { return App.format.nilai(v, row.satuan); }) },
-        { data: 'realisasi', responsivePriority: 7, className: 'ds-num whitespace-nowrap', render: angkaKolom(function (v, row) { return App.format.nilai(v, row.satuan); }) },
-        { data: 'capaian', responsivePriority: 4, className: 'ds-num whitespace-nowrap', render: angkaKolom(function (v) { return App.format.persen(v); }) },
         {
-          data: 'status',
-          responsivePriority: 6,
-          render: function (status, type) {
-            return type === 'display' ? badgeStatus(status) : status;
+          data: null,
+          orderable: false,
+          searchable: false,
+          responsivePriority: 1,
+          className: 'ds-num whitespace-nowrap',
+          render: function (data, type, row, meta) {
+            if (type !== 'display') {
+              return '';
+            }
+            var mulai = meta.settings && meta.settings._iDisplayStart ? meta.settings._iDisplayStart : 0;
+            return mulai + meta.row + 1;
           }
         },
+        { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
+        { data: 'kelompok', responsivePriority: 4, render: App.table.text },
+        { data: 'sasaran', responsivePriority: 3, className: 'min-w-[14rem]', render: App.table.text },
+        { data: 'deskripsi', responsivePriority: 2, className: 'min-w-[18rem]', render: App.table.text },
+        { data: 'satuan', responsivePriority: 5, render: App.table.text },
+        { data: 'status', visible: false },
         {
           data: 'id',
-          responsivePriority: 3,
+          responsivePriority: 1,
           orderable: false,
           searchable: false,
           render: function (id) {
@@ -68,7 +65,7 @@
       ]
     });
 
-    // Filter kolom (di sisi klien): 2 = Kelompok, 7 = Status.
+    // Filter kolom (di sisi klien): 2 = Kelompok, 6 = Status (kolom status disembunyikan).
     function filterKolom(selectId, kolom) {
       $('#' + selectId).on('change', function () {
         var nilai = this.value;
@@ -77,7 +74,7 @@
       });
     }
     filterKolom('filter-kelompok', 2);
-    filterKolom('filter-status', 7);
+    filterKolom('filter-status', 6);
 
     // ---------- Detail ----------
     var modalDetail = document.getElementById('modal-detail');

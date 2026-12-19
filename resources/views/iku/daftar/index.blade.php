@@ -67,14 +67,13 @@
         <x-table-shell id="tabel-iku" caption="Daftar IKU">
             <thead>
                 <tr>
+                    <th>No</th>
                     <th>Kode</th>
-                    <th>Indikator</th>
-                    <th>Kelompok</th>
+                    <th>Kelompok Indikator</th>
+                    <th>Sasaran Indikator</th>
+                    <th>Deskripsi Indikator Sasaran Program</th>
                     <th>Satuan</th>
-                    <th>Target</th>
-                    <th>Realisasi</th>
-                    <th>Capaian</th>
-                    <th>Status</th>
+                    <th class="hidden">Status</th>
                     <th>Aksi</th>
                 </tr>
             </thead>

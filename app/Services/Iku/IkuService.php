@@ -61,10 +61,15 @@ class IkuService
         return Iku::query()
             ->where('tahun_anggaran_id', $tahun->getKey())
             ->select([
-                'id', 'kelompok_indikator_id', 'satuan_id', 'kode_iku', 'indikator_sasaran_program',
+                'id', 'kelompok_indikator_id', 'sasaran_indikator_id', 'satuan_id', 'kode_iku',
+                'indikator_sasaran_program', 'deskripsi_indikator_sasaran_program',
                 'polaritas', 'status', 'target', 'realisasi', 'updated_at',
             ])
-            ->with(['kelompokIndikator:id,nama', 'satuan:id,nama_satuan'])
+            ->with([
+                'sasaranIndikator:id,nama,kelompok_indikator_id',
+                'sasaranIndikator.kelompokIndikator:id,nama',
+                'satuan:id,nama_satuan',
+            ])
             ->orderBy('kode_iku')
             ->limit(self::BATAS_BARIS)
             ->get()
@@ -72,8 +77,11 @@ class IkuService
                 'id' => $iku->id,
                 'kode_iku' => $iku->kode_iku,
                 'indikator' => $iku->indikator_sasaran_program,
-                'kelompok' => $iku->kelompokIndikator?->nama,
+                // Kelompok indikator selalu mengikuti sasaran indikator yang dipilih.
+                'kelompok' => $iku->sasaranIndikator?->kelompokIndikator?->nama,
                 'kelompok_id' => $iku->kelompok_indikator_id,
+                'sasaran' => $iku->sasaranIndikator?->nama,
+                'deskripsi' => $iku->deskripsi_indikator_sasaran_program,
                 'satuan' => $iku->satuan?->nama_satuan,
                 'polaritas' => $iku->polaritas->value,
                 'status' => $iku->status->value,
@@ -401,7 +409,10 @@ class IkuService
             ->select(['id', 'kelompok_indikator_id'])
             ->findOrFail($data['sasaran_indikator_id']);
         $atribut['kelompok_indikator_id'] = $sasaran->kelompok_indikator_id;
-        $atribut['target'] = ($atribut['target'] ?? null) === null || $atribut['target'] === '' ? null : $atribut['target'];
+        // Field target sudah tidak ada di form; jangan hapus nilai lama saat ubah IKU.
+        if (array_key_exists('target', $atribut)) {
+            $atribut['target'] = $atribut['target'] === null || $atribut['target'] === '' ? null : $atribut['target'];
+        }
         if (array_key_exists('formula_perhitungan', $atribut)) {
             $atribut['formula_perhitungan'] = $this->bersihkanFormula($atribut['formula_perhitungan']);
         }
