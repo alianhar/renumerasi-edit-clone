@@ -28,19 +28,11 @@
 
     @stack('modals')
 
-    {{-- Library dari CDN: versi dikunci + integrity (SRI). Urutan penting: jQuery -> Select2 -> DataTables -> Responsive -> SweetAlert2. --}}
+    {{-- Library dari CDN: versi dikunci + integrity (SRI). Urutan penting: jQuery -> Select2 -> SweetAlert2 -> DataTables (via stack). --}}
     <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js"
         integrity="sha384-UGSi5euAzE1p4sK41+yKs3vtdPcidmaW6fY2NUITZkjIPyMVUUYB/BV4A5Oa8uu2" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/select2.min.js"
         integrity="sha384-nEB/Xx8ti6PUiWx00gcjP9RyUQX/ppmeBceOxrjAGNtSlR0xeo046GmOnK0DOKJK" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net@3.1.8/js/dataTables.min.js"
-        integrity="sha384-db9oumPM423EegB6BjeUhpz9Z4frvJn1awTYn6d+g4tWBZR2yCZJapTLThWOLHCd" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-dt@3.1.8/js/dataTables.dataTables.min.js"
-        integrity="sha384-H4zc+2soi+YcUQHEEQ9UHIqnrW0SIGyMrLkKwc+b3yJctlfzJVY8I9mG8Pp4iigI" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive@4.1.1/js/dataTables.responsive.min.js"
-        integrity="sha384-PQkuArYpt1S0q5TqF/LnSkmadKwFyLBnPgdKgxfzpZy+h8UOk/jF3895MC6ZbHof" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive-dt@4.1.1/js/responsive.dataTables.min.js"
-        integrity="sha384-xQ1IllGX/29oWvRn+RBc5Rp/CjeK6VkoaDUb6YPEHiQrbD0kQiVv4fQoJS2290HV" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.28/dist/sweetalert2.all.min.js"
         integrity="sha384-dBkkHCj71/ardnpAAutGl7bDkHoiAWtqr0+/eMoN90imydFo7Nb/eNmD/X6GvBzL" crossorigin="anonymous"></script>
 
@@ -53,7 +45,7 @@
     <script src="{{ asset_v('js/core/select.js') }}"></script>
     <script src="{{ asset_v('js/core/checklist.js') }}"></script>
     <script src="{{ asset_v('js/core/repeater.js') }}"></script>
-    <script src="{{ asset_v('js/core/datatable.js') }}"></script>
+    @stack('table_scripts')
     <script src="{{ asset_v('js/core/layout.js') }}"></script>
 
     {{-- JS khusus halaman: @section('script') <script src="{{ asset_v('js/<modul>/<file>.js') }}"></script> @endsection --}}

@@ -229,6 +229,34 @@ class IkuDaftarTest extends TestCase
             ->assertJsonPath('data.catatan_rumus', fn ($catatan) => str_contains($catatan, 'penyesuaian'));
     }
 
+    public function test_show_ringkas_returns_realisasi_fields_with_minimal_queries(): void
+    {
+        $iku = $this->iku(['target' => 10, 'realisasi' => 5, 'catatan' => 'Catatan ringkas']);
+        $iku->sumberSistem()->attach($this->sumber[0]);
+        $iku->verifikator()->attach($this->unit[0]);
+        DokumenBukti::factory()->create(['iku_id' => $iku->id, 'nama_dokumen' => 'Dokumen Uji']);
+        IkuJabatan::create(['iku_id' => $iku->id, 'jabatan_id' => $this->jabatan[0]->id, 'level_pic' => 1]);
+        KatalogKegiatan::factory()->count(2)->create(['iku_id' => $iku->id]);
+        $admin = $this->admin();
+
+        DB::enableQueryLog();
+        DB::flushQueryLog();
+
+        $this->actingAs($admin)->getJson(route('iku.daftar.show', ['iku' => $iku, 'ringkas' => 1]))
+            ->assertOk()
+            ->assertJsonPath('data.kode_iku', $iku->kode_iku)
+            ->assertJsonPath('data.tahun', 2026)
+            ->assertJsonPath('data.satuan', 'Persen (%)')
+            ->assertJsonPath('data.capaian', 50)
+            ->assertJsonPath('data.catatan', 'Catatan ringkas')
+            ->assertJsonPath('data.rumus_capaian', 'Capaian = Realisasi ÷ Target × 100%')
+            ->assertJsonMissingPath('data.pic')
+            ->assertJsonMissingPath('data.sumber_sistem')
+            ->assertJsonMissingPath('data.dokumen_bukti');
+
+        $this->assertLessThanOrEqual(4, count(DB::getQueryLog()), 'mode ringkas tidak boleh memuat relasi berat');
+    }
+
     // ------------------------------------------------------------------ tambah
 
     public function test_create_page_lists_master_choices(): void

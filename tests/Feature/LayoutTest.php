@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Services\TahunAnggaranAktif;
 use Database\Seeders\SuperAdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class LayoutTest extends TestCase
@@ -113,5 +115,28 @@ class LayoutTest extends TestCase
             ->assertHeader('X-Frame-Options', 'DENY')
             ->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    }
+
+    public function test_layout_reads_tahun_anggaran_cache_at_most_once_per_request(): void
+    {
+        config(['cache.default' => 'database']);
+        Cache::flush();
+        TahunAnggaran::factory()->create(['tahun' => 2026, 'aktif' => true]);
+        $admin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]);
+
+        // Panaskan cache tahun anggaran.
+        $this->actingAs($admin)->get(route('dashboard'))->assertOk();
+
+        DB::enableQueryLog();
+        DB::flushQueryLog();
+        $this->actingAs($admin)->get(route('dashboard'))->assertOk();
+
+        $queries = DB::getQueryLog();
+        $cacheQueries = array_filter($queries, fn (array $q) => str_contains($q['query'], '"cache"') || str_contains($q['query'], '`cache`'));
+        $tahunQueries = array_filter($queries, fn (array $q) => str_contains($q['query'], 'tahun_anggaran'));
+
+        $this->assertLessThanOrEqual(1, count($cacheQueries), 'cache tahun anggaran hanya boleh dibaca paling banyak sekali per request');
+        $this->assertCount(0, $tahunQueries, 'tabel tahun_anggaran tidak boleh di-query ulang saat cache hangat');
+        $this->assertLessThanOrEqual(15, count($queries));
     }
 }

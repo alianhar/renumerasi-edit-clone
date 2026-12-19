@@ -11,6 +11,16 @@
 
   var App = (window.App = window.App || {});
   var THOUSANDS = /^\d{1,3}(\.\d{3})+$/;
+  var formatters = Object.create(null);
+
+  function getFormatter(maxDecimals) {
+    var d = maxDecimals === undefined ? 4 : maxDecimals;
+    var key = String(d);
+    if (!formatters[key]) {
+      formatters[key] = new Intl.NumberFormat('id-ID', { maximumFractionDigits: d });
+    }
+    return formatters[key];
+  }
 
   function toNumber(value) {
     if (value === null || value === undefined || value === '') {
@@ -26,7 +36,7 @@
     if (n === null) {
       return '–';
     }
-    return new Intl.NumberFormat('id-ID', { maximumFractionDigits: maxDecimals === undefined ? 4 : maxDecimals }).format(n);
+    return getFormatter(maxDecimals).format(n);
   }
 
   /** Angka + satuan yang enak dibaca: "Rp 200.269.125.000", "15%", "6 Bulan". */

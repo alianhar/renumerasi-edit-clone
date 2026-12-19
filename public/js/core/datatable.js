@@ -81,7 +81,11 @@
     var shell = el.closest('.ds-card') || el.parentElement;
     var errorBox = shell.querySelector('[data-table-error]');
     var errorText = shell.querySelector('[data-table-error-text]');
+    var loadingBox = shell.querySelector('[data-table-loading]');
+    var tableWrap = shell.querySelector('[data-table-wrap]');
     var rowsById = new Map();
+    var hasLoaded = false;
+    var recalcRafId = null;
 
     var table = new window.DataTable(el, {
       data: [],
@@ -89,31 +93,84 @@
       order: options.order || [[0, 'asc']],
       responsive: true,
       autoWidth: false,
+      deferRender: true,
       processing: true,
       pageLength: 25,
       lengthMenu: [10, 25, 50, 100],
       language: language
     });
 
+    function recalcNow() {
+      if (!table.responsive || !table.responsive.recalc) {
+        return;
+      }
+      table.columns.adjust();
+      table.responsive.recalc();
+    }
+
+    function scheduleRecalc() {
+      if (!table.responsive || !table.responsive.recalc) {
+        return;
+      }
+      if (recalcRafId !== null) {
+        window.cancelAnimationFrame(recalcRafId);
+      }
+      recalcRafId = window.requestAnimationFrame(function () {
+        recalcRafId = null;
+        recalcNow();
+      });
+    }
+
     function load(keepPage) {
       var page = table.page();
       var params = typeof options.params === 'function' ? options.params() : (options.params || {});
-      table.processing(true);
+      if (!hasLoaded && loadingBox) {
+        loadingBox.hidden = false;
+      }
+      if (errorBox) {
+        errorBox.hidden = true;
+      }
+      if (hasLoaded) {
+        table.processing(true);
+      }
 
       return $.ajax({ url: options.url, method: 'GET', dataType: 'json', data: params, globalError: false })
         .done(function (response) {
           var rows = response.data || [];
+          var wasLoaded = hasLoaded;
           rowsById = new Map(rows.map(function (row) {
             return [String(row.id), row];
           }));
-          table.clear().rows.add(rows).draw(false);
-          // Responsive menghitung kolom saat tabel masih kosong; hitung ulang setelah data masuk.
-          if (table.responsive && table.responsive.recalc) {
-            table.responsive.recalc();
+
+          var pageLen = table.page.len();
+          var maxPage = pageLen > 0 ? Math.max(0, Math.ceil(rows.length / pageLen) - 1) : 0;
+          var targetPage = keepPage ? Math.min(page, maxPage) : 0;
+
+          table.clear().rows.add(rows);
+          if (keepPage) {
+            table.draw(false);
+            if (table.page() !== targetPage && targetPage < table.page.info().pages) {
+              table.page(targetPage).draw('page');
+            }
+          } else {
+            table.draw(true);
           }
-          if (keepPage && page < table.page.info().pages) {
-            table.page(page).draw(false);
+
+          hasLoaded = true;
+          if (loadingBox) {
+            loadingBox.hidden = true;
           }
+          if (tableWrap) {
+            tableWrap.hidden = false;
+          }
+
+          // Pada tampilan pertama, hitung ulang kolom sebelum browser melukis agar tabel tidak melompat.
+          if (!wasLoaded) {
+            recalcNow();
+          } else {
+            scheduleRecalc();
+          }
+
           if (errorBox) {
             errorBox.hidden = true;
           }
@@ -122,6 +179,9 @@
           }
         })
         .fail(function (xhr) {
+          if (loadingBox) {
+            loadingBox.hidden = true;
+          }
           if (errorText) {
             errorText.textContent = App.ajax.messageFrom(xhr, 'Data gagal dimuat. Periksa koneksi lalu coba lagi.');
           }
@@ -137,7 +197,7 @@
     var retry = errorBox && errorBox.querySelector('[data-table-retry]');
     if (retry) {
       retry.addEventListener('click', function () {
-        load(true);
+        load(hasLoaded);
       });
     }
 

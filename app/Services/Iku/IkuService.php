@@ -142,6 +142,36 @@ class IkuService
     }
 
     /**
+     * Isi ringkas untuk modal Realisasi & Simulasi (tanpa memuat relasi PIC/sumber/verifikator/dokumen).
+     *
+     * @return array<string, mixed>
+     */
+    public function detailRingkas(Iku $iku): array
+    {
+        $iku->load([
+            'tahunAnggaran:id,tahun,terkunci',
+            'satuan:id,nama_satuan',
+        ]);
+
+        return [
+            'id' => $iku->id,
+            'kode_iku' => $iku->kode_iku,
+            'tahun' => $iku->tahunAnggaran?->tahun,
+            'tahun_terkunci' => (bool) $iku->tahunAnggaran?->terkunci,
+            'satuan' => $iku->satuan?->nama_satuan,
+            'indikator' => $iku->indikator_sasaran_program,
+            'formula_perhitungan' => $iku->formula_perhitungan,
+            'target' => $iku->target,
+            'realisasi' => $iku->realisasi,
+            'capaian' => $this->capaian->hitung($iku->polaritas, $iku->target, $iku->realisasi),
+            'rumus_capaian' => $this->capaian->rumus($iku->polaritas),
+            'catatan_rumus' => $this->capaian->catatanRumus($iku->formula_perhitungan),
+            'catatan' => $iku->catatan,
+            'updated_at' => $iku->updated_at?->toJSON(),
+        ];
+    }
+
+    /**
      * Kelompok indikator untuk filter di halaman daftar.
      *
      * @return Collection<int, KelompokIndikator>
@@ -391,8 +421,9 @@ class IkuService
             }
         }
 
+        $waktu = now();
         $hapus = [];
-        foreach (IkuJabatan::query()->where('iku_id', $iku->getKey())->get() as $baris) {
+        foreach (IkuJabatan::query()->where('iku_id', $iku->getKey())->get(['id', 'jabatan_id', 'level_pic']) as $baris) {
             $kunci = $baris->jabatan_id.'|'.$baris->level_pic->value;
             if (isset($diinginkan[$kunci])) {
                 unset($diinginkan[$kunci]);
@@ -403,8 +434,19 @@ class IkuService
         if ($hapus !== []) {
             IkuJabatan::query()->whereKey($hapus)->delete();
         }
-        foreach ($diinginkan as $baru) {
-            IkuJabatan::create(['iku_id' => $iku->getKey(), ...$baru]);
+        if ($diinginkan !== []) {
+            $baruJabatan = [];
+            foreach ($diinginkan as $baru) {
+                $baruJabatan[] = [
+                    'id' => (string) Str::uuid7(),
+                    'iku_id' => $iku->getKey(),
+                    'jabatan_id' => $baru['jabatan_id'],
+                    'level_pic' => $baru['level_pic'],
+                    'created_at' => $waktu,
+                    'updated_at' => $waktu,
+                ];
+            }
+            IkuJabatan::query()->insert($baruJabatan);
         }
 
         $iku->sumberSistem()->sync($data['sumber_sistem_ids'] ?? []);
@@ -416,8 +458,18 @@ class IkuService
         if ($buang !== []) {
             DokumenBukti::query()->whereKey($buang)->delete();
         }
-        foreach ($nama->diff($ada->pluck('nama_dokumen')) as $nama_dokumen) {
-            DokumenBukti::create(['iku_id' => $iku->getKey(), 'nama_dokumen' => $nama_dokumen]);
+        $baruDokumen = [];
+        foreach ($nama->diff($ada->pluck('nama_dokumen')) as $namaDokumen) {
+            $baruDokumen[] = [
+                'id' => (string) Str::uuid7(),
+                'iku_id' => $iku->getKey(),
+                'nama_dokumen' => $namaDokumen,
+                'created_at' => $waktu,
+                'updated_at' => $waktu,
+            ];
+        }
+        if ($baruDokumen !== []) {
+            DokumenBukti::query()->insert($baruDokumen);
         }
     }
 

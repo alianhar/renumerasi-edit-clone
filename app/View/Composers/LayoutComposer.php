@@ -17,11 +17,18 @@ class LayoutComposer
 
     public function compose(View $view): void
     {
-        $view->with([
-            'menu' => $this->menu(),
-            'daftarTahun' => $this->tahunAktif->daftar(),
-            'tahunTerpilih' => $this->tahunAktif->terpilih(),
-        ]);
+        if ($view->name() === 'layouts.sidebar') {
+            $view->with('menu', $this->menu());
+
+            return;
+        }
+
+        if ($view->name() === 'layouts.header') {
+            $view->with([
+                'daftarTahun' => $this->tahunAktif->daftar(),
+                'tahunTerpilih' => $this->tahunAktif->terpilih(),
+            ]);
+        }
     }
 
     /**

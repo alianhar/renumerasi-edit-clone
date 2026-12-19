@@ -215,7 +215,7 @@
       elR('indikator').textContent = 'Memuat…';
       App.modal.open(modalR, { title: terkunci ? 'Simulasi Capaian' : 'Realisasi dan Simulasi', trigger: this });
 
-      $.ajax({ url: fill(urls.urlShow, idR), method: 'GET', dataType: 'json', globalError: false })
+      $.ajax({ url: fill(urls.urlShow, idR), method: 'GET', dataType: 'json', data: { ringkas: 1 }, globalError: false })
         .done(function (response) {
           var d = response.data;
           satuanR = d.satuan;

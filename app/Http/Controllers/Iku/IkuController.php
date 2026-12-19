@@ -10,6 +10,7 @@ use App\Models\TahunAnggaran;
 use App\Services\Iku\IkuService;
 use App\Services\TahunAnggaranAktif;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -52,11 +53,15 @@ class IkuController extends Controller
         ]);
     }
 
-    public function show(Iku $iku): JsonResponse
+    public function show(Request $request, Iku $iku): JsonResponse
     {
         Gate::authorize('view', $iku);
 
-        return $this->success('Detail IKU dimuat.', $this->service->detail($iku));
+        $detail = $request->boolean('ringkas')
+            ? $this->service->detailRingkas($iku)
+            : $this->service->detail($iku);
+
+        return $this->success('Detail IKU dimuat.', $detail);
     }
 
     public function create(): View

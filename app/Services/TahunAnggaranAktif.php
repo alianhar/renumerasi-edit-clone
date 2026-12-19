@@ -16,6 +16,9 @@ class TahunAnggaranAktif
 
     private const CACHE_KEY = 'tahun_anggaran.daftar';
 
+    /** @var array<int, array<string, mixed>>|null */
+    private ?array $memoRows = null;
+
     /**
      * @return Collection<int, TahunAnggaran>
      */
@@ -23,7 +26,7 @@ class TahunAnggaranAktif
     {
         // Cache hanya boleh berisi array/skalar: Laravel 13 tidak meng-unserialize objek dari cache
         // (config/cache.php serializable_classes = false). Model dibentuk ulang dengan hydrate() tanpa query.
-        $rows = Cache::remember(
+        $this->memoRows ??= Cache::remember(
             self::CACHE_KEY,
             3600,
             fn () => TahunAnggaran::query()
@@ -33,7 +36,7 @@ class TahunAnggaranAktif
                 ->all(),
         );
 
-        return TahunAnggaran::hydrate($rows);
+        return TahunAnggaran::hydrate($this->memoRows);
     }
 
     public function terpilih(): ?TahunAnggaran
@@ -54,5 +57,9 @@ class TahunAnggaranAktif
     public static function lupakanCache(): void
     {
         Cache::forget(self::CACHE_KEY);
+
+        if (app()->resolved(self::class)) {
+            app(self::class)->memoRows = null;
+        }
     }
 }
