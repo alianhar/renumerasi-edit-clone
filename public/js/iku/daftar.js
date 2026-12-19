@@ -19,17 +19,12 @@
       return template.replace('__ID__', encodeURIComponent(id));
     };
 
-    function badgeStatus(status) {
-      return status === 'aktif'
-        ? '<span class="ds-badge ds-badge-success">Aktif</span>'
-        : '<span class="ds-badge ds-badge-neutral">Nonaktif</span>';
+    function badgeKelompok(nama) {
+      return '<span class="ds-badge ds-badge-primary ds-badge-kelompok">' + esc(nama || '-') + '</span>';
     }
 
-    function badgeKelompok(nama) {
-      if (!nama) {
-        return '';
-      }
-      return '<span class="ds-badge ds-badge-primary ds-badge-kelompok">' + esc(nama) + '</span>';
+    function badgeInfo(label, nilai) {
+      return '<span class="ds-badge ds-badge-neutral">' + esc(label) + ': ' + esc(nilai || '-') + '</span>';
     }
 
     var list = App.table.create('#tabel-iku', {
@@ -109,61 +104,88 @@
         : '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
     }
 
-    function bagian(judul, isi) {
-      return '<section class="flex flex-col gap-2"><h3 class="font-title text-title-lg text-on-surface">' + esc(judul) + '</h3>' + isi + '</section>';
-    }
-
-    function fakta(label, nilai, tebal) {
-      return '<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-1">' +
-        '<span class="font-label text-label-md text-on-surface-variant">' + esc(label) + '</span>' +
-        '<span class="' + (tebal ? 'font-headline text-headline-md text-primary tabular-nums' : 'font-body text-body-md text-on-surface') + '">' + esc(nilai) + '</span></div>';
+    function daftarPic(pic) {
+      pic = pic || {};
+      var tingkat = [[1, 'PIC 1'], [2, 'PIC 2'], [3, 'PIC 3']];
+      var adaIsi = false;
+      var baris = tingkat.map(function (item) {
+        var nama = Array.isArray(pic[item[0]]) ? pic[item[0]] : [];
+        if (nama.length) {
+          adaIsi = true;
+        }
+        return '<p class="font-body text-body-md text-on-surface">' +
+          '<span class="font-label text-label-md text-on-surface-variant">' + item[1] + ': </span>' +
+          (nama.length ? nama.map(esc).join(', ') : '<span class="text-on-surface-variant">Belum diisi</span>') +
+          '</p>';
+      }).join('');
+      if (!adaIsi) {
+        return '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
+      }
+      return '<div class="flex flex-col gap-1">' + baris + '</div>';
     }
 
     function renderDetail(d) {
       var html = '';
-      html += '<div class="flex flex-col gap-3">' +
-        '<div class="flex flex-wrap items-center gap-2"><span class="font-mono text-mono-md text-primary">' + esc(d.kode_iku) + '</span>' +
-        badgeStatus(d.status) + '<span class="ds-badge ds-badge-primary">Tahun ' + esc(d.tahun) + '</span>' +
-        (d.tahun_terkunci ? '<span class="ds-badge ds-badge-warning">Tahun terkunci</span>' : '') + '</div>' +
-        '<h3 class="font-headline text-headline-md text-on-surface">' + esc(d.indikator) + '</h3></div>';
 
-      html += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
-        fakta('Target', App.format.nilai(d.target, d.satuan), true) +
-        fakta('Realisasi', App.format.nilai(d.realisasi, d.satuan), true) +
-        fakta('Capaian', App.format.persen(d.capaian), true) + '</div>';
+      // Judul: kode IKU di atas, indikator sasaran program sebagai judul utama.
+      html += '<div class="flex flex-col gap-2">' +
+        '<span class="font-mono text-mono-md text-primary font-semibold">' + esc(d.kode_iku) + '</span>' +
+        '<h3 class="font-headline text-headline-md text-on-surface">' + esc(d.indikator) + '</h3>' +
+        '</div>';
 
-      html += '<p class="font-body text-body-sm text-on-surface-variant">' + esc(d.rumus_capaian) + '</p>';
-      if (d.catatan_rumus) {
-        html += '<p class="px-4 py-3 rounded-md bg-warning-container text-on-warning-container font-body text-body-md">' + esc(d.catatan_rumus) + '</p>';
-      }
+      // Ringkasan badge: kelompok indikator, satuan, periode.
+      html += '<div class="flex flex-wrap items-center gap-2">' +
+        badgeKelompok(d.kelompok) +
+        badgeInfo('Satuan', d.satuan) +
+        badgeInfo('Periode', d.periode_label) +
+        '</div>';
 
-      html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-        fakta('Kelompok indikator', d.kelompok) + fakta('Satuan', d.satuan) +
-        fakta('Arah capaian', d.polaritas_label) + fakta('Periode pelaporan', d.periode_label) + '</div>';
+      // Kotak sasaran / indikator induk KONKIN.
+      html += '<section class="p-4 rounded-lg border border-outline-variant bg-surface-container-low flex flex-col gap-2">' +
+        '<h3 class="font-title text-title-lg text-on-surface">SASARAN / INDIKATOR INDUK KONKIN</h3>' +
+        blokTeks(d.sasaran) +
+        '</section>';
 
-      html += bagian('Sasaran / indikator induk KONKIN', blokTeks(d.sasaran));
-      html += bagian('Deskripsi indikator', blokTeks(d.deskripsi));
-      html += bagian('Formula perhitungan (dari SK)', blokFormula(d.formula_perhitungan));
-      if (d.deskripsi_pembilang || d.deskripsi_penyebut) {
-        html += bagian('Pembilang', blokTeks(d.deskripsi_pembilang)) + bagian('Penyebut', blokTeks(d.deskripsi_penyebut));
-      }
+      // Target akhir (sementara belum ada isian) dan PIC.
+      html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
+          '<h3 class="font-title text-title-lg text-on-surface">Target Akhir</h3>' +
+          '<p class="font-body text-body-md text-on-surface-variant">Belum diisi</p>' +
+        '</div>' +
+        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
+          '<h3 class="font-title text-title-lg text-on-surface">PIC</h3>' +
+          daftarPic(d.pic) +
+        '</div>' +
+        '</div>';
 
-      html += '<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">' +
-        bagian('PIC 1 (Wakil Rektor)', daftar(d.pic[1])) +
-        bagian('PIC 2 (Pimpinan Unit/Dekan/Biro)', daftar(d.pic[2])) +
-        bagian('PIC 3 (Pelaksana Teknis)', daftar(d.pic[3])) + '</div>';
+      // Formula & sumber data.
+      html += '<section class="flex flex-col gap-3">' +
+        '<h3 class="font-title text-title-lg text-on-surface">FORMULA & SUMBER DATA</h3>' +
+        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
+          '<span class="font-label text-label-md text-on-surface-variant">Formula perhitungan</span>' +
+          blokFormula(d.formula_perhitungan) +
+          (d.catatan_rumus
+            ? '<p class="px-4 py-3 rounded-md bg-warning-container text-on-warning-container font-body text-body-md">' + esc(d.catatan_rumus) + '</p>'
+            : '') +
+        '</div>' +
+        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-3">' +
+          '<div class="flex flex-col gap-1">' +
+            '<span class="font-label text-label-md text-on-surface-variant">Sumber data</span>' +
+            daftar(d.sumber_sistem) +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+            '<div class="flex flex-col gap-1">' +
+              '<span class="font-label text-label-md text-on-surface-variant">Unit verifikator</span>' +
+              daftar(d.verifikator) +
+            '</div>' +
+            '<div class="flex flex-col gap-1">' +
+              '<span class="font-label text-label-md text-on-surface-variant">Dokumen bukti</span>' +
+              daftar(d.dokumen_bukti) +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '</section>';
 
-      html += '<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">' +
-        bagian('Sumber sistem', daftar(d.sumber_sistem)) +
-        bagian('Unit verifikator', daftar(d.verifikator)) +
-        bagian('Dokumen bukti', daftar(d.dokumen_bukti)) + '</div>';
-
-      html += '<p class="font-body text-body-md text-on-surface-variant">' +
-        'Katalog kegiatan: <strong>' + esc(d.jumlah_katalog) + '</strong> · Unit kerja bertarget: <strong>' + esc(d.jumlah_unit) + '</strong></p>';
-
-      if (d.catatan) {
-        html += bagian('Catatan', blokTeks(d.catatan));
-      }
       return html;
     }
 

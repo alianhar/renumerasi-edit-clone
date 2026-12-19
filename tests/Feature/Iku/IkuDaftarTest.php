@@ -511,6 +511,24 @@ class IkuDaftarTest extends TestCase
             ->assertJsonPath('data.0.deskripsi', 'Deskripsi dari sasaran');
     }
 
+    public function test_show_uses_kelompok_from_sasaran(): void
+    {
+        $kelompokLain = KelompokIndikator::factory()->create(['nama' => 'Kelompok Detail Sasaran']);
+        $sasaranLain = SasaranIndikator::factory()->create([
+            'nama' => 'Sasaran Detail',
+            'kelompok_indikator_id' => $kelompokLain->id,
+        ]);
+        $iku = $this->iku([
+            'kelompok_indikator_id' => $this->kelompok->id,
+            'sasaran_indikator_id' => $sasaranLain->id,
+        ]);
+
+        $this->actingAs($this->admin())->getJson(route('iku.daftar.show', $iku))
+            ->assertOk()
+            ->assertJsonPath('data.kelompok', 'Kelompok Detail Sasaran')
+            ->assertJsonPath('data.sasaran', 'Sasaran Detail');
+    }
+
     public function test_update_without_target_keeps_existing_target(): void
     {
         $iku = $this->iku(['kode_iku' => 'IKU.UJI.11', 'target' => 12.5]);

@@ -102,8 +102,8 @@ class IkuService
     {
         $iku->load([
             'tahunAnggaran:id,tahun,terkunci',
-            'kelompokIndikator:id,nama',
-            'sasaranIndikator:id,nama',
+            'sasaranIndikator:id,nama,kelompok_indikator_id',
+            'sasaranIndikator.kelompokIndikator:id,nama',
             'satuan:id,nama_satuan',
             'jabatanPic:id,nama_jabatan',
             'sumberSistem:id,nama',
@@ -121,7 +121,8 @@ class IkuService
             'kode_iku' => $iku->kode_iku,
             'tahun' => $iku->tahunAnggaran?->tahun,
             'tahun_terkunci' => (bool) $iku->tahunAnggaran?->terkunci,
-            'kelompok' => $iku->kelompokIndikator?->nama,
+            // Kelompok indikator selalu mengikuti sasaran indikator yang dipilih.
+            'kelompok' => $iku->sasaranIndikator?->kelompokIndikator?->nama,
             'sasaran' => $iku->sasaranIndikator?->nama,
             'satuan' => $iku->satuan?->nama_satuan,
             'indikator' => $iku->indikator_sasaran_program,
