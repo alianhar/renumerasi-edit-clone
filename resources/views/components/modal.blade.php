@@ -3,8 +3,8 @@
     'title' => '',
     // sm (<=3 field), md (4-6), lg (7-10), xl (detail/tabel kecil). DESIGN.md §3.2
     'size' => 'md',
-    // center = modal biasa; right = panel samping dari kanan (khusus detail/lihat).
-    'placement' => 'center',
+    // right = panel samping dari kanan (default); center = modal di tengah bila memang diperlukan.
+    'placement' => 'right',
 ])
 
 {{--
