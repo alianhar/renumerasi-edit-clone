@@ -18,6 +18,7 @@
         <x-table-shell id="tabel-sasaran-indikator" caption="Daftar sasaran indikator">
             <thead>
                 <tr>
+                    <th>Kelompok indikator</th>
                     <th>Sasaran / indikator induk KONKIN</th>
                     <th>Aksi</th>
                 </tr>

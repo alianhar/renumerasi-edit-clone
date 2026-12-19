@@ -18,7 +18,10 @@ class SasaranIndikatorController extends Controller
     {
         Gate::authorize('viewAny', SasaranIndikator::class);
 
-        return view('master.sasaran-indikator.index', ['pageTitle' => 'Sasaran Indikator']);
+        return view('master.sasaran-indikator.index', [
+            'pageTitle' => 'Sasaran Indikator',
+            'kelompok' => $this->service->kelompokUntukOpsi(),
+        ]);
     }
 
     public function data(): JsonResponse
@@ -27,6 +30,8 @@ class SasaranIndikatorController extends Controller
 
         $rows = $this->service->daftar()->map(fn (SasaranIndikator $item) => [
             'id' => $item->id,
+            'kelompok_indikator_id' => $item->kelompok_indikator_id,
+            'kelompok_nama' => $item->kelompokIndikator?->nama,
             'nama' => $item->nama,
             'updated_at' => $item->updated_at?->toJSON(),
         ]);

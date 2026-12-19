@@ -5,6 +5,7 @@ namespace Tests\Feature\Master;
 use App\Models\AuditLog;
 use App\Models\Iku;
 use App\Models\KelompokIndikator;
+use App\Models\SasaranIndikator;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -161,6 +162,19 @@ class KelompokIndikatorTest extends TestCase
         $this->actingAs($this->admin())->deleteJson(route('master.kelompok-indikator.destroy', $item))
             ->assertUnprocessable()
             ->assertJsonPath('message', 'Kelompok indikator "Sedang Dipakai" masih dipakai oleh 1 IKU, jadi tidak dapat dihapus.');
+
+        $this->assertNotSoftDeleted($item);
+        $this->assertDatabaseMissing('audit_log', ['entitas_id' => $item->id, 'aksi' => 'DELETE']);
+    }
+
+    public function test_item_in_use_by_sasaran_indikator_cannot_be_deleted(): void
+    {
+        $item = KelompokIndikator::factory()->create(['nama' => 'Dipakai Sasaran']);
+        SasaranIndikator::factory()->create(['kelompok_indikator_id' => $item->id]);
+
+        $this->actingAs($this->admin())->deleteJson(route('master.kelompok-indikator.destroy', $item))
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'Kelompok indikator "Dipakai Sasaran" masih dipakai oleh 1 sasaran indikator, jadi tidak dapat dihapus.');
 
         $this->assertNotSoftDeleted($item);
         $this->assertDatabaseMissing('audit_log', ['entitas_id' => $item->id, 'aksi' => 'DELETE']);

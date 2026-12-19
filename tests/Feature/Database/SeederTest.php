@@ -40,7 +40,7 @@ class SeederTest extends TestCase
         $this->assertSame(4, TahunAnggaran::count());
         $this->assertSame(18, UnitKerja::count());
         $this->assertSame(3, KelompokIndikator::count());
-        $this->assertSame(13, SasaranIndikator::count());
+        $this->assertSame(21, SasaranIndikator::count());
         $this->assertSame(6, SifatKomponen::count());
         $this->assertSame(160, Iku::count(), '40 IKU x 4 tahun anggaran');
         $this->assertSame(5, Iki::where('aktor', AktorIki::Dosen)->count());
@@ -88,17 +88,20 @@ class SeederTest extends TestCase
         $this->assertGreaterThan(0, $iku->sumberSistem()->count());
     }
 
-    public function test_kelompok_lives_on_iku_not_on_sasaran(): void
+    public function test_sasaran_indikator_belongs_to_the_same_kelompok_as_its_iku(): void
     {
-        // Sasaran "Jumlah pendapatan PNBP operasional" membawahi IKU dari dua kelompok berbeda.
-        $kelompok = Iku::whereIn('kode_iku', ['IKU.UINSU.02', 'IKU.UINSU.03'])
+        // Sasaran "Jumlah pendapatan PNBP operasional" hadir di dua kelompok berbeda (masing-masing punya baris sasaran sendiri).
+        $daftar = Iku::whereIn('kode_iku', ['IKU.UINSU.02', 'IKU.UINSU.03'])
             ->whereHas('tahunAnggaran', fn ($q) => $q->where('tahun', 2026))
-            ->with('kelompokIndikator:id,nama')
+            ->with(['kelompokIndikator:id,nama', 'sasaranIndikator:id,kelompok_indikator_id,nama'])
             ->get()
-            ->pluck('kelompokIndikator.nama', 'kode_iku');
+            ->keyBy('kode_iku');
 
-        $this->assertSame('Kontrak Kinerja (KK - Kemenkeu)', $kelompok['IKU.UINSU.02']);
-        $this->assertSame('Kontrak Kinerja Institusional (KI - UINSU)', $kelompok['IKU.UINSU.03']);
+        $this->assertSame('Kontrak Kinerja (KK - Kemenkeu)', $daftar['IKU.UINSU.02']->kelompokIndikator->nama);
+        $this->assertSame('Kontrak Kinerja Institusional (KI - UINSU)', $daftar['IKU.UINSU.03']->kelompokIndikator->nama);
+        $this->assertSame($daftar['IKU.UINSU.02']->kelompok_indikator_id, $daftar['IKU.UINSU.02']->sasaranIndikator->kelompok_indikator_id);
+        $this->assertSame($daftar['IKU.UINSU.03']->kelompok_indikator_id, $daftar['IKU.UINSU.03']->sasaranIndikator->kelompok_indikator_id);
+        $this->assertNotSame($daftar['IKU.UINSU.02']->sasaran_indikator_id, $daftar['IKU.UINSU.03']->sasaran_indikator_id);
     }
 
     public function test_iki_tiers_are_stored_in_pengukuran_columns(): void

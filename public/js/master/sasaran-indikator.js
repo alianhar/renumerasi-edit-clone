@@ -22,9 +22,11 @@
     var list = App.table.create('#tabel-sasaran-indikator', {
       url: urls.urlData,
       columns: [
-        { data: 'nama', render: App.table.text },
+        { data: 'kelompok_nama', responsivePriority: 2, render: App.table.text },
+        { data: 'nama', responsivePriority: 1, render: App.table.text },
         {
           data: 'id',
+          responsivePriority: 1,
           orderable: false,
           searchable: false,
           render: function (id) {

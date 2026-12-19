@@ -16,6 +16,22 @@
     var berubah = false;
     var mengirim = false;
 
+    // Tampilkan nama kelompok indikator secara otomatis berdasarkan sasaran yang dipilih.
+    var selectSasaran = form.querySelector('#sasaran_indikator_id');
+    var previewKelompok = form.querySelector('[data-kelompok-preview]');
+    var previewKelompokNama = form.querySelector('[data-kelompok-preview-nama]');
+    if (selectSasaran && previewKelompok && previewKelompokNama) {
+      var perbaruiKelompok = function () {
+        var terpilih = selectSasaran.options[selectSasaran.selectedIndex];
+        var namaKelompok = terpilih ? (terpilih.dataset.kelompokNama || '') : '';
+        previewKelompokNama.textContent = namaKelompok;
+        previewKelompok.hidden = !namaKelompok;
+      };
+
+      perbaruiKelompok();
+      $(selectSasaran).on('change', perbaruiKelompok);
+    }
+
     // Nilai mentah dari server ("200269125000.0000") -> tampilan berformat ("200.269.125.000").
     form.querySelectorAll('[data-numeric]').forEach(function (el) {
       if (el.dataset.raw) {

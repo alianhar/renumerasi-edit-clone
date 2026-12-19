@@ -50,7 +50,7 @@ class IkuDaftarTest extends TestCase
         $this->tahun = TahunAnggaran::factory()->create(['tahun' => 2026, 'aktif' => true]);
         $this->satuan = Satuan::factory()->create(['nama_satuan' => 'Persen (%)']);
         $this->kelompok = KelompokIndikator::factory()->create();
-        $this->sasaran = SasaranIndikator::factory()->create();
+        $this->sasaran = SasaranIndikator::factory()->create(['kelompok_indikator_id' => $this->kelompok->id]);
         $this->jabatan = Jabatan::factory()->count(3)->create()->all();
         $this->sumber = SumberSistem::factory()->count(2)->create()->all();
         $this->unit = UnitKerja::factory()->count(2)->create()->all();
@@ -82,7 +82,6 @@ class IkuDaftarTest extends TestCase
     {
         return [
             'kode_iku' => 'IKU.UJI.01',
-            'kelompok_indikator_id' => $this->kelompok->id,
             'sasaran_indikator_id' => $this->sasaran->id,
             'satuan_id' => $this->satuan->id,
             'indikator_sasaran_program' => 'Persentase uji coba',
@@ -253,6 +252,7 @@ class IkuDaftarTest extends TestCase
 
         $iku = Iku::where('kode_iku', 'IKU.UJI.01')->firstOrFail();
         $this->assertSame($this->tahun->id, $iku->tahun_anggaran_id, 'tahun dari header, bukan dari klien');
+        $this->assertSame($this->kelompok->id, $iku->kelompok_indikator_id, 'kelompok indikator diisi otomatis dari sasaran');
         $this->assertSame('85.0000', $iku->target);
         $this->assertNull($iku->realisasi);
 
@@ -277,13 +277,14 @@ class IkuDaftarTest extends TestCase
     public function test_store_accepts_minimal_data_and_blank_document_rows_are_dropped(): void
     {
         $this->actingAs($this->admin())->postJson(route('iku.daftar.store'), [
-            'kode_iku' => 'IKU.UJI.02', 'kelompok_indikator_id' => $this->kelompok->id,
+            'kode_iku' => 'IKU.UJI.02',
             'sasaran_indikator_id' => $this->sasaran->id, 'satuan_id' => $this->satuan->id,
             'indikator_sasaran_program' => 'Minimal', 'polaritas' => 'naik', 'periode_waktu' => 'tahunan', 'status' => 'aktif',
             'target' => '', 'dokumen_bukti' => ['', '   ', 'Bukti'],
         ])->assertCreated();
 
         $iku = Iku::where('kode_iku', 'IKU.UJI.02')->firstOrFail();
+        $this->assertSame($this->kelompok->id, $iku->kelompok_indikator_id);
         $this->assertNull($iku->target);
         $this->assertSame(['Bukti'], $iku->dokumenBukti()->pluck('nama_dokumen')->all());
         $this->assertSame(0, IkuJabatan::where('iku_id', $iku->id)->count());
@@ -295,7 +296,7 @@ class IkuDaftarTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonPath('success', false)
             ->assertJsonPath('errors.kode_iku.0', 'Kode IKU wajib diisi.')
-            ->assertJsonValidationErrors(['kelompok_indikator_id', 'sasaran_indikator_id', 'satuan_id', 'indikator_sasaran_program', 'polaritas', 'periode_waktu', 'status']);
+            ->assertJsonValidationErrors(['sasaran_indikator_id', 'satuan_id', 'indikator_sasaran_program', 'polaritas', 'periode_waktu', 'status']);
 
         $this->actingAs($this->admin())->postJson(route('iku.daftar.store'), $this->payload(['target' => 'abc']))
             ->assertJsonPath('errors.target.0', 'Target harus berupa angka, misalnya 85 atau 3,5.');
@@ -399,9 +400,12 @@ class IkuDaftarTest extends TestCase
         $iku = $this->iku(['kode_iku' => 'IKU.UJI.01', 'target' => 10]);
         $this->actingAs($this->admin())->postJson(route('iku.daftar.store'), $this->payload(['kode_iku' => 'IKU.UJI.50']))->assertCreated();
         $baru = Iku::where('kode_iku', 'IKU.UJI.50')->firstOrFail();
+        $kelompokLain = KelompokIndikator::factory()->create();
+        $sasaranLain = SasaranIndikator::factory()->create(['kelompok_indikator_id' => $kelompokLain->id]);
 
         $this->actingAs($this->admin())->putJson(route('iku.daftar.update', $baru), $this->payload([
             'kode_iku' => 'IKU.UJI.51',
+            'sasaran_indikator_id' => $sasaranLain->id,
             'target' => '90',
             'polaritas' => 'turun',
             'pic_1' => [], 'pic_2' => [$this->jabatan[1]->id], 'pic_3' => [$this->jabatan[2]->id],
@@ -413,6 +417,8 @@ class IkuDaftarTest extends TestCase
 
         $baru->refresh();
         $this->assertSame('IKU.UJI.51', $baru->kode_iku);
+        $this->assertSame($kelompokLain->id, $baru->kelompok_indikator_id);
+        $this->assertSame($sasaranLain->id, $baru->sasaran_indikator_id);
         $this->assertSame('90.0000', $baru->target);
         $this->assertSame('turun', $baru->polaritas->value);
         $this->assertEqualsCanonicalizing(

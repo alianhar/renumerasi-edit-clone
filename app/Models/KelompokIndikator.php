@@ -18,6 +18,12 @@ class KelompokIndikator extends Model
     /** @use HasFactory<KelompokIndikatorFactory> */
     use HasFactory, HasUuids, SoftDeletes;
 
+    /** @return HasMany<SasaranIndikator, $this> */
+    public function sasaranIndikator(): HasMany
+    {
+        return $this->hasMany(SasaranIndikator::class);
+    }
+
     /** @return HasMany<Iku, $this> */
     public function iku(): HasMany
     {

@@ -28,10 +28,16 @@ class SimpanSasaranIndikatorRequest extends FormRequest
         $item = $this->route('sasaranIndikator');
 
         return [
+            'kelompok_indikator_id' => [
+                'required', 'uuid',
+                Rule::exists('kelompok_indikator', 'id')->whereNull('deleted_at'),
+            ],
             'nama' => [
                 'required', 'string', 'max:255',
-                // Termasuk data yang sudah dihapus (soft delete), sesuai unique index di database.
-                Rule::unique('sasaran_indikator', 'nama')->ignore($item?->getKey()),
+                // Unik per kelompok indikator (termasuk data soft delete), sesuai unique index di database.
+                Rule::unique('sasaran_indikator', 'nama')
+                    ->where('kelompok_indikator_id', $this->input('kelompok_indikator_id'))
+                    ->ignore($item?->getKey()),
             ],
             // Optimistic lock: nilai updated_at yang dilihat pengguna saat membuka form ubah.
             'updated_at' => $item ? ['required', 'date'] : ['nullable', 'prohibited'],
@@ -44,9 +50,12 @@ class SimpanSasaranIndikatorRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'kelompok_indikator_id.required' => 'Kelompok indikator wajib dipilih.',
+            'kelompok_indikator_id.uuid' => 'Kelompok indikator tidak valid.',
+            'kelompok_indikator_id.exists' => 'Kelompok indikator yang dipilih tidak ditemukan.',
             'nama.required' => 'Sasaran / indikator induk KONKIN wajib diisi.',
             'nama.max' => 'Sasaran / indikator induk KONKIN maksimal :max karakter.',
-            'nama.unique' => 'Sasaran indikator ini sudah ada (mungkin pada data yang pernah dihapus).',
+            'nama.unique' => 'Sasaran indikator ini sudah ada pada kelompok indikator tersebut (mungkin pada data yang pernah dihapus).',
         ];
     }
 
@@ -55,7 +64,10 @@ class SimpanSasaranIndikatorRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return ['nama' => 'sasaran indikator'];
+        return [
+            'kelompok_indikator_id' => 'kelompok indikator',
+            'nama' => 'sasaran indikator',
+        ];
     }
 
     protected function prepareForValidation(): void

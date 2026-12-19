@@ -28,7 +28,6 @@ class MasterSeeder extends Seeder
         'satuan.json' => [Satuan::class, 'nama_satuan'],
         'sumber_sistem.json' => [SumberSistem::class, 'nama'],
         'kelompok_indikator.json' => [KelompokIndikator::class, 'nama'],
-        'sasaran_indikator.json' => [SasaranIndikator::class, 'nama'],
         'sifat_komponen.json' => [SifatKomponen::class, 'nama_komponen'],
     ];
 
@@ -39,6 +38,23 @@ class MasterSeeder extends Seeder
                 foreach ($this->readSeedData($file) as $row) {
                     $model::withTrashed()->updateOrCreate([$key => $row[$key]], $row);
                 }
+            }
+
+            $kelompok = KelompokIndikator::query()->pluck('id', 'nama');
+
+            foreach ($this->readSeedData('sasaran_indikator.json') as $row) {
+                $kelompokId = $this->idFor($kelompok, $row['kelompok_indikator'], 'kelompok indikator', $row['nama']);
+
+                SasaranIndikator::withTrashed()->updateOrCreate(
+                    [
+                        'kelompok_indikator_id' => $kelompokId,
+                        'nama' => $row['nama'],
+                    ],
+                    [
+                        'kelompok_indikator_id' => $kelompokId,
+                        'nama' => $row['nama'],
+                    ],
+                );
             }
         });
     }

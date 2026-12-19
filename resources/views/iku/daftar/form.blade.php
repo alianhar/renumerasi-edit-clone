@@ -49,7 +49,7 @@
             @endif
 
             {{-- 1. Identitas --}}
-            <x-form.section title="1. Identitas IKU" description="Kode, kelompok, dan sasaran yang menaungi IKU ini.">
+            <x-form.section title="1. Identitas IKU" description="Kode, satuan, dan sasaran yang menaungi IKU ini.">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <x-form.field name="kode_iku" label="Kode IKU" required helper="Unik pada satu tahun anggaran. Contoh: IKU.UINSU.01">
                         <input id="kode_iku" name="kode_iku" type="text" maxlength="30" required autocomplete="off"
@@ -65,27 +65,28 @@
                             @endforeach
                         </select>
                     </x-form.field>
-
-                    <x-form.field name="kelompok_indikator_id" label="Kelompok indikator" required helper="Sumber kontrak kinerja IKU ini.">
-                        <select id="kelompok_indikator_id" name="kelompok_indikator_id" required class="ds-input"
-                            aria-describedby="kelompok_indikator_id-helper kelompok_indikator_id-error">
-                            <option value="">Pilih kelompok…</option>
-                            @foreach ($opsi['kelompok'] as $item)
-                                <option value="{{ $item->id }}" @selected($v('kelompok_indikator_id') === $item->id)>{{ $item->nama }}</option>
-                            @endforeach
-                        </select>
-                    </x-form.field>
-
-                    <x-form.field name="sasaran_indikator_id" label="Sasaran / indikator induk KONKIN" required helper="Sasaran strategis yang menaungi IKU ini.">
-                        <select id="sasaran_indikator_id" name="sasaran_indikator_id" required class="ds-input"
-                            aria-describedby="sasaran_indikator_id-helper sasaran_indikator_id-error">
-                            <option value="">Pilih sasaran…</option>
-                            @foreach ($opsi['sasaran'] as $item)
-                                <option value="{{ $item->id }}" @selected($v('sasaran_indikator_id') === $item->id)>{{ $item->nama }}</option>
-                            @endforeach
-                        </select>
-                    </x-form.field>
                 </div>
+
+                <x-form.field name="sasaran_indikator_id" label="Sasaran / indikator induk KONKIN" required
+                    helper="Pilih sasaran strategis yang menaungi IKU ini. Kelompok indikator mengikuti sasaran secara otomatis.">
+                    <select id="sasaran_indikator_id" name="sasaran_indikator_id" required class="ds-input"
+                        aria-describedby="sasaran_indikator_id-helper sasaran_indikator_id-error">
+                        <option value="">Pilih sasaran…</option>
+                        @foreach ($opsi['kelompok'] as $kelompok)
+                            @if ($kelompok->sasaranIndikator->isNotEmpty())
+                                <optgroup label="{{ $kelompok->nama }}">
+                                    @foreach ($kelompok->sasaranIndikator as $item)
+                                        <option value="{{ $item->id }}" data-kelompok-nama="{{ $kelompok->nama }}"
+                                            @selected($v('sasaran_indikator_id') === $item->id)>{{ $item->nama }}</option>
+                                    @endforeach
+                                </optgroup>
+                            @endif
+                        @endforeach
+                    </select>
+                    <p class="mt-1 font-body text-body-sm text-on-surface-variant" data-kelompok-preview hidden>
+                        Kelompok indikator: <span class="font-medium text-on-surface" data-kelompok-preview-nama></span>
+                    </p>
+                </x-form.field>
 
                 <x-form.field name="indikator_sasaran_program" label="Indikator sasaran program" required
                     helper="Nama lengkap IKU seperti tertulis di SK Rektor. Maksimal 1.000 karakter.">

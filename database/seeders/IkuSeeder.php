@@ -27,7 +27,9 @@ class IkuSeeder extends Seeder
     {
         $tahun = TahunAnggaran::query()->pluck('id', 'tahun');
         $kelompok = KelompokIndikator::query()->pluck('id', 'nama');
-        $sasaran = SasaranIndikator::query()->pluck('id', 'nama');
+        $sasaran = SasaranIndikator::query()
+            ->get(['id', 'kelompok_indikator_id', 'nama'])
+            ->mapWithKeys(fn (SasaranIndikator $s) => ["{$s->kelompok_indikator_id}|{$s->nama}" => $s->id]);
         $satuan = Satuan::query()->pluck('id', 'nama_satuan');
         $jabatan = Jabatan::query()->pluck('id', 'kode_jabatan');
         $sumber = SumberSistem::query()->pluck('id', 'nama');
@@ -35,6 +37,8 @@ class IkuSeeder extends Seeder
         DB::transaction(function () use ($tahun, $kelompok, $sasaran, $satuan, $jabatan, $sumber): void {
             foreach ($this->readSeedData('iku.json') as $row) {
                 $kode = $row['kode_iku'];
+                $kelompokId = $this->idFor($kelompok, $row['kelompok_indikator'], 'kelompok indikator', $kode);
+                $sasaranId = $this->idFor($sasaran, "{$kelompokId}|{$row['sasaran_indikator']}", 'sasaran indikator', $kode);
 
                 foreach ($row['target'] as $year => $target) {
                     $iku = Iku::withTrashed()->updateOrCreate(
@@ -43,8 +47,8 @@ class IkuSeeder extends Seeder
                             'kode_iku' => $kode,
                         ],
                         [
-                            'kelompok_indikator_id' => $this->idFor($kelompok, $row['kelompok_indikator'], 'kelompok indikator', $kode),
-                            'sasaran_indikator_id' => $this->idFor($sasaran, $row['sasaran_indikator'], 'sasaran indikator', $kode),
+                            'kelompok_indikator_id' => $kelompokId,
+                            'sasaran_indikator_id' => $sasaranId,
                             'satuan_id' => $this->idFor($satuan, $row['satuan'], 'satuan', $kode),
                             'indikator_sasaran_program' => $row['indikator_sasaran_program'],
                             'deskripsi_indikator_sasaran_program' => $row['deskripsi_indikator_sasaran_program'],

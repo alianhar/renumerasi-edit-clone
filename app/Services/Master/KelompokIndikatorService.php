@@ -73,11 +73,19 @@ class KelompokIndikatorService
     public function hapus(KelompokIndikator $kelompokIndikator): void
     {
         DB::transaction(function () use ($kelompokIndikator): void {
-            $dipakai = $kelompokIndikator->iku()->count();
+            $dipakaiIku = $kelompokIndikator->iku()->count();
 
-            if ($dipakai > 0) {
+            if ($dipakaiIku > 0) {
                 throw ValidationException::withMessages([
-                    'kelompokIndikator' => "Kelompok indikator \"{$kelompokIndikator->nama}\" masih dipakai oleh {$dipakai} IKU, jadi tidak dapat dihapus.",
+                    'kelompokIndikator' => "Kelompok indikator \"{$kelompokIndikator->nama}\" masih dipakai oleh {$dipakaiIku} IKU, jadi tidak dapat dihapus.",
+                ]);
+            }
+
+            $dipakaiSasaran = $kelompokIndikator->sasaranIndikator()->count();
+
+            if ($dipakaiSasaran > 0) {
+                throw ValidationException::withMessages([
+                    'kelompokIndikator' => "Kelompok indikator \"{$kelompokIndikator->nama}\" masih dipakai oleh {$dipakaiSasaran} sasaran indikator, jadi tidak dapat dihapus.",
                 ]);
             }
 

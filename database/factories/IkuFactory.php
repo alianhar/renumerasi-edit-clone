@@ -22,7 +22,9 @@ class IkuFactory extends Factory
         return [
             'tahun_anggaran_id' => TahunAnggaran::factory(),
             'kelompok_indikator_id' => KelompokIndikator::factory(),
-            'sasaran_indikator_id' => SasaranIndikator::factory(),
+            'sasaran_indikator_id' => fn (array $atribut) => SasaranIndikator::factory()->create([
+                'kelompok_indikator_id' => $atribut['kelompok_indikator_id'],
+            ])->id,
             'satuan_id' => Satuan::factory(),
             'kode_iku' => 'IKU.TEST.'.fake()->unique()->numerify('###'),
             'indikator_sasaran_program' => fake()->sentence(8),

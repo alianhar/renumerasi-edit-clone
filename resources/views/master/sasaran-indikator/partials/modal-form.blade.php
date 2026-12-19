@@ -6,6 +6,17 @@
 
             <input type="hidden" name="updated_at">
 
+            <x-form.field name="kelompok_indikator_id" label="Kelompok indikator" required
+                helper="Pilih kelompok indikator yang menaungi sasaran ini terlebih dahulu.">
+                <select id="kelompok_indikator_id" name="kelompok_indikator_id" required class="ds-input"
+                    aria-describedby="kelompok_indikator_id-helper kelompok_indikator_id-error">
+                    <option value="">Pilih kelompok indikator…</option>
+                    @foreach ($kelompok as $item)
+                        <option value="{{ $item->id }}">{{ $item->nama }}</option>
+                    @endforeach
+                </select>
+            </x-form.field>
+
             <x-form.field name="nama" label="Sasaran / indikator induk KONKIN" required
                 helper="Contoh: Jumlah pendapatan PNBP operasional. Maksimal 255 karakter.">
                 <textarea id="nama" name="nama" rows="3" maxlength="255" required

@@ -42,7 +42,6 @@ class SimpanIkuRequest extends FormRequest
                 // Termasuk IKU yang sudah dihapus (soft delete), sesuai unique index di database.
                 Rule::unique('iku', 'kode_iku')->where('tahun_anggaran_id', $tahunId)->ignore($iku?->getKey()),
             ],
-            'kelompok_indikator_id' => ['required', 'uuid', $ada('kelompok_indikator')],
             'sasaran_indikator_id' => ['required', 'uuid', $ada('sasaran_indikator')],
             'satuan_id' => ['required', 'uuid', $ada('satuan')],
             'indikator_sasaran_program' => ['required', 'string', 'max:1000'],
@@ -94,7 +93,6 @@ class SimpanIkuRequest extends FormRequest
     {
         return [
             'kode_iku' => 'kode IKU',
-            'kelompok_indikator_id' => 'kelompok indikator',
             'sasaran_indikator_id' => 'sasaran indikator',
             'satuan_id' => 'satuan',
             'indikator_sasaran_program' => 'indikator sasaran program',

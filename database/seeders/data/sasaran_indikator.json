@@ -1,41 +1,86 @@
 [
-  {
-    "nama": "EBITDA margin"
-  },
-  {
-    "nama": "Jumlah pendapatan PNBP operasional"
-  },
-  {
-    "nama": "Jumlah pendapatan BLU dari optimalisasi aset dan kerja sama"
-  },
-  {
-    "nama": "Tingkat perencanaan dan pengelolaan rekening Badan Layanan Umum"
-  },
-  {
-    "nama": "Indeks peningkatan efisiensi layanan BLU"
-  },
-  {
-    "nama": "Persentase penyelesaian modernisasi pengelolaan BLU"
-  },
-  {
-    "nama": "Persentase peningkatan jumlah mahasiswa pada PTK Islam"
-  },
-  {
-    "nama": "Nilai skor rata-rata akreditasi program studi"
-  },
-  {
-    "nama": "Persentase dosen dan tenaga kependidikan bersertifikat"
-  },
-  {
-    "nama": "Rata-rata masa tunggu lulusan memperoleh pekerjaan"
-  },
-  {
-    "nama": "Persentase kerja sama aktif yang menghasilkan program peningkatan mutu"
-  },
-  {
-    "nama": "Indeks keberagamaan mahasiswa Islam"
-  },
-  {
-    "nama": "Nilai Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP)"
-  }
+    {
+        "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+        "nama": "EBITDA margin"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+        "nama": "Jumlah pendapatan PNBP operasional"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+        "nama": "Jumlah pendapatan PNBP operasional"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+        "nama": "Jumlah pendapatan BLU dari optimalisasi aset dan kerja sama"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+        "nama": "Tingkat perencanaan dan pengelolaan rekening Badan Layanan Umum"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+        "nama": "Indeks peningkatan efisiensi layanan BLU"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+        "nama": "Indeks peningkatan efisiensi layanan BLU"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja (KK - Kemenkeu)",
+        "nama": "Persentase penyelesaian modernisasi pengelolaan BLU"
+    },
+    {
+        "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+        "nama": "Persentase peningkatan jumlah mahasiswa pada PTK Islam"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+        "nama": "Persentase peningkatan jumlah mahasiswa pada PTK Islam"
+    },
+    {
+        "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+        "nama": "Nilai skor rata-rata akreditasi program studi"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+        "nama": "Nilai skor rata-rata akreditasi program studi"
+    },
+    {
+        "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+        "nama": "Persentase dosen dan tenaga kependidikan bersertifikat"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+        "nama": "Persentase dosen dan tenaga kependidikan bersertifikat"
+    },
+    {
+        "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+        "nama": "Rata-rata masa tunggu lulusan memperoleh pekerjaan"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+        "nama": "Rata-rata masa tunggu lulusan memperoleh pekerjaan"
+    },
+    {
+        "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+        "nama": "Persentase kerja sama aktif yang menghasilkan program peningkatan mutu"
+    },
+    {
+        "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+        "nama": "Indeks keberagamaan mahasiswa Islam"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+        "nama": "Indeks keberagamaan mahasiswa Islam"
+    },
+    {
+        "kelompok_indikator": "Perjanjian Kinerja (Perkin - Kemenag)",
+        "nama": "Nilai Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP)"
+    },
+    {
+        "kelompok_indikator": "Kontrak Kinerja Institusional (KI - UINSU)",
+        "nama": "Nilai Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP)"
+    }
 ]

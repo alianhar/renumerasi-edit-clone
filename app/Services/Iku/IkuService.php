@@ -32,9 +32,9 @@ class IkuService
     /** Batas keras baris untuk DataTables client-side (ENGINEERING.md §5). */
     public const BATAS_BARIS = 2000;
 
-    /** Kolom IKU yang boleh diisi dari form. */
+    /** Kolom IKU yang boleh diisi dari form (kelompok_indikator_id diturunkan otomatis dari sasaran). */
     private const ATRIBUT = [
-        'kode_iku', 'kelompok_indikator_id', 'sasaran_indikator_id', 'satuan_id',
+        'kode_iku', 'sasaran_indikator_id', 'satuan_id',
         'indikator_sasaran_program', 'deskripsi_indikator_sasaran_program', 'formula_perhitungan',
         'polaritas', 'periode_waktu', 'status', 'target', 'deskripsi_pembilang', 'deskripsi_penyebut', 'catatan',
     ];
@@ -159,8 +159,10 @@ class IkuService
     public function opsiForm(): array
     {
         return [
-            'kelompok' => KelompokIndikator::query()->orderBy('nama')->get(['id', 'nama']),
-            'sasaran' => SasaranIndikator::query()->orderBy('nama')->get(['id', 'nama']),
+            'kelompok' => KelompokIndikator::query()
+                ->with(['sasaranIndikator' => fn ($q) => $q->select(['id', 'kelompok_indikator_id', 'nama'])->orderBy('nama')])
+                ->orderBy('nama')
+                ->get(['id', 'nama']),
             'satuan' => Satuan::query()->orderBy('nama_satuan')->get(['id', 'nama_satuan']),
             'jabatan' => Jabatan::query()->orderBy('nama_jabatan')->get(['id', 'nama_jabatan']),
             'sumber' => SumberSistem::query()->orderBy('nama')->get(['id', 'nama']),
@@ -365,6 +367,10 @@ class IkuService
     private function atribut(array $data): array
     {
         $atribut = array_intersect_key($data, array_flip(self::ATRIBUT));
+        $sasaran = SasaranIndikator::query()
+            ->select(['id', 'kelompok_indikator_id'])
+            ->findOrFail($data['sasaran_indikator_id']);
+        $atribut['kelompok_indikator_id'] = $sasaran->kelompok_indikator_id;
         $atribut['target'] = ($atribut['target'] ?? null) === null || $atribut['target'] === '' ? null : $atribut['target'];
 
         return $atribut;

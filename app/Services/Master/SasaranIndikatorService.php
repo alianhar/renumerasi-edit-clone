@@ -3,6 +3,7 @@
 namespace App\Services\Master;
 
 use App\Enums\AksiAudit;
+use App\Models\KelompokIndikator;
 use App\Models\SasaranIndikator;
 use App\Services\AuditLogger;
 use Illuminate\Database\Eloquent\Collection;
@@ -21,7 +22,7 @@ class SasaranIndikatorService
     public const BATAS_BARIS = 2000;
 
     /** Kolom yang boleh masuk audit_log. */
-    private const AUDIT_KOLOM = ['nama'];
+    private const AUDIT_KOLOM = ['kelompok_indikator_id', 'nama'];
 
     public function __construct(private readonly AuditLogger $audit) {}
 
@@ -31,19 +32,36 @@ class SasaranIndikatorService
     public function daftar(): Collection
     {
         return SasaranIndikator::query()
-            ->select(['id', 'nama', 'updated_at'])
+            ->select(['id', 'kelompok_indikator_id', 'nama', 'updated_at'])
+            ->with('kelompokIndikator:id,nama')
             ->orderBy('nama')
             ->limit(self::BATAS_BARIS)
             ->get();
     }
 
     /**
-     * @param  array{nama: string}  $data
+     * Pilihan kelompok indikator aktif untuk dropdown di modal tambah/ubah.
+     *
+     * @return Collection<int, KelompokIndikator>
+     */
+    public function kelompokUntukOpsi(): Collection
+    {
+        return KelompokIndikator::query()
+            ->select(['id', 'nama'])
+            ->orderBy('nama')
+            ->get();
+    }
+
+    /**
+     * @param  array{kelompok_indikator_id: string, nama: string}  $data
      */
     public function simpan(array $data): SasaranIndikator
     {
         return DB::transaction(function () use ($data): SasaranIndikator {
-            $item = SasaranIndikator::create(['nama' => $data['nama']]);
+            $item = SasaranIndikator::create([
+                'kelompok_indikator_id' => $data['kelompok_indikator_id'],
+                'nama' => $data['nama'],
+            ]);
             $this->audit->catat(AksiAudit::Create, $item, sesudah: $item->only(self::AUDIT_KOLOM));
 
             return $item;
@@ -51,7 +69,7 @@ class SasaranIndikatorService
     }
 
     /**
-     * @param  array{nama: string, updated_at: string}  $data
+     * @param  array{kelompok_indikator_id: string, nama: string, updated_at: string}  $data
      */
     public function ubah(SasaranIndikator $sasaranIndikator, array $data): SasaranIndikator
     {
@@ -62,8 +80,21 @@ class SasaranIndikatorService
                 throw new ConflictHttpException('Data sasaran indikator ini sudah diubah pengguna lain. Daftar akan dimuat ulang; silakan ulangi perubahan Anda.');
             }
 
+            if ($item->kelompok_indikator_id !== $data['kelompok_indikator_id']) {
+                $dipakai = $item->iku()->count();
+
+                if ($dipakai > 0) {
+                    throw ValidationException::withMessages([
+                        'kelompok_indikator_id' => "Kelompok indikator tidak dapat diubah karena sasaran ini sudah dipakai oleh {$dipakai} IKU.",
+                    ]);
+                }
+            }
+
             $sebelum = $item->only(self::AUDIT_KOLOM);
-            $item->update(['nama' => $data['nama']]);
+            $item->update([
+                'kelompok_indikator_id' => $data['kelompok_indikator_id'],
+                'nama' => $data['nama'],
+            ]);
             $this->audit->catat(AksiAudit::Update, $item, $sebelum, $item->only(self::AUDIT_KOLOM));
 
             return $item;

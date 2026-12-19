@@ -6,6 +6,8 @@ use App\Models\Iki;
 use App\Models\Iku;
 use App\Models\IkuUnitKerja;
 use App\Models\Jabatan;
+use App\Models\KelompokIndikator;
+use App\Models\SasaranIndikator;
 use App\Models\SumberSistem;
 use App\Models\TahunAnggaran;
 use App\Models\UnitKerja;
@@ -49,6 +51,29 @@ class SchemaTest extends TestCase
 
         $this->expectException(QueryException::class);
         Iku::factory()->create(['kode_iku' => 'IKU.UINSU.01', 'tahun_anggaran_id' => $iku->tahun_anggaran_id]);
+    }
+
+    public function test_sasaran_indikator_is_unique_per_kelompok_and_nama(): void
+    {
+        $kelompokA = KelompokIndikator::factory()->create();
+        $kelompokB = KelompokIndikator::factory()->create();
+
+        SasaranIndikator::factory()->create([
+            'kelompok_indikator_id' => $kelompokA->id,
+            'nama' => 'Sasaran Sama',
+        ]);
+
+        // Nama sama pada kelompok indikator berbeda diperbolehkan.
+        SasaranIndikator::factory()->create([
+            'kelompok_indikator_id' => $kelompokB->id,
+            'nama' => 'Sasaran Sama',
+        ]);
+
+        $this->expectException(QueryException::class);
+        SasaranIndikator::factory()->create([
+            'kelompok_indikator_id' => $kelompokA->id,
+            'nama' => 'Sasaran Sama',
+        ]);
     }
 
     public function test_iku_unit_kerja_is_unique_per_iku_and_unit(): void
