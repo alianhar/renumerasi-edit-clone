@@ -1,0 +1,52 @@
+/*
+ * Mode gelap: menimpa token warna dari resources/css/app.css saat <html class="dark">.
+ * Warna merek tetap hijau tua (#1B4332) dan mint (#D8F3DF); permukaan dibuat gelap hijau.
+ */
+html.dark {
+    color-scheme: dark;
+
+    --color-surface: #0b1f17;
+    --color-background: #0b1f17;
+    --color-on-background: #f0fdf4;
+    --color-surface-bright: #10261d;
+    --color-surface-dim: #071710;
+    --color-surface-container-lowest: #10261d;
+    --color-surface-container-low: #163326;
+    --color-surface-container: #1b3f2f;
+    --color-surface-container-high: #28523f;
+    --color-surface-container-highest: #3b6b55;
+    --color-on-surface: #f0fdf4;
+    --color-surface-variant: #1b3f2f;
+    --color-on-surface-variant: #b7cfc3;
+    --color-outline: #7c9a8b;
+    --color-outline-variant: #244434;
+    --color-inverse-surface: #f0fdf4;
+    --color-inverse-on-surface: #0f172a;
+    --color-inverse-primary: #95d5b2;
+
+    --color-primary-container: #1b4332;
+    --color-on-primary-container: #d8f3df;
+    --color-secondary-container: #1d3b2d;
+    --color-on-secondary-container: #d8f3df;
+
+    --color-success-container: #0f3d2e;
+    --color-on-success-container: #a7f3d0;
+    --color-warning-container: #3b2a12;
+    --color-on-warning-container: #fde68a;
+    --color-error-container: #4c1d1d;
+    --color-on-error-container: #fecaca;
+}
+
+html.dark .ds-card {
+    background-color: var(--color-surface-container-lowest);
+}
+
+html.dark .swal2-popup {
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+}
+
+html.dark .ds-bulk-bar .ds-bulk-delete {
+    background-color: var(--color-error-container);
+    color: var(--color-on-error-container);
+}

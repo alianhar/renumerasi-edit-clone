@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Services\PengaturanService;
 use App\Services\TahunAnggaranAktif;
 use App\View\Composers\LayoutComposer;
 use Illuminate\Database\Eloquent\Model;
@@ -18,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(TahunAnggaranAktif::class);
+        $this->app->scoped(PengaturanService::class);
     }
 
     /**
@@ -33,6 +35,6 @@ class AppServiceProvider extends ServiceProvider
 
         // Pembatasan percobaan login ada di App\Http\Requests\Auth\LoginRequest.
 
-        View::composer(['layouts.sidebar', 'layouts.header'], LayoutComposer::class);
+        View::composer(['layouts.template', 'layouts.sidebar', 'layouts.header', 'auth.index'], LayoutComposer::class);
     }
 }

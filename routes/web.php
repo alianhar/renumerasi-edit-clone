@@ -30,3 +30,5 @@ Route::middleware(['auth'])->group(function () {
         require __DIR__.'/modules/kepegawaian.php';
     });
 });
+
+require __DIR__.'/modules/pengaturan.php';

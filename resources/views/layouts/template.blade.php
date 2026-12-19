@@ -26,6 +26,7 @@
         </div>
     </div>
 
+    @include('layouts.partials.modal-shortcut')
     @stack('modals')
 
     {{-- Library dari CDN: versi dikunci + integrity (SRI). Urutan penting: jQuery -> Select2 -> SweetAlert2 -> DataTables (via stack). --}}
@@ -47,6 +48,7 @@
     <script src="{{ asset_v('js/core/repeater.js') }}"></script>
     @stack('table_scripts')
     <script src="{{ asset_v('js/core/layout.js') }}"></script>
+    <script src="{{ asset_v('js/core/header.js') }}"></script>
 
     {{-- JS khusus halaman: @section('script') <script src="{{ asset_v('js/<modul>/<file>.js') }}"></script> @endsection --}}
     @yield('script')

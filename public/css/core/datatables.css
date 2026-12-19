@@ -14,7 +14,7 @@ div.dt-container .dt-length select {
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--color-surface-container-high);
     border-radius: var(--radius-md);
-    background-color: #ffffff;
+    background-color: var(--color-surface-container-lowest);
     font-size: var(--text-body-md);
 }
 
@@ -30,7 +30,7 @@ div.dt-container .dt-info {
 }
 
 table.dataTable {
-    background-color: #ffffff;
+    background-color: var(--color-surface-container-lowest);
 }
 
 table.dataTable thead th {
@@ -38,19 +38,19 @@ table.dataTable thead th {
     font-size: var(--text-label-md);
     font-weight: 600;
     color: var(--color-on-surface-variant);
-    background-color: #ffffff;
+    background-color: var(--color-surface-container-lowest);
     border-bottom: 1px solid var(--color-outline-variant);
 }
 
 table.dataTable tbody {
-    background-color: #ffffff;
+    background-color: var(--color-surface-container-lowest);
 }
 
 table.dataTable tbody td {
     padding: 0.875rem 0.75rem;
     vertical-align: middle;
     border-top: 1px solid var(--color-outline-variant);
-    background-color: #ffffff;
+    background-color: var(--color-surface-container-lowest);
     transition: background-color 120ms ease;
 }
 
@@ -67,7 +67,7 @@ table.dataTable.display > tbody tr > .sorting_3,
 table.dataTable.hover > tbody > tr:hover > *,
 table.dataTable.display > tbody > tr:hover > * {
     box-shadow: none !important;
-    background-color: #ffffff;
+    background-color: var(--color-surface-container-lowest);
 }
 
 /* Sorotan baris saat kursor di atasnya; ditempatkan setelah reset agar menang dari warna putih bawaan. */

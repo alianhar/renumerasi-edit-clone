@@ -6,11 +6,15 @@
         <div class="app-brand">
             <a href="{{ route('dashboard') }}" class="app-brand__link">
                 <span class="app-brand__logo">
-                    <x-lucide-landmark class="w-5 h-5" aria-hidden="true" />
+                    @if (! empty($pengaturan['logo_url']))
+                        <img src="{{ $pengaturan['logo_url'] }}" alt="" width="40" height="40" loading="lazy">
+                    @else
+                        <x-lucide-landmark class="w-5 h-5" aria-hidden="true" />
+                    @endif
                 </span>
                 <span class="min-w-0">
-                    <span class="app-brand__name">{{ config('app.name') }}</span>
-                    <span class="app-brand__org">UIN Sumatera Utara Medan</span>
+                    <span class="app-brand__name">{{ $pengaturan['nama_aplikasi'] ?? config('app.name') }}</span>
+                    <span class="app-brand__org">{{ $pengaturan['nama_instansi'] ?? 'UIN Sumatera Utara Medan' }}</span>
                 </span>
             </a>
             <button id="mobile-close" type="button" aria-label="Tutup menu" class="app-brand__close">

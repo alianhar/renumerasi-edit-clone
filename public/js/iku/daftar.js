@@ -68,6 +68,17 @@
       ]
     });
 
+    // Hasil pencarian umum dapat membuka halaman ini dengan ?cari=KODE-IKU.
+    var kataAwal = new URLSearchParams(window.location.search).get('cari');
+    if (kataAwal && kataAwal.trim() !== '') {
+      list.table.search(kataAwal.trim()).draw();
+      var kotakCariTabel = document.querySelector('#tabel-iku_filter input');
+      if (kotakCariTabel) {
+        kotakCariTabel.value = kataAwal.trim();
+        kotakCariTabel.focus();
+      }
+    }
+
     // Filter kolom (di sisi klien): 2 = Kelompok, 6 = Status (kolom status disembunyikan).
     function filterKolom(selectId, kolom) {
       $('#' + selectId).on('change', function () {

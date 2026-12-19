@@ -1,13 +1,21 @@
+@php
+    $appName = $pengaturan['nama_aplikasi'] ?? config('app.name');
+    $instansi = $pengaturan['nama_instansi'] ?? 'UIN Sumatera Utara Medan';
+    $deskripsi = $pengaturan['deskripsi_singkat'] ?? 'Sistem informasi kinerja dan remunerasi perguruan tinggi.';
+    $logoUrl = $pengaturan['logo_url'] ?? null;
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Masuk — {{ config('app.name') }}</title>
+    <title>Masuk — {{ $appName }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <script src="{{ asset_v('js/core/theme.js') }}"></script>
     @fonts
     <link rel="stylesheet" href="{{ asset_v('css/auth/style.css') }}">
+    <link rel="stylesheet" href="{{ asset_v('css/core/theme.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.28/dist/sweetalert2.all.min.js"
             integrity="sha384-dBkkHCj71/ardnpAAutGl7bDkHoiAWtqr0+/eMoN90imydFo7Nb/eNmD/X6GvBzL"
             crossorigin="anonymous" defer></script>
@@ -20,17 +28,21 @@
         <aside class="brand">
             <div class="brand__logo">
                 <div class="brand__mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                    @if ($logoUrl)
+                        <img src="{{ $logoUrl }}" alt="" width="24" height="24" loading="lazy">
+                    @else
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                    @endif
                 </div>
                 <div>
-                    <p class="brand__name">{{ config('app.name') }}</p>
-                    <p class="brand__org">Sistem Remunerasi UIN Sumatera Utara Medan</p>
+                    <p class="brand__name">{{ $appName }}</p>
+                    <p class="brand__org">Sistem Remunerasi {{ $instansi }}</p>
                 </div>
             </div>
 
             <div class="brand__body">
                 <h2 class="brand__headline">Dari target sampai realisasi, kinerja Anda tercatat di sini.</h2>
-                <p class="brand__lead">Susun SKP, laporkan realisasi, dan lihat hasil penilaian kinerja Anda dalam satu tempat.</p>
+                <p class="brand__lead">{{ $deskripsi ?: 'Susun SKP, laporkan realisasi, dan lihat hasil penilaian kinerja Anda dalam satu tempat.' }}</p>
             </div>
 
             <div class="brand__chart" aria-hidden="true">
@@ -56,7 +68,7 @@
         <main class="panel">
             <div class="panel__main">
                 <div class="login">
-                    <h1 class="login__title">Masuk ke {{ config('app.name') }}</h1>
+                    <h1 class="login__title">Masuk ke {{ $appName }}</h1>
                     <p class="login__hint">Gunakan username atau email akun Anda.</p>
 
                     {{-- Pesan dari server; ditampilkan lewat SweetAlert2 oleh auth.js --}}
@@ -129,7 +141,7 @@
                 </div>
             </div>
 
-            <p class="panel__footer">&copy; {{ date('Y') }} UIN Sumatera Utara Medan</p>
+            <p class="panel__footer">&copy; {{ date('Y') }} {{ $instansi }}</p>
         </main>
 
     </div>

@@ -1,9 +1,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>{{ $pageTitle ?? 'Dashboard' }} — {{ config('app.name') }}</title>
+<meta name="description" content="{{ $pengaturan['deskripsi_singkat'] ?? '' }}">
+<title>{{ $pageTitle ?? 'Dashboard' }} — {{ $pengaturan['nama_aplikasi'] ?? config('app.name') }}</title>
 <link rel="icon" href="{{ asset('favicon.ico') }}">
+<script src="{{ asset_v('js/core/theme.js') }}"></script>
 @fonts
 {{-- Tailwind (token & utilitas) di-build Vite. --}}
 @vite(['resources/css/app.css'])
@@ -16,7 +18,9 @@
 @stack('table_styles')
 
 {{-- CSS custom bersama (public/css/core). --}}
+<link rel="stylesheet" href="{{ asset_v('css/core/theme.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/core/modal.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/core/sweetalert.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/core/select.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/core/sidebar.css') }}">
+<link rel="stylesheet" href="{{ asset_v('css/core/header.css') }}">

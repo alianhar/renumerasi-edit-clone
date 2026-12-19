@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use App\Services\PengaturanService;
 use App\Services\TahunAnggaranAktif;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
@@ -13,10 +14,15 @@ use Illuminate\View\View;
  */
 class LayoutComposer
 {
-    public function __construct(private readonly TahunAnggaranAktif $tahunAktif) {}
+    public function __construct(
+        private readonly TahunAnggaranAktif $tahunAktif,
+        private readonly PengaturanService $pengaturan,
+    ) {}
 
     public function compose(View $view): void
     {
+        $view->with('pengaturan', $this->pengaturan->saatIni());
+
         if ($view->name() === 'layouts.sidebar') {
             $view->with('menu', $this->menu());
 

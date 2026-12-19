@@ -70,12 +70,4 @@ return [
             ['label' => 'Simulator Remunerasi', 'icon' => 'calculator', 'route' => 'remunerasi.simulator.index'],
         ],
     ],
-    [
-        'label' => 'Pengguna',
-        'ability' => 'admin',
-        'items' => [
-            ['label' => 'Pengguna', 'icon' => 'users', 'route' => 'pengguna.index'],
-            ['label' => 'Riwayat Aktivitas', 'icon' => 'history', 'route' => 'pengguna.aktivitas.index'],
-        ],
-    ],
 ];

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AuditLog;
+use App\Models\Iku;
 use App\Models\TahunAnggaran;
 use App\Models\User;
 use App\Services\TahunAnggaranAktif;
@@ -16,7 +17,7 @@ class LayoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_menu_shows_available_and_coming_soon_items_for_admin(): void
+    public function test_menu_shows_available_items_for_admin(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]);
 
@@ -24,8 +25,48 @@ class LayoutTest extends TestCase
             ->assertOk()
             ->assertSee(route('master.satuan.index'), false)
             ->assertSeeText('Satuan')
-            ->assertSeeText('Unit Kerja')
-            ->assertSeeText('Segera hadir');
+            ->assertSeeText('Unit Kerja');
+    }
+
+    public function test_header_has_profile_menu_search_and_utility_features(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]);
+
+        $this->actingAs($admin)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('data-search', false)
+            ->assertSee('data-profile-toggle', false)
+            ->assertSeeText('Panel Shortcut')
+            ->assertSeeText('Layar Penuh')
+            ->assertSeeText('Mode Gelap')
+            ->assertSeeText('Pengaturan')
+            ->assertDontSee('label-tahun', false);
+    }
+
+    public function test_general_search_returns_matching_menu_and_iku(): void
+    {
+        $tahun = TahunAnggaran::factory()->create(['tahun' => 2026, 'aktif' => true]);
+        Iku::factory()->create([
+            'tahun_anggaran_id' => $tahun->id,
+            'kode_iku' => 'IKU.CARI.01',
+            'indikator_sasaran_program' => 'Indikator pencarian khusus',
+        ]);
+        $admin = User::factory()->create(['role' => User::ROLE_SUPER_ADMIN]);
+
+        $this->getJson(route('pencarian.index', ['q' => 'Satuan']))->assertUnauthorized();
+
+        $this->actingAs($admin)->getJson(route('pencarian.index', ['q' => 'Satuan']))
+            ->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonFragment(['jenis' => 'Menu', 'judul' => 'Satuan']);
+
+        $cariIku = $this->actingAs($admin)->getJson(route('pencarian.index', ['q' => 'IKU.CARI']))
+            ->assertOk()
+            ->assertJsonFragment(['jenis' => 'IKU', 'judul' => 'IKU.CARI.01']);
+        $this->assertNotContains('Pengaturan Umum', collect($cariIku->json('data'))->pluck('judul')->all());
+
+        $this->actingAs($admin)->getJson(route('pencarian.index', ['q' => 'a']))
+            ->assertOk()->assertJsonCount(0, 'data');
     }
 
     public function test_pegawai_does_not_see_admin_menu(): void
@@ -55,6 +96,8 @@ class LayoutTest extends TestCase
         ] as $rute) {
             $this->assertContains($rute, $ruteMaster);
         }
+
+        $this->assertNull($menu->firstWhere('label', 'Pengguna'), 'Grup Pengguna dipindah ke menu profil di header');
     }
 
     public function test_app_name_comes_from_config(): void
