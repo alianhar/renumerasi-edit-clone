@@ -47,6 +47,23 @@
     </div>
 
     <div class="app-header__right">
+        <div class="app-tools" role="group" aria-label="Alat tampilan">
+            <button type="button" class="app-tool-btn" data-theme-toggle aria-label="Aktifkan mode gelap">
+                <x-lucide-moon class="app-theme-icon app-theme-icon--moon" aria-hidden="true" />
+                <x-lucide-sun class="app-theme-icon app-theme-icon--sun" aria-hidden="true" />
+                <span data-theme-label>Mode Gelap</span>
+            </button>
+            <button type="button" class="app-tool-btn" data-shortcut-open aria-label="Buka panel shortcut">
+                <x-lucide-keyboard class="w-5 h-5" aria-hidden="true" />
+                <span>Shortcut</span>
+            </button>
+            <button type="button" class="app-tool-btn" data-fullscreen-toggle aria-pressed="false"
+                aria-label="Aktifkan layar penuh">
+                <x-lucide-maximize class="w-5 h-5" aria-hidden="true" />
+                <span data-fullscreen-label>Layar Penuh</span>
+            </button>
+        </div>
+
         <div class="app-profile" data-profile>
             <button type="button" class="app-profile__trigger" data-profile-toggle
                 aria-haspopup="menu" aria-expanded="false" aria-controls="menu-profil"
@@ -56,6 +73,7 @@
                     <span class="app-profile__name">{{ $authName }}</span>
                     <span class="app-profile__role">{{ $authUser?->isSuperAdmin() ? 'Administrator' : 'Pegawai' }}</span>
                 </span>
+                <span class="app-profile__short">Profil</span>
                 <x-lucide-chevron-down class="app-profile__chevron" aria-hidden="true" />
             </button>
 
@@ -79,23 +97,6 @@
                             <span>Pengaturan</span>
                         </a>
                     @endcan
-
-                    <button type="button" class="app-profile__item" data-theme-toggle role="menuitemcheckbox" aria-checked="false">
-                        <x-lucide-moon class="app-theme-icon app-theme-icon--moon" aria-hidden="true" />
-                        <x-lucide-sun class="app-theme-icon app-theme-icon--sun" aria-hidden="true" />
-                        <span data-theme-label>Mode Gelap</span>
-                        <span class="app-switch" aria-hidden="true"><span class="app-switch__dot"></span></span>
-                    </button>
-
-                    <button type="button" class="app-profile__item" data-shortcut-open role="menuitem">
-                        <x-lucide-keyboard class="w-5 h-5" aria-hidden="true" />
-                        <span>Panel Shortcut</span>
-                    </button>
-
-                    <button type="button" class="app-profile__item" data-fullscreen-toggle role="menuitem" aria-pressed="false">
-                        <x-lucide-maximize class="w-5 h-5" aria-hidden="true" />
-                        <span data-fullscreen-label>Layar Penuh</span>
-                    </button>
 
                     <form method="POST" action="{{ route('logout') }}" class="app-profile__form" role="none">
                         @csrf

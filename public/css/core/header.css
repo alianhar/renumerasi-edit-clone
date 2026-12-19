@@ -37,9 +37,74 @@
 
 .app-header__right {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.625rem;
     margin-left: auto;
+    flex-shrink: 1;
+    max-width: 100%;
+}
+
+@media (max-width: 639px) {
+    .app-header__right {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-start;
+    }
+
+    .app-tools {
+        width: 100%;
+    }
+}
+
+/* Tombol alat tampilan langsung di header */
+.app-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.app-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0 0.625rem;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    font-family: var(--font-label);
+    font-size: var(--text-label-md);
+    line-height: 1.25;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.app-tool-btn:hover {
+    border-color: var(--color-secondary);
+    background-color: var(--color-secondary-container);
+    color: var(--color-primary);
+}
+
+.app-tool-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.app-tool-btn[aria-pressed='true'] {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.app-tool-btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
     flex-shrink: 0;
 }
 
@@ -336,6 +401,25 @@
     font-size: var(--text-label-md);
 }
 
+.app-profile__short {
+    display: none;
+    color: var(--color-on-surface);
+    font-family: var(--font-label);
+    font-size: var(--text-label-md);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 1399px) {
+    .app-profile__identity {
+        display: none;
+    }
+
+    .app-profile__short {
+        display: inline;
+    }
+}
+
 .app-profile__chevron {
     width: 1rem;
     height: 1rem;
@@ -348,11 +432,7 @@
     transform: rotate(180deg);
 }
 
-@media (max-width: 639px) {
-    .app-profile__identity {
-        display: none;
-    }
-}
+
 
 .app-profile__panel {
     position: absolute;
@@ -555,10 +635,9 @@ html.dark .app-theme-icon--sun {
 
 @media (prefers-reduced-motion: reduce) {
     .app-year__btn,
+    .app-tool-btn,
     .app-profile__trigger,
-    .app-profile__chevron,
-    .app-switch,
-    .app-switch__dot {
+    .app-profile__chevron {
         transition: none;
     }
 }

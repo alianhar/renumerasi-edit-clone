@@ -80,7 +80,7 @@
       }
       var gelap = App.theme.isDark();
       if (themeButton) {
-        themeButton.setAttribute('aria-checked', gelap ? 'true' : 'false');
+        themeButton.setAttribute('aria-label', gelap ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
       }
       if (themeLabel) {
         themeLabel.textContent = gelap ? 'Mode Terang' : 'Mode Gelap';
@@ -103,7 +103,7 @@
       if (modalShortcut && App.modal) {
         App.modal.open(modalShortcut, {
           title: 'Panel Shortcut',
-          trigger: toggleProfile || this
+          trigger: this
         });
       }
     });
@@ -115,10 +115,11 @@
     function perbaruiLayarPenuh() {
       var penuh = Boolean(document.fullscreenElement);
       if (fullscreenLabel) {
-        fullscreenLabel.textContent = penuh ? 'Keluar dari Layar Penuh' : 'Layar Penuh';
+        fullscreenLabel.textContent = penuh ? 'Keluar Layar Penuh' : 'Layar Penuh';
       }
       if (fullscreenButton) {
         fullscreenButton.setAttribute('aria-pressed', penuh ? 'true' : 'false');
+        fullscreenButton.setAttribute('aria-label', penuh ? 'Keluar dari layar penuh' : 'Aktifkan layar penuh');
       }
     }
 
@@ -316,7 +317,7 @@
           closeProfile();
           App.modal.open(modalShortcut, {
             title: 'Panel Shortcut',
-            trigger: toggleProfile || null
+            trigger: document.querySelector('[data-shortcut-open]') || toggleProfile || null
           });
         }
       }
