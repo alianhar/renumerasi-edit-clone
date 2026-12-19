@@ -99,30 +99,69 @@ div.dt-container .dt-empty {
 /* Tombol aksi baris (lihat resources/js/core/datatable.js) */
 .ds-row-actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
     gap: 0.5rem;
 }
 
 .ds-row-action {
+    --action-bg: var(--color-surface-container-lowest);
+    --action-fg: var(--color-on-surface);
+    --action-border: var(--color-outline-variant);
     display: inline-flex;
     align-items: center;
+    flex: 0 0 auto;
     gap: 0.375rem;
     min-height: 2.75rem;
     padding: 0.375rem 0.75rem;
-    border: 1px solid var(--color-outline-variant);
+    border: 1px solid var(--action-border);
     border-radius: var(--radius-md);
-    background-color: #ffffff;
-    color: var(--color-on-surface);
+    background-color: var(--action-bg);
+    color: var(--action-fg);
     font-size: var(--text-label-md);
     font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .ds-row-action:hover {
-    background-color: #f8fafc;
+    box-shadow: 0 2px 8px rgb(15 23 42 / 0.14);
 }
 
+.ds-row-action:active {
+    box-shadow: none;
+}
+
+.ds-row-action--view {
+    --action-bg: var(--color-secondary-container);
+    --action-fg: var(--color-on-secondary-container);
+    --action-border: var(--color-secondary);
+}
+
+.ds-row-action--edit {
+    --action-bg: var(--color-primary-container);
+    --action-fg: var(--color-on-primary-container);
+    --action-border: var(--color-primary);
+}
+
+.ds-row-action--realisasi {
+    --action-bg: var(--color-success-container);
+    --action-fg: var(--color-on-success-container);
+    --action-border: var(--color-success);
+}
+
+.ds-row-action--simulasi {
+    --action-bg: var(--color-warning-container);
+    --action-fg: var(--color-on-warning-container);
+    --action-border: var(--color-warning);
+}
+
+.ds-row-action--delete,
 .ds-row-action--danger {
-    color: var(--color-error);
+    --action-bg: var(--color-error-container);
+    --action-fg: var(--color-on-error-container);
+    --action-border: var(--color-error);
 }
 
 .ds-row-action svg {
