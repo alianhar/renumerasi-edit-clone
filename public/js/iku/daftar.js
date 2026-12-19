@@ -83,12 +83,14 @@
     var btnHapusDetail = modalDetail.querySelector('[data-detail-delete]');
     var detailTrigger = null;
 
-    function daftar(items) {
+    function daftarBadge(items) {
       if (!items || !items.length) {
         return '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
       }
-      return '<ul class="list-disc pl-5 flex flex-col gap-1 font-body text-body-md text-on-surface">' +
-        items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
+      return '<div class="flex flex-wrap items-center gap-2">' +
+        items.map(function (item) {
+          return '<span class="ds-badge ds-badge-neutral">' + esc(item) + '</span>';
+        }).join('') + '</div>';
     }
 
     function blokTeks(teks) {
@@ -171,16 +173,16 @@
         '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-3">' +
           '<div class="flex flex-col gap-1">' +
             '<span class="font-label text-label-md text-on-surface-variant">Sumber data</span>' +
-            daftar(d.sumber_sistem) +
+            daftarBadge(d.sumber_sistem) +
           '</div>' +
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
             '<div class="flex flex-col gap-1">' +
               '<span class="font-label text-label-md text-on-surface-variant">Unit verifikator</span>' +
-              daftar(d.verifikator) +
+              daftarBadge(d.verifikator) +
             '</div>' +
             '<div class="flex flex-col gap-1">' +
               '<span class="font-label text-label-md text-on-surface-variant">Dokumen bukti</span>' +
-              daftar(d.dokumen_bukti) +
+              daftarBadge(d.dokumen_bukti) +
             '</div>' +
           '</div>' +
         '</div>' +
