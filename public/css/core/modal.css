@@ -96,3 +96,45 @@
 body.ds-modal-open {
     overflow: hidden;
 }
+
+/* Modal samping dari kanan (mis. Detail IKU): penuh di mobile, panel dari tepi kanan di >= sm. */
+.ds-modal--right {
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 0;
+    overflow: hidden;
+}
+
+.ds-modal--right .ds-modal__dialog {
+    width: min(44rem, 100vw);
+    max-width: min(44rem, 100vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    box-shadow: -16px 0 40px rgb(15 23 42 / 0.22);
+    animation: ds-modal-slide-in-right 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (min-width: 640px) {
+    .ds-modal--right .ds-modal__dialog {
+        width: min(44rem, calc(100vw - 2rem));
+        max-width: min(44rem, calc(100vw - 2rem));
+        border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+    }
+}
+
+@keyframes ds-modal-slide-in-right {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ds-modal--right .ds-modal__dialog {
+        animation: none;
+    }
+}

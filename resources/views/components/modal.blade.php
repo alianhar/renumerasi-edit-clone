@@ -3,6 +3,8 @@
     'title' => '',
     // sm (<=3 field), md (4-6), lg (7-10), xl (detail/tabel kecil). DESIGN.md §3.2
     'size' => 'md',
+    // center = modal biasa; right = panel samping dari kanan (khusus detail/lihat).
+    'placement' => 'center',
 ])
 
 {{--
@@ -11,7 +13,7 @@
     (lihat resources/views/master/satuan/partials/modal-form.blade.php).
     Tombol apa pun dengan [data-modal-close] menutup modal (dengan konfirmasi bila form sudah diubah).
 --}}
-<div id="{{ $id }}" class="ds-modal" hidden data-modal>
+<div id="{{ $id }}" class="ds-modal{{ $placement === 'right' ? ' ds-modal--right' : '' }}" hidden data-modal>
     <div class="ds-modal__dialog ds-modal__dialog--{{ $size }}" role="dialog" aria-modal="true"
         aria-labelledby="{{ $id }}-title" tabindex="-1">
         <div class="ds-modal__header">

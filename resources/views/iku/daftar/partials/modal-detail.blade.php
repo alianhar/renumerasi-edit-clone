@@ -1,5 +1,5 @@
 {{-- Detail IKU (read-only). Isi dibangun public/js/iku/daftar.js dari JSON `iku.daftar.show`. --}}
-<x-modal id="modal-detail" title="Detail IKU" size="xl">
+<x-modal id="modal-detail" title="Detail IKU" size="xl" placement="right">
     <div class="ds-modal__body flex flex-col gap-6" data-detail-body>
         <p class="font-body text-body-md text-on-surface-variant">Memuat detail…</p>
     </div>

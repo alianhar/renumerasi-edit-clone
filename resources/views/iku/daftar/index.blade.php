@@ -90,6 +90,10 @@
     @endunless
 @endpush
 
+@section('style')
+    <link rel="stylesheet" href="{{ asset_v('css/iku/daftar.css') }}">
+@endsection
+
 @section('script')
     <script src="{{ asset_v('js/iku/daftar.js') }}"></script>
 @endsection

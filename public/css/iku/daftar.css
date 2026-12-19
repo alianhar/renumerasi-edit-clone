@@ -1,0 +1,4 @@
+/* Baris daftar IKU dapat diklik untuk membuka detail dari samping. */
+[data-iku-page] #tabel-iku tbody tr {
+    cursor: pointer;
+}

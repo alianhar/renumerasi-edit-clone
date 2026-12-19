@@ -155,11 +155,10 @@
       return html;
     }
 
-    $(root).on('click', '[data-action="view"]', function () {
-      var id = this.dataset.id;
+    function bukaDetail(id, trigger) {
       bodyDetail.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Memuat detail…</p>';
       linkUbah.hidden = true;
-      App.modal.open(modalDetail, { title: 'Detail IKU', trigger: this });
+      App.modal.open(modalDetail, { title: 'Detail IKU', trigger: trigger });
 
       $.ajax({ url: fill(urls.urlShow, id), method: 'GET', dataType: 'json', globalError: false })
         .done(function (response) {
@@ -175,6 +174,23 @@
           bodyDetail.innerHTML = '<p class="px-4 py-3 rounded-md bg-error-container text-on-error-container font-body text-body-md" role="alert">' +
             esc(App.ajax.messageFrom(xhr, 'Detail IKU gagal dimuat.')) + '</p>';
         });
+    }
+
+    $(root).on('click', '[data-action="view"]', function () {
+      bukaDetail(this.dataset.id, this);
+    });
+
+    // Klik baris membuka detail dari samping; tombol/tautan di dalam baris tetap menjalankan aksinya.
+    $(root).on('click', '#tabel-iku tbody tr', function (event) {
+      if (event.target.closest('a, button, input, select, textarea, td.dtr-control, .ds-row-actions, [data-action]')) {
+        return;
+      }
+      var row = list.table.row(this).data();
+      if (!row || !row.id) {
+        return;
+      }
+      this.setAttribute('tabindex', '-1');
+      bukaDetail(row.id, this);
     });
 
     // ---------- Realisasi & simulasi ----------
