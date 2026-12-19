@@ -112,7 +112,12 @@ body.ds-modal-open {
     position: fixed;
     inset: 0;
     background-color: rgb(15 23 42 / 0.5);
-    animation: ds-modal-backdrop-in 240ms ease-out both;
+    opacity: 0;
+    transition: opacity 240ms ease-out;
+}
+
+.ds-modal--right.ds-modal--open::before {
+    opacity: 1;
 }
 
 .ds-modal--right .ds-modal__dialog {
@@ -128,8 +133,12 @@ body.ds-modal-open {
     border-radius: 0;
     box-shadow: -16px 0 40px rgb(15 23 42 / 0.22);
     transform: translate3d(100%, 0, 0);
-    animation: ds-modal-slide-in-right 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
+}
+
+.ds-modal--right.ds-modal--open .ds-modal__dialog {
+    transform: translate3d(0, 0, 0);
 }
 
 @media (min-width: 640px) {
@@ -160,33 +169,9 @@ body.ds-modal-open {
     }
 }
 
-@keyframes ds-modal-slide-in-right {
-    from {
-        transform: translate3d(100%, 0, 0);
-    }
-
-    to {
-        transform: translate3d(0, 0, 0);
-    }
-}
-
-@keyframes ds-modal-backdrop-in {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .ds-modal--right::before {
-        animation: none;
-    }
-
+    .ds-modal--right::before,
     .ds-modal--right .ds-modal__dialog {
-        animation: none;
-        transform: none;
+        transition: none;
     }
 }

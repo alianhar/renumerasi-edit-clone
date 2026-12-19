@@ -36,17 +36,47 @@
       modal.querySelector('[data-modal-title]').textContent = options.title;
     }
 
-    state.set(modal, { dirty: false, trigger: options.trigger || document.activeElement });
-    stack.push(modal);
+    var previous = state.get(modal);
+    if (previous && previous.closing) {
+      if (previous.closeTimer) {
+        window.clearTimeout(previous.closeTimer);
+      }
+      var previousDialog = modal.querySelector('.ds-modal__dialog');
+      if (previous.onTransitionEnd && previousDialog) {
+        previousDialog.removeEventListener('transitionend', previous.onTransitionEnd);
+      }
+      if (previous.resolveClose) {
+        previous.resolveClose(false);
+      }
+      previous.closing = false;
+    }
+
+    state.set(modal, {
+      dirty: false,
+      trigger: options.trigger || document.activeElement,
+      closing: false,
+      closePromise: null,
+      closeTimer: null,
+      onTransitionEnd: null,
+      resolveClose: null
+    });
+    if (stack.indexOf(modal) === -1) {
+      stack.push(modal);
+    }
     modal.hidden = false;
     modal.scrollLeft = 0;
     modal.scrollTop = 0;
+    modal.classList.remove('ds-modal--open');
     document.body.classList.add('ds-modal-open');
 
     // Nilai yang diubah terprogram sebelum modal dibuka (mis. pilihan otomatis) ikut tampil.
     if (window.App && App.select) {
       App.select.sync(modal);
     }
+
+    // Hitung dulu kondisi tertutup, lalu buka lewat kelas agar transisi selalu berjalan dari kanan.
+    void modal.offsetWidth;
+    modal.classList.add('ds-modal--open');
 
     var target = modal.querySelector('[autofocus]') || focusables(modal).filter(function (el) {
       return !el.matches('[data-modal-close]');
@@ -58,27 +88,89 @@
   /** Tutup modal. options.force = true melewati konfirmasi. Promise<boolean>: true bila tertutup. */
   function close(modal, options) {
     var s = state.get(modal);
+    if (!s || modal.hidden) {
+      return Promise.resolve(true);
+    }
+    if (s.closing && s.closePromise) {
+      return s.closePromise;
+    }
     var force = options && options.force;
-    var ask = !force && s && s.dirty ? App.notify.confirmDiscard() : Promise.resolve(true);
+    var ask = !force && s.dirty ? App.notify.confirmDiscard() : Promise.resolve(true);
 
     return ask.then(function (ok) {
       if (!ok) {
         return false;
       }
+      if (modal.hidden) {
+        return true;
+      }
+      if (s.closing && s.closePromise) {
+        return s.closePromise;
+      }
+
+      s.closing = true;
       if (window.App && App.select) {
         App.select.close(modal);
       }
-      modal.hidden = true;
-      stack = stack.filter(function (m) {
-        return m !== modal;
+      modal.classList.remove('ds-modal--open');
+
+      var dialog = modal.querySelector('.ds-modal__dialog');
+      var duration = 0;
+      if (dialog) {
+        var parsed = parseFloat(window.getComputedStyle(dialog).transitionDuration);
+        if (!isNaN(parsed)) {
+          duration = parsed * 1000;
+        }
+      }
+
+      s.closePromise = new Promise(function (resolve) {
+        s.resolveClose = resolve;
+        var finished = false;
+
+        function finish() {
+          if (finished) {
+            return;
+          }
+          finished = true;
+          if (s.closeTimer) {
+            window.clearTimeout(s.closeTimer);
+            s.closeTimer = null;
+          }
+          if (s.onTransitionEnd && dialog) {
+            dialog.removeEventListener('transitionend', s.onTransitionEnd);
+            s.onTransitionEnd = null;
+          }
+          modal.hidden = true;
+          stack = stack.filter(function (m) {
+            return m !== modal;
+          });
+          if (stack.length === 0) {
+            document.body.classList.remove('ds-modal-open');
+          }
+          if (s.trigger && s.trigger.focus) {
+            s.trigger.focus();
+          }
+          s.closing = false;
+          s.closePromise = null;
+          s.resolveClose = null;
+          resolve(true);
+        }
+
+        if (!dialog || duration < 1) {
+          finish();
+          return;
+        }
+
+        s.onTransitionEnd = function (event) {
+          if (event.target === dialog && event.propertyName === 'transform') {
+            finish();
+          }
+        };
+        dialog.addEventListener('transitionend', s.onTransitionEnd);
+        s.closeTimer = window.setTimeout(finish, duration + 100);
       });
-      if (stack.length === 0) {
-        document.body.classList.remove('ds-modal-open');
-      }
-      if (s && s.trigger && s.trigger.focus) {
-        s.trigger.focus();
-      }
-      return true;
+
+      return s.closePromise;
     });
   }
 
