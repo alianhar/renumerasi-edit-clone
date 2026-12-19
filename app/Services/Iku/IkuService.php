@@ -32,6 +32,11 @@ class IkuService
     /** Batas keras baris untuk DataTables client-side (ENGINEERING.md §5). */
     public const BATAS_BARIS = 2000;
 
+    /** Tahun baseline Renstra; trajektori tahunan ditampilkan untuk tahun setelahnya (2026–2029). */
+    private const TAHUN_BASELINE = 2025;
+
+    private const TAHUN_AWAL_TRAJEKTORI = 2026;
+
     /** Kolom IKU yang boleh diisi dari form (kelompok_indikator_id diturunkan otomatis dari sasaran). */
     private const ATRIBUT = [
         'kode_iku', 'sasaran_indikator_id', 'satuan_id',
@@ -116,6 +121,26 @@ class IkuService
             $pic[$jabatan->pivot->level_pic->value][] = $jabatan->nama_jabatan;
         }
 
+        // Satu query untuk trajektori semua tahun dengan kode IKU yang sama (hindari N+1).
+        $barisTahun = Iku::query()
+            ->join('tahun_anggaran', 'tahun_anggaran.id', '=', 'iku.tahun_anggaran_id')
+            ->where('iku.kode_iku', $iku->kode_iku)
+            ->whereNull('tahun_anggaran.deleted_at')
+            ->orderBy('tahun_anggaran.tahun')
+            ->get(['tahun_anggaran.tahun', 'iku.target', 'iku.realisasi']);
+
+        $baseline = $barisTahun->firstWhere('tahun', self::TAHUN_BASELINE);
+        $trajectory = $barisTahun
+            ->filter(fn ($baris) => (int) $baris->tahun >= self::TAHUN_AWAL_TRAJEKTORI)
+            ->map(fn ($baris) => [
+                'tahun' => (int) $baris->tahun,
+                'target' => $baris->target,
+                'realisasi' => $baris->realisasi,
+                'aktif' => (int) $baris->tahun === (int) $iku->tahunAnggaran?->tahun,
+            ])
+            ->values()
+            ->all();
+
         return [
             'id' => $iku->id,
             'kode_iku' => $iku->kode_iku,
@@ -139,7 +164,11 @@ class IkuService
             'catatan_rumus' => $this->capaian->catatanRumus($iku->formula_perhitungan),
             'deskripsi_pembilang' => $iku->deskripsi_pembilang,
             'deskripsi_penyebut' => $iku->deskripsi_penyebut,
+            'catatan_verifikasi' => $iku->catatan_verifikasi,
             'catatan' => $iku->catatan,
+            'trajectory' => $trajectory,
+            'tahun_baseline' => self::TAHUN_BASELINE,
+            'baseline' => $baseline ? ($baseline->realisasi ?? $baseline->target) : null,
             'pic' => $pic,
             'sumber_sistem' => $iku->sumberSistem->pluck('nama')->sort()->values()->all(),
             'verifikator' => $iku->verifikator->pluck('nama_unit')->sort()->values()->all(),

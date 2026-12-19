@@ -64,168 +64,199 @@
       });
     }
 
-    // ---------- Render detail (tanpa tombol aksi) ----------
-    function daftar(items) {
-      if (!items || !items.length) {
-        return '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
-      }
-      return '<ul class="list-disc pl-5 flex flex-col gap-1 font-body text-body-md text-on-surface">' +
-        items.map(function (item) {
-          return '<li>' + esc(item) + '</li>';
-        }).join('') + '</ul>';
-    }
-
+    // ---------- Render detail (desain kartu spesifikasi + trajektori + kalkulator) ----------
     function blokTeks(teks) {
       return teks
         ? '<p class="font-body text-body-md text-on-surface whitespace-pre-line">' + esc(teks) + '</p>'
         : '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
     }
 
-    // Formula sudah dibersihkan di server (Service IKU) sebelum dikirim ke halaman.
-    function blokFormula(html) {
-      return html
-        ? '<div class="ds-formula-html font-body text-body-md text-on-surface">' + html + '</div>'
-        : '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
-    }
-
     function badgeKelompok(nama) {
-      return '<span class="ds-badge ds-badge-primary ds-badge-kelompok">' + esc(nama || '-') + '</span>';
+      return '<span class="ds-badge ds-badge-success ds-badge-kelompok">' + esc(nama || '-') + '</span>';
     }
 
-    function badgeInfo(label, nilai) {
-      return '<span class="ds-badge ds-badge-neutral">' + esc(label) + ': ' + esc(nilai || '-') + '</span>';
-    }
-
-    function daftarPic(pic) {
+    function namaPic(pic) {
       pic = pic || {};
-      var tingkat = [[1, 'PIC 1'], [2, 'PIC 2'], [3, 'PIC 3']];
-      var adaIsi = false;
-      var baris = tingkat.map(function (item) {
-        var nama = Array.isArray(pic[item[0]]) ? pic[item[0]] : [];
-        if (nama.length) {
-          adaIsi = true;
-        }
-        return '<p class="font-body text-body-md text-on-surface">' +
-          '<span class="font-label text-label-md text-on-surface-variant">' + item[1] + ': </span>' +
-          (nama.length ? nama.map(esc).join(', ') : '<span class="text-on-surface-variant">Belum diisi</span>') +
-          '</p>';
-      }).join('');
-      if (!adaIsi) {
-        return '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
-      }
-      return '<div class="flex flex-col gap-1">' + baris + '</div>';
+      var nama = [];
+      [1, 2, 3].forEach(function (level) {
+        (Array.isArray(pic[level]) ? pic[level] : []).forEach(function (item) {
+          if (nama.indexOf(item) === -1) {
+            nama.push(item);
+          }
+        });
+      });
+      return nama;
     }
 
     function renderDetail(d) {
-      var html = '';
+      var pic = namaPic(d.pic);
+      var catatanVerifikasi = d.catatan_verifikasi || d.catatan;
 
-      html += '<div class="flex flex-col gap-2">' +
-        '<span class="font-mono text-mono-md text-primary font-semibold">' + esc(d.kode_iku) + '</span>' +
-        '<h2 class="font-headline text-headline-md text-on-surface">' + esc(d.indikator) + '</h2>' +
-        '</div>';
-
-      html += '<div class="flex flex-wrap items-center gap-2">' +
-        badgeKelompok(d.kelompok) +
-        badgeInfo('Satuan', d.satuan) +
-        badgeInfo('Periode', d.periode_label) +
-        '</div>';
-
-      html += '<section class="p-4 rounded-lg border border-outline-variant bg-surface-container-low flex flex-col gap-2">' +
-        '<h3 class="font-title text-title-lg text-on-surface">SASARAN / INDIKATOR INDUK KONKIN</h3>' +
-        blokTeks(d.sasaran) +
-        '</section>';
-
-      html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
-        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
-          '<h3 class="font-title text-title-lg text-on-surface">Target Akhir</h3>' +
-          '<p class="font-body text-body-md text-on-surface-variant">Belum diisi</p>' +
+      return '<section class="ds-card p-5 sm:p-6 flex flex-col gap-4">' +
+        '<div class="flex flex-wrap items-center gap-2 sm:gap-3">' +
+          '<span class="font-mono text-mono-md text-primary font-bold">' + esc(d.kode_iku) + '</span>' +
+          badgeKelompok(d.kelompok) +
+          '<span class="tf-chip">Satuan: ' + esc(d.satuan || '-') + '</span>' +
         '</div>' +
-        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
-          '<h3 class="font-title text-title-lg text-on-surface">PIC</h3>' +
-          daftarPic(d.pic) +
+        '<div class="flex flex-col gap-1">' +
+          '<h2 class="font-headline text-headline-md text-on-surface">' + esc(d.indikator) + '</h2>' +
+          '<p class="font-body text-body-md text-on-surface-variant">' +
+            'Sasaran KONKIN: ' + esc(d.sasaran || '-') + ' &middot; PIC: ' + esc(pic.length ? pic.join(' / ') : 'Belum diisi') +
+          '</p>' +
         '</div>' +
-        '</div>';
-
-      html += '<section class="flex flex-col gap-3">' +
-        '<h3 class="font-title text-title-lg text-on-surface">FORMULA & SUMBER DATA</h3>' +
-        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
-          '<span class="font-label text-label-md text-on-surface-variant">Formula perhitungan</span>' +
-          blokFormula(d.formula_perhitungan) +
+        '<div class="tf-formula-box">' +
+          '<h3 class="font-title text-title-md font-bold uppercase tracking-wide text-on-surface">RUMUS / FORMULA PERHITUNGAN BAKU</h3>' +
+          '<div class="tf-formula-content ds-formula-html">' + (d.formula_perhitungan || 'Belum diisi.') + '</div>' +
           (d.catatan_rumus
             ? '<p class="px-4 py-3 rounded-md bg-warning-container text-on-warning-container font-body text-body-md">' + esc(d.catatan_rumus) + '</p>'
             : '') +
-        '</div>' +
-        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-3">' +
-          '<div class="flex flex-col gap-1">' +
-            '<span class="font-label text-label-md text-on-surface-variant">Sumber data</span>' +
-            daftar(d.sumber_sistem) +
-          '</div>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          '<div class="tf-formula-columns">' +
             '<div class="flex flex-col gap-1">' +
-              '<span class="font-label text-label-md text-on-surface-variant">Unit verifikator</span>' +
-              daftar(d.verifikator) +
+              '<span class="font-label text-label-md font-bold uppercase tracking-wide text-on-surface-variant">PEMBILANG (NUMERATOR)</span>' +
+              blokTeks(d.deskripsi_pembilang) +
             '</div>' +
             '<div class="flex flex-col gap-1">' +
-              '<span class="font-label text-label-md text-on-surface-variant">Dokumen bukti</span>' +
-              daftar(d.dokumen_bukti) +
+              '<span class="font-label text-label-md font-bold uppercase tracking-wide text-on-surface-variant">PENYEBUT (DENOMINATOR)</span>' +
+              blokTeks(d.deskripsi_penyebut) +
             '</div>' +
           '</div>' +
+          '<div class="pt-3 border-t border-outline-variant">' +
+            '<p class="font-body text-body-md text-on-surface-variant">' +
+              '<span class="font-label text-label-md font-semibold text-on-surface">Catatan Verifikasi:</span> ' +
+              esc(catatanVerifikasi || 'Belum diisi.') +
+            '</p>' +
+          '</div>' +
         '</div>' +
-        '</section>';
+      '</section>';
+    }
 
-      return html;
+    function lebarBar(nilai, maks) {
+      if (nilai === null || nilai === undefined || nilai === '' || !maks || maks <= 0) {
+        return 0;
+      }
+      var angka = Number(nilai);
+      if (isNaN(angka) || angka <= 0) {
+        return 0;
+      }
+      return Math.max(0, Math.min(100, Math.round(angka / maks * 100)));
+    }
+
+    function renderTrajectory(d) {
+      var daftar = Array.isArray(d.trajectory) ? d.trajectory : [];
+      var tahunList = daftar.map(function (item) {
+        return Number(item.tahun);
+      }).filter(function (tahun) {
+        return !isNaN(tahun);
+      });
+      var awal = tahunList.length ? Math.min.apply(null, tahunList) : 2026;
+      var akhir = tahunList.length ? Math.max.apply(null, tahunList) : 2029;
+      var baselineTahun = d.tahun_baseline || (awal - 1);
+      var maks = 0;
+
+      daftar.forEach(function (item) {
+        [item.target, item.realisasi].forEach(function (nilai) {
+          var angka = Number(nilai);
+          if (nilai !== null && nilai !== undefined && nilai !== '' && !isNaN(angka) && angka > maks) {
+            maks = angka;
+          }
+        });
+      });
+
+      var cards = daftar.map(function (item) {
+        var aktif = !!item.aktif;
+        var targetTeks = App.format.nilai(item.target, d.satuan);
+        var realisasiTeks = App.format.nilai(item.realisasi, d.satuan);
+
+        return '<article class="tf-year-card' + (aktif ? ' tf-year-card--active' : '') + '">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<h4 class="font-title text-title-md text-on-surface">Tahun ' + esc(item.tahun) + '</h4>' +
+            (aktif ? '<span class="ds-badge ds-badge-success">AKTIF</span>' : '') +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-3">' +
+            '<div class="flex flex-col gap-0.5">' +
+              '<span class="font-label text-label-md text-on-surface-variant">Target</span>' +
+              '<span class="font-title text-title-lg font-bold text-on-surface tabular-nums" data-trajectory-target>' + esc(targetTeks) + '</span>' +
+            '</div>' +
+            '<div class="flex flex-col gap-0.5">' +
+              '<span class="font-label text-label-md text-on-surface-variant">Realisasi</span>' +
+              '<span class="font-title text-title-lg font-bold text-on-surface tabular-nums" data-trajectory-realization>' + esc(realisasiTeks) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex flex-col gap-1.5" aria-hidden="true">' +
+            '<div class="tf-progress"><div class="tf-progress__bar" style="width:' + lebarBar(item.target, maks) + '%"></div></div>' +
+            '<div class="tf-progress"><div class="tf-progress__bar tf-progress__bar--real" style="width:' + lebarBar(item.realisasi, maks) + '%"></div></div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      if (!cards) {
+        cards = '<p class="font-body text-body-md text-on-surface-variant">Belum ada data target tahunan untuk IKU ini.</p>';
+      }
+
+      return '<section class="ds-card p-5 sm:p-6 flex flex-col gap-4">' +
+        '<div class="flex flex-wrap items-baseline justify-between gap-2">' +
+          '<h3 class="font-title text-title-lg text-on-surface">Trayektori Baseline &amp; Target Renstra (' + esc(baselineTahun + '–' + akhir) + ')</h3>' +
+          '<p class="font-mono text-mono-md text-on-surface"><span class="text-on-surface-variant">Baseline ' + esc(baselineTahun) + ':</span> <strong>' + esc(App.format.nilai(d.baseline, d.satuan)) + '</strong></p>' +
+        '</div>' +
+        '<div class="tf-years">' + cards + '</div>' +
+      '</section>';
     }
 
     function renderKalkulator(d) {
       var targetSaatIni = App.format.nilai(d.target, d.satuan);
-      return '<section class="ds-card p-5 sm:p-6 flex flex-col gap-4 mt-5">' +
+      return '<section class="ds-card p-5 sm:p-6 flex flex-col gap-4">' +
         '<div class="flex flex-col gap-1">' +
-          '<h3 class="font-title text-title-lg text-on-surface">Kalkulator Simulasi Capaian</h3>' +
-          '<p class="font-body text-body-md text-on-surface-variant">Hitung perkiraan capaian tanpa menyimpan data. Rumus: ' + esc(d.rumus_capaian) + '</p>' +
+          '<h3 class="font-title text-title-lg text-on-surface">Kalkulator Simulasi &amp; Interpretasi (' + esc(d.tahun || '') + ')</h3>' +
+          '<p class="font-body text-body-md text-on-surface-variant">Masukkan angka realisasi dan target untuk menghitung capaian otomatis sesuai formula IKU <span class="font-mono text-on-surface">' + esc(d.kode_iku) + '</span>. Angka hanya simulasi dan tidak disimpan.</p>' +
         '</div>' +
         '<form novalidate data-form-simulasi class="flex flex-col gap-4">' +
           '<p class="hidden px-4 py-3 rounded-md bg-error-container text-on-error-container font-body text-body-md" role="alert" data-form-error></p>' +
-          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
-            '<div class="flex flex-col gap-1.5">' +
-              '<label for="simulasi-realisasi" class="font-label text-label-lg text-on-surface">Realisasi</label>' +
-              '<input id="simulasi-realisasi" name="realisasi" type="text" inputmode="decimal" autocomplete="off" data-numeric' +
-                ' placeholder="Contoh: 85 atau 3,5" class="ds-input tabular-nums" aria-describedby="simulasi-realisasi-helper simulasi-realisasi-error">' +
-              '<p id="simulasi-realisasi-helper" class="font-body text-body-sm text-on-surface-variant">Angka pencapaian yang ingin dihitung.</p>' +
-              '<p id="simulasi-realisasi-error" class="font-body text-body-sm text-error font-medium" data-error-for="realisasi" hidden></p>' +
+          '<div class="tf-calc-grid">' +
+            '<div class="tf-calc-fields">' +
+              '<div class="flex flex-col gap-1.5">' +
+                '<label for="simulasi-realisasi" class="font-label text-label-lg text-on-surface">Realisasi</label>' +
+                '<input id="simulasi-realisasi" name="realisasi" type="text" inputmode="decimal" autocomplete="off" data-numeric' +
+                  ' placeholder="Contoh: 120" class="ds-input tabular-nums" aria-describedby="simulasi-realisasi-helper simulasi-realisasi-error">' +
+                '<p id="simulasi-realisasi-helper" class="font-body text-body-sm text-on-surface-variant">Angka pencapaian yang ingin dihitung' + (d.satuan ? ' (satuan: ' + esc(d.satuan) + ')' : '') + '.</p>' +
+                '<p id="simulasi-realisasi-error" class="font-body text-body-sm text-error font-medium" data-error-for="realisasi" hidden></p>' +
+              '</div>' +
+              '<div class="flex flex-col gap-1.5">' +
+                '<label for="simulasi-target" class="font-label text-label-lg text-on-surface">Target simulasi (opsional)</label>' +
+                '<input id="simulasi-target" name="target_simulasi" type="text" inputmode="decimal" autocomplete="off" data-numeric' +
+                  ' placeholder="Contoh: 180" class="ds-input tabular-nums" aria-describedby="simulasi-target-helper simulasi-target-error">' +
+                '<p id="simulasi-target-helper" class="font-body text-body-sm text-on-surface-variant">Kosongkan untuk memakai target saat ini (' + esc(targetSaatIni) + ').</p>' +
+                '<p id="simulasi-target-error" class="font-body text-body-sm text-error font-medium" data-error-for="target_simulasi" hidden></p>' +
+              '</div>' +
             '</div>' +
-            '<div class="flex flex-col gap-1.5">' +
-              '<label for="simulasi-target" class="font-label text-label-lg text-on-surface">Target untuk simulasi (opsional)</label>' +
-              '<input id="simulasi-target" name="target_simulasi" type="text" inputmode="decimal" autocomplete="off" data-numeric' +
-                ' placeholder="Kosongkan untuk memakai target IKU" class="ds-input tabular-nums" aria-describedby="simulasi-target-helper simulasi-target-error">' +
-              '<p id="simulasi-target-helper" class="font-body text-body-sm text-on-surface-variant">Kosongkan untuk memakai target IKU saat ini (' + esc(targetSaatIni) + ').</p>' +
-              '<p id="simulasi-target-error" class="font-body text-body-sm text-error font-medium" data-error-for="target_simulasi" hidden></p>' +
+            '<div class="tf-calc-result">' +
+              '<span class="font-label text-label-md font-bold uppercase tracking-wide text-on-surface-variant">HASIL HITUNG</span>' +
+              '<div class="flex flex-wrap items-center justify-between gap-3">' +
+                '<span class="font-headline text-headline-md text-on-surface tabular-nums" data-hasil-angka>–</span>' +
+                '<button type="submit" class="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container disabled:opacity-60 disabled:cursor-wait">' +
+                  '<span data-button-label>Hitung Capaian</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="flex flex-col gap-2" data-hasil hidden aria-live="polite">' +
+                '<div class="h-2 rounded-full bg-surface-container-lowest overflow-hidden" aria-hidden="true">' +
+                  '<div class="h-2 rounded-full bg-primary" data-hasil-bar></div>' +
+                '</div>' +
+                '<p class="font-body text-body-sm text-on-surface-variant" data-hasil-teks></p>' +
+                '<p class="hidden font-body text-body-sm text-on-warning-container bg-warning-container rounded-md px-3 py-2" data-hasil-catatan></p>' +
+              '</div>' +
             '</div>' +
-          '</div>' +
-          '<div data-hasil hidden aria-live="polite" class="rounded-xl border border-primary bg-primary-container p-5 flex flex-col gap-3">' +
-            '<span class="font-label text-label-md text-on-primary-container">Hasil simulasi (tidak disimpan)</span>' +
-            '<span class="font-headline text-display-lg-mobile text-on-primary-container tabular-nums" data-hasil-angka>–</span>' +
-            '<div class="h-3 rounded-full bg-surface-container-lowest overflow-hidden" aria-hidden="true">' +
-              '<div class="h-3 rounded-full bg-primary" data-hasil-bar></div>' +
-            '</div>' +
-            '<p class="font-body text-body-md text-on-primary-container" data-hasil-teks></p>' +
-            '<p class="hidden font-body text-body-md text-on-warning-container bg-warning-container rounded-md px-3 py-2" data-hasil-catatan></p>' +
-          '</div>' +
-          '<div class="flex justify-end">' +
-            '<button type="submit" class="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container disabled:opacity-60 disabled:cursor-wait">' +
-              '<span data-button-label>Hitung Capaian</span>' +
-            '</button>' +
           '</div>' +
         '</form>' +
-        '</section>';
+      '</section>';
     }
 
     function tampilHasil(form, data) {
       var box = form.querySelector('[data-hasil]');
+      var angka = form.querySelector('[data-hasil-angka]');
       var satuan = form.dataset.satuan || '';
       var capaian = data.capaian;
 
       box.hidden = false;
-      box.querySelector('[data-hasil-angka]').textContent = capaian === null ? 'Belum dapat dihitung' : App.format.persen(capaian);
+      angka.textContent = capaian === null ? 'Belum dapat dihitung' : App.format.persen(capaian);
       box.querySelector('[data-hasil-bar]').style.width = capaian === null ? '0%' : Math.min(100, Math.max(0, capaian)) + '%';
 
       var teks = 'Realisasi ' + App.format.nilai(data.realisasi, satuan) + ' dibandingkan target ' +
@@ -262,8 +293,9 @@
             return;
           }
           var d = response.data;
-          panel.innerHTML = '<div class="flex flex-col">' +
-            '<section class="ds-card p-5 sm:p-6 flex flex-col gap-6">' + renderDetail(d) + '</section>' +
+          panel.innerHTML = '<div class="flex flex-col gap-5">' +
+            renderDetail(d) +
+            renderTrajectory(d) +
             renderKalkulator(d) +
             '</div>';
 
@@ -314,6 +346,10 @@
       var box = this.form.querySelector('[data-hasil]');
       if (box) {
         box.hidden = true;
+      }
+      var angka = this.form.querySelector('[data-hasil-angka]');
+      if (angka) {
+        angka.textContent = '–';
       }
     });
 

@@ -83,4 +83,51 @@ class IkuTargetFormulaTest extends TestCase
             ->assertSee('Belum ada IKU untuk tahun anggaran 2026.')
             ->assertSee('Buka Daftar IKU');
     }
+
+    public function test_show_returns_renstra_trajectory_baseline_and_verification_note(): void
+    {
+        $tahun2025 = TahunAnggaran::factory()->create(['tahun' => 2025]);
+        $this->iku([
+            'kode_iku' => 'IKU.UJI.TRAJEKTORI',
+            'target' => 50,
+            'realisasi' => 58,
+            'catatan_verifikasi' => 'Catatan verifikasi uji',
+        ])->update(['tahun_anggaran_id' => $tahun2025->id]);
+
+        $iku2026 = $this->iku([
+            'kode_iku' => 'IKU.UJI.TRAJEKTORI',
+            'target' => 65,
+            'realisasi' => 67.4,
+            'deskripsi_pembilang' => 'Pembilang uji',
+            'deskripsi_penyebut' => 'Penyebut uji',
+            'catatan_verifikasi' => 'Catatan verifikasi uji',
+        ]);
+
+        foreach ([2027 => 72, 2028 => 79, 2029 => 85] as $tahun => $target) {
+            $barisTahun = TahunAnggaran::factory()->create(['tahun' => $tahun]);
+            Iku::factory()->create([
+                'tahun_anggaran_id' => $barisTahun->id,
+                'kelompok_indikator_id' => $iku2026->kelompok_indikator_id,
+                'sasaran_indikator_id' => $iku2026->sasaran_indikator_id,
+                'satuan_id' => $iku2026->satuan_id,
+                'kode_iku' => 'IKU.UJI.TRAJEKTORI',
+                'target' => $target,
+            ]);
+        }
+
+        $respons = $this->actingAs($this->admin())->getJson(route('iku.daftar.show', $iku2026))
+            ->assertOk()
+            ->assertJsonPath('data.tahun_baseline', 2025)
+            ->assertJsonPath('data.catatan_verifikasi', 'Catatan verifikasi uji')
+            ->assertJsonPath('data.deskripsi_pembilang', 'Pembilang uji')
+            ->assertJsonPath('data.deskripsi_penyebut', 'Penyebut uji')
+            ->assertJsonCount(4, 'data.trajectory')
+            ->assertJsonPath('data.trajectory.0.tahun', 2026)
+            ->assertJsonPath('data.trajectory.0.aktif', true)
+            ->assertJsonPath('data.trajectory.1.tahun', 2027)
+            ->assertJsonPath('data.trajectory.1.aktif', false)
+            ->assertJsonPath('data.trajectory.3.tahun', 2029);
+
+        $this->assertEquals(58, $respons->json('data.baseline'));
+    }
 }
