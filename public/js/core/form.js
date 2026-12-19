@@ -17,6 +17,20 @@
     return form.querySelector('[' + attr + '="' + CSS.escape(name) + '"]');
   }
 
+  function syncSelects(form) {
+    if (App.select) {
+      App.select.sync(form);
+    }
+  }
+
+  function focusField(el) {
+    if (App.select && App.select.focus) {
+      App.select.focus(el);
+    } else if (el && el.focus) {
+      el.focus();
+    }
+  }
+
   function clearErrors(form) {
     form.querySelectorAll('[aria-invalid="true"]').forEach(function (el) {
       el.removeAttribute('aria-invalid');
@@ -30,6 +44,7 @@
       general.textContent = '';
       general.classList.add('hidden');
     }
+    syncSelects(form);
   }
 
   /** Kosongkan form untuk mode tambah. */
@@ -64,6 +79,7 @@
         el.value = value === null || value === undefined ? '' : value;
       }
     });
+    syncSelects(form);
   }
 
   function fieldFor(form, base) {
@@ -104,8 +120,9 @@
       general.classList.remove('hidden');
     }
 
+    syncSelects(form);
     if (first) {
-      first.focus();
+      focusField(first);
     }
   }
 

@@ -1,0 +1,210 @@
+/*
+ * Tampilan Select2 (dropdown dengan pencarian langsung) agar selaras dengan .ds-input.
+ * Ukuran mengikuti DESIGN.md §2 untuk pengguna senior: teks isi 16px, target sentuh >= 44px,
+ * fokus terlihat jelas, status tidak hanya bergantung pada warna.
+ * Dimuat setelah CSS Select2 dari CDN; semua warna memakai token aplikasi.
+ */
+
+.select2-container {
+    font-family: var(--font-body);
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+    color: var(--color-on-surface);
+}
+
+.select2-container .select2-selection--single {
+    display: flex;
+    align-items: center;
+    height: auto;
+    min-height: 2.75rem;
+    padding: 0.5rem 2.5rem 0.5rem 0.875rem;
+    border: 1px solid var(--color-surface-container-high);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.select2-container .select2-selection--single .select2-selection__rendered {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-on-surface);
+    font-size: var(--text-body-md);
+    line-height: 1.5;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: var(--color-outline);
+}
+
+/* Fokus keyboard dan saat daftar terbuka */
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--open .select2-selection--single {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+/* Galat validasi 422: <select> asli tepat sebelum kotak Select2 membawa aria-invalid. */
+.ds-input[aria-invalid='true'] + .select2-container .select2-selection--single {
+    border-color: var(--color-error);
+}
+
+/* Nonaktif */
+.select2-container--default.select2-container--disabled .select2-selection--single {
+    border-color: var(--color-outline-variant);
+    background-color: var(--color-surface-container-low);
+    cursor: not-allowed;
+}
+
+.select2-container--default.select2-container--disabled .select2-selection--single .select2-selection__rendered {
+    color: var(--color-on-surface-variant);
+}
+
+.select2-container--default.select2-container--disabled .select2-selection--single .select2-selection__arrow b {
+    border-color: var(--color-outline);
+}
+
+/* Panah chevron */
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    top: 0;
+    right: 0.25rem;
+    width: 2.25rem;
+    height: 100%;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+    left: 50%;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0;
+    border: 0;
+    border-right: 2px solid var(--color-on-surface-variant);
+    border-bottom: 2px solid var(--color-on-surface-variant);
+    transform: translate(-50%, -70%) rotate(45deg);
+    transition: transform 120ms ease;
+}
+
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+    border-color: var(--color-primary);
+    transform: translate(-50%, -30%) rotate(225deg);
+}
+
+/* Panel daftar pilihan */
+.select2-container--open {
+    z-index: 75;
+}
+
+.select2-dropdown {
+    z-index: 75;
+    overflow: hidden;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: 0 12px 32px rgb(15 23 42 / 0.16);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+}
+
+.select2-container--open .select2-dropdown--below {
+    border-top: 1px solid var(--color-outline-variant);
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+}
+
+.select2-container--open .select2-dropdown--above {
+    border-bottom: 1px solid var(--color-outline-variant);
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+}
+
+/* Kotak pencarian di dalam daftar */
+.select2-search--dropdown {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-outline-variant);
+    background-color: var(--color-surface-container-lowest);
+}
+
+.select2-search--dropdown .select2-search__field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-surface-container-high);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    font-size: var(--text-body-md);
+    line-height: var(--text-body-md--line-height);
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.select2-search--dropdown .select2-search__field::placeholder {
+    color: var(--color-outline);
+    opacity: 1;
+}
+
+.select2-search--dropdown .select2-search__field:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 0;
+}
+
+/* Daftar opsi */
+.select2-container--default .select2-results > .select2-results__options {
+    max-height: 18rem;
+    overflow-y: auto;
+    padding: 0.25rem;
+}
+
+.select2-results__option {
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-on-surface);
+    font-size: var(--text-body-md);
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.select2-container--default .select2-results__option--selected {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    font-weight: 600;
+}
+
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.select2-container--default .select2-results__option[aria-disabled='true'] {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-on-surface-variant);
+    cursor: not-allowed;
+}
+
+.select2-container--default .select2-results__group {
+    padding: 0.5rem 0.75rem 0.25rem;
+    color: var(--color-on-surface-variant);
+    font-family: var(--font-label);
+    font-size: var(--text-label-sm);
+    font-weight: 600;
+}
+
+.select2-container--default .select2-results__message {
+    padding: 0.75rem;
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-body-md);
+    text-align: center;
+}

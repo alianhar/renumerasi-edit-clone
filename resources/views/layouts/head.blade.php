@@ -13,8 +13,11 @@
     integrity="sha384-IkYzSBi8dm4Cg6IWFobByqhtleZ+PI1q8HYZXz9QgfRw+9LiJ3uVKcGDIWZFa+0k" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-responsive-dt@4.1.1/css/responsive.dataTables.min.css"
     integrity="sha384-rD9iFEGdmnGBfe9oe/nZnuBTF91n27kh4fXP+vDi05QaEVQ/nLvsSmFIjeYbNJYS" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css"
+    integrity="sha384-LWAqW4PhB7ibZqsZXHttYN2giUJeGsKbCCr1oxiArX66v8BqGtJA53FENmvac1Di" crossorigin="anonymous">
 
 {{-- CSS custom bersama (public/css/core). --}}
 <link rel="stylesheet" href="{{ asset_v('css/core/modal.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/core/datatables.css') }}">
 <link rel="stylesheet" href="{{ asset_v('css/core/sweetalert.css') }}">
+<link rel="stylesheet" href="{{ asset_v('css/core/select.css') }}">

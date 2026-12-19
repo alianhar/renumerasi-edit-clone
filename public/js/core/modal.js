@@ -13,7 +13,7 @@
 
   function focusables(modal) {
     return Array.prototype.filter.call(modal.querySelectorAll(FOCUSABLE), function (el) {
-      return el.offsetParent !== null;
+      return el.offsetParent !== null && el.tabIndex >= 0 && !el.classList.contains('select2-hidden-accessible');
     });
   }
 
@@ -41,6 +41,11 @@
     modal.hidden = false;
     document.body.classList.add('ds-modal-open');
 
+    // Nilai yang diubah terprogram sebelum modal dibuka (mis. pilihan otomatis) ikut tampil.
+    if (window.App && App.select) {
+      App.select.sync(modal);
+    }
+
     var target = modal.querySelector('[autofocus]') || focusables(modal).filter(function (el) {
       return !el.matches('[data-modal-close]');
     })[0];
@@ -57,6 +62,9 @@
       if (!ok) {
         return false;
       }
+      if (window.App && App.select) {
+        App.select.close(modal);
+      }
       modal.hidden = true;
       stack = stack.filter(function (m) {
         return m !== modal;
@@ -71,13 +79,20 @@
     });
   }
 
-  document.addEventListener('input', function (event) {
-    var modal = event.target.closest('[data-modal]');
+  function markDirty(event) {
+    var target = event.target;
+    var modal = target && target.closest ? target.closest('[data-modal]') : null;
     var s = modal && state.get(modal);
     if (s) {
       s.dirty = true;
     }
-  });
+  }
+
+  document.addEventListener('input', markDirty);
+  // Select2 memicu input/change lewat jQuery; listener DOM biasa tidak menerimanya.
+  if (window.jQuery) {
+    window.jQuery(document).on('input change', markDirty);
+  }
 
   document.addEventListener('click', function (event) {
     var closer = event.target.closest('[data-modal-close]');
@@ -94,8 +109,8 @@
 
   document.addEventListener('keydown', function (event) {
     var modal = top();
-    // Biarkan SweetAlert (konfirmasi) menangani tombolnya sendiri.
-    if (!modal || document.querySelector('.swal2-container')) {
+    // Biarkan SweetAlert (konfirmasi) dan Select2 (dropdown terbuka) menangani tombolnya sendiri.
+    if (!modal || document.querySelector('.swal2-container') || event.defaultPrevented) {
       return;
     }
 
