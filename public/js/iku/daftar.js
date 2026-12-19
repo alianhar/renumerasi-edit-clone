@@ -25,6 +25,13 @@
         : '<span class="ds-badge ds-badge-neutral">Nonaktif</span>';
     }
 
+    function badgeKelompok(nama) {
+      if (!nama) {
+        return '';
+      }
+      return '<span class="ds-badge ds-badge-primary">' + esc(nama) + '</span>';
+    }
+
     var list = App.table.create('#tabel-iku', {
       url: urls.urlData,
       order: [[1, 'asc']],
@@ -46,7 +53,13 @@
           }
         },
         { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
-        { data: 'kelompok', responsivePriority: 4, render: App.table.text },
+        {
+          data: 'kelompok',
+          responsivePriority: 4,
+          render: function (nilai, type) {
+            return type === 'display' ? badgeKelompok(nilai) : (nilai || '');
+          }
+        },
         { data: 'sasaran', responsivePriority: 3, render: App.table.text },
         { data: 'deskripsi', responsivePriority: 2, render: App.table.text },
         { data: 'satuan', responsivePriority: 5, render: App.table.text },
