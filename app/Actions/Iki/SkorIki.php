@@ -41,7 +41,7 @@ class SkorIki
             return 'tier';
         }
 
-        if ($kode === 'IKI-1') {
+        if (in_array($kode, ['IKI-1', 'IKI-T1'], true)) {
             return 'persen_skp';
         }
 
@@ -148,15 +148,19 @@ class SkorIki
                 $skorKlaster = $this->hitungItem($iki, $isianKlaster[$iki->id] ?? null);
             }
 
-            if (strtoupper((string) $iki->kode) === 'IKI-1') {
+            if (in_array(strtoupper((string) $iki->kode), ['IKI-1', 'IKI-T1'], true)) {
                 $skorSkp += $skorKlaster;
             } else {
                 $skorInsentif += $skorKlaster;
             }
 
+            $aktorEnum = $iki->aktor instanceof AktorIki ? $iki->aktor : AktorIki::tryFrom((string) $iki->aktor);
+            $kodeTampil = $aktorEnum ? $aktorEnum->formatKode((string) $iki->kode) : (string) $iki->kode;
+
             $rincian[] = [
                 'id' => $iki->id,
                 'kode' => $iki->kode,
+                'kode_tampil' => $kodeTampil,
                 'klaster' => $iki->klaster,
                 'bobot' => $bobotKlaster,
                 'punya_sub' => $punyaSub,
@@ -194,9 +198,13 @@ class SkorIki
             $subs = $iki->subIki->sortBy('kode')->values();
             $punyaSub = $subs->isNotEmpty();
 
+            $aktorEnum = $iki->aktor instanceof AktorIki ? $iki->aktor : AktorIki::tryFrom((string) $iki->aktor);
+            $kodeTampil = $aktorEnum ? $aktorEnum->formatKode((string) $iki->kode) : (string) $iki->kode;
+
             return [
                 'id' => $iki->id,
                 'kode' => $iki->kode,
+                'kode_tampil' => $kodeTampil,
                 'klaster' => $iki->klaster,
                 'bobot' => round((float) $iki->bobot, 2),
                 'punya_sub' => $punyaSub,

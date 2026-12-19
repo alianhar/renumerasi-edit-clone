@@ -27,7 +27,34 @@
                     @endif
 
                     @foreach ($grup['items'] as $item)
-                        @if ($item['segera_hadir'])
+                        @if (! empty($item['children']))
+                            <details class="group" @if ($item['aktif']) open @endif>
+                                <summary
+                                    class="flex items-center gap-3 px-3 min-h-11 rounded-md font-label text-label-lg cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden {{ $item['aktif'] ? 'bg-primary-container/60 text-on-primary-container' : 'text-on-surface hover:bg-surface-container-low' }}">
+                                    <x-dynamic-component :component="'lucide-'.$item['icon']" class="w-5 h-5 shrink-0" aria-hidden="true" />
+                                    <span class="flex-1">{{ $item['label'] }}</span>
+                                    <x-lucide-chevron-down class="w-4 h-4 shrink-0 transition-transform duration-150 group-open:rotate-180" aria-hidden="true" />
+                                </summary>
+                                <div class="mt-1 ml-4 pl-3 border-l border-outline-variant flex flex-col gap-1">
+                                    @foreach ($item['children'] as $child)
+                                        @if ($child['segera_hadir'])
+                                            <span aria-disabled="true"
+                                                class="flex items-center gap-3 px-3 min-h-11 rounded-md text-outline font-label text-label-md cursor-not-allowed">
+                                                <x-dynamic-component :component="'lucide-'.$child['icon']" class="w-4 h-4 shrink-0" aria-hidden="true" />
+                                                <span class="flex-1">{{ $child['label'] }}</span>
+                                                <span class="ds-badge ds-badge-neutral">Segera hadir</span>
+                                            </span>
+                                        @else
+                                            <a href="{{ $child['url'] }}" @if ($child['aktif']) aria-current="page" @endif
+                                                class="flex items-center gap-3 px-3 min-h-11 rounded-md font-label text-label-md {{ $child['aktif'] ? 'bg-primary-container text-on-primary-container' : 'text-on-surface hover:bg-surface-container-low' }}">
+                                                <x-dynamic-component :component="'lucide-'.$child['icon']" class="w-4 h-4 shrink-0" aria-hidden="true" />
+                                                <span>{{ $child['label'] }}</span>
+                                            </a>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            </details>
+                        @elseif ($item['segera_hadir'])
                             <span aria-disabled="true"
                                 class="flex items-center gap-3 px-3 min-h-11 rounded-md text-outline font-label text-label-lg cursor-not-allowed">
                                 <x-dynamic-component :component="'lucide-'.$item['icon']" class="w-5 h-5 shrink-0" aria-hidden="true" />

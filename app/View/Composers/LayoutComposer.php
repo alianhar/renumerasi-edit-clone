@@ -49,13 +49,29 @@ class LayoutComposer
                     continue;
                 }
 
-                $tersedia = Route::has($item['route']);
-                $items[] = [
-                    ...$item,
-                    'url' => $tersedia ? route($item['route']) : null,
-                    'segera_hadir' => ! $tersedia,
-                    'aktif' => $tersedia && request()->routeIs(Str::beforeLast($item['route'], '.index').'*'),
-                ];
+                if (isset($item['children']) && is_array($item['children'])) {
+                    $children = [];
+                    foreach ($item['children'] as $child) {
+                        if (isset($child['ability']) && Gate::denies($child['ability'])) {
+                            continue;
+                        }
+                        $children[] = $this->bangunItem($child);
+                    }
+
+                    if ($children !== []) {
+                        $items[] = [
+                            ...$item,
+                            'url' => null,
+                            'segera_hadir' => false,
+                            'aktif' => collect($children)->contains('aktif', true),
+                            'children' => $children,
+                        ];
+                    }
+
+                    continue;
+                }
+
+                $items[] = $this->bangunItem($item);
             }
 
             if ($items !== []) {
@@ -64,5 +80,22 @@ class LayoutComposer
         }
 
         return $grup;
+    }
+
+    /**
+     * @param  array<string, mixed>  $item
+     * @return array<string, mixed>
+     */
+    private function bangunItem(array $item): array
+    {
+        $tersedia = isset($item['route']) && Route::has($item['route']);
+
+        return [
+            ...$item,
+            'url' => $tersedia ? route($item['route']) : null,
+            'segera_hadir' => ! $tersedia,
+            'aktif' => $tersedia && request()->routeIs(Str::beforeLast($item['route'], '.index').'*'),
+            'children' => [],
+        ];
     }
 }

@@ -21,6 +21,8 @@ Route::prefix('iki')->name('iki.')->group(function () {
 
     Route::controller(IkiController::class)->group(function () {
         Route::get('/', 'index')->name('index');
+        Route::get('/dosen', 'dosen')->name('dosen.index');
+        Route::get('/tendik', 'tendik')->name('tendik.index');
         Route::get('/data', 'data')->name('data');
         Route::get('/tambah', 'create')->name('create');
         Route::post('/', 'store')->name('store');

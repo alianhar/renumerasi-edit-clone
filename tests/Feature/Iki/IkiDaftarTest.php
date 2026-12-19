@@ -137,4 +137,55 @@ class IkiDaftarTest extends TestCase
             'bobot' => '10',
         ])->assertUnprocessable()->assertJsonValidationErrors('parent_iki_id');
     }
+
+    public function test_iki_dosen_and_tendik_pages_render_separate_views_and_access_control(): void
+    {
+        $admin = $this->admin();
+        $pegawai = User::factory()->create(['role' => User::ROLE_PEGAWAI]);
+
+        $this->get(route('iki.dosen.index'))->assertRedirect(route('login'));
+        $this->get(route('iki.tendik.index'))->assertRedirect(route('login'));
+        $this->actingAs($pegawai)->get(route('iki.dosen.index'))->assertForbidden();
+        $this->actingAs($pegawai)->get(route('iki.tendik.index'))->assertForbidden();
+
+        Iki::factory()->create(['aktor' => AktorIki::Dosen->value, 'kode' => 'IKI-1', 'bobot' => '80']);
+        Iki::factory()->create(['aktor' => AktorIki::Tendik->value, 'kode' => 'IKI-1', 'bobot' => '80']);
+        Iki::factory()->create(['aktor' => AktorIki::Tendik->value, 'kode' => 'IKI-2', 'bobot' => '30']);
+
+        $this->actingAs($admin)->get(route('iki.dosen.index'))
+            ->assertOk()
+            ->assertSee('Struktur Indikator Kinerja Individu (IKI) Dosen')
+            ->assertSee('Total Klaster &amp; Sub-IKI', false);
+
+        $this->actingAs($admin)->get(route('iki.tendik.index'))
+            ->assertOk()
+            ->assertSee('Struktur Indikator Kinerja Individu (IKI) Tenaga Kependidikan')
+            ->assertSee('Bobot Disiplin &amp; Layanan', false)
+            ->assertSee('IKI-T1')
+            ->assertSee('IKI-T2');
+
+        $this->actingAs($admin)->getJson(route('iki.data', ['aktor' => AktorIki::Tendik->value]))
+            ->assertOk()
+            ->assertJsonPath('data.0.kode', 'IKI-1')
+            ->assertJsonPath('data.0.kode_tampil', 'IKI-T1')
+            ->assertJsonPath('data.1.kode_tampil', 'IKI-T2')
+            ->assertJsonPath('meta.stats.bobot_skp', 80)
+            ->assertJsonPath('meta.stats.bobot_layanan', 30);
+    }
+
+    public function test_simulasi_recognizes_iki_t1_as_skp_component(): void
+    {
+        $admin = $this->admin();
+        $skp = Iki::factory()->create(['aktor' => AktorIki::Tendik->value, 'kode' => 'IKI-T1', 'bobot' => '80']);
+
+        $this->actingAs($admin)->postJson(route('iki.simulasi'), [
+            'aktor' => AktorIki::Tendik->value,
+            'klaster' => [$skp->id => 100],
+        ])
+            ->assertOk()
+            ->assertJsonPath('data.skor_skp', 80)
+            ->assertJsonPath('data.skor_insentif', 0)
+            ->assertJsonPath('data.total_skor', 80)
+            ->assertJsonPath('data.klaster.0.kode_tampil', 'IKI-T1');
+    }
 }

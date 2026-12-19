@@ -9,6 +9,7 @@ use App\Http\Requests\Iki\SimulasiIkiRequest;
 use App\Models\Iki;
 use App\Services\Iki\IkiService;
 use App\Services\Iki\SubIkiService;
+use App\Services\TahunAnggaranAktif;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -22,20 +23,38 @@ class IkiController extends Controller
     public function __construct(
         private readonly IkiService $service,
         private readonly SubIkiService $subService,
+        private readonly TahunAnggaranAktif $tahunAktif,
     ) {}
 
     public function index(Request $request): View
     {
+        $aktor = AktorIki::tryFrom((string) $request->query('aktor', AktorIki::Dosen->value)) ?? AktorIki::Dosen;
+
+        return $this->tampilkanDaftar($aktor);
+    }
+
+    public function dosen(): View
+    {
+        return $this->tampilkanDaftar(AktorIki::Dosen);
+    }
+
+    public function tendik(): View
+    {
+        return $this->tampilkanDaftar(AktorIki::Tendik);
+    }
+
+    private function tampilkanDaftar(AktorIki $aktor): View
+    {
         Gate::authorize('viewAny', Iki::class);
 
-        $aktor = AktorIki::tryFrom((string) $request->query('aktor', AktorIki::Dosen->value)) ?? AktorIki::Dosen;
         $tampilan = $this->service->daftarTampilan($aktor);
 
         return view('iki.daftar.index', [
-            'pageTitle' => 'Daftar IKI',
+            'pageTitle' => $aktor === AktorIki::Dosen ? 'IKI Dosen' : 'IKI Tendik',
             'aktorAktif' => $aktor,
             'aktorList' => AktorIki::cases(),
             'stats' => $tampilan['stats'],
+            'tahunAktif' => $this->tahunAktif->terpilih()?->tahun,
         ]);
     }
 
@@ -59,13 +78,16 @@ class IkiController extends Controller
         return $this->success('Detail IKI dimuat.', $this->service->detail($iki));
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
         Gate::authorize('create', Iki::class);
+
+        $aktorBawaan = AktorIki::tryFrom((string) $request->query('aktor', AktorIki::Dosen->value)) ?? AktorIki::Dosen;
 
         return view('iki.daftar.form', [
             'pageTitle' => 'Tambah IKI',
             'iki' => null,
+            'aktorBawaan' => $aktorBawaan,
             'opsi' => $this->service->opsiForm(),
             'nilai' => null,
         ]);
@@ -83,17 +105,18 @@ class IkiController extends Controller
 
             return $this->success($pesan, [
                 'id' => $sub->id,
-                'redirect' => route('iki.index', ['aktor' => $induk->aktor->value]),
+                'redirect' => route($induk->aktor->routeIndex()),
             ], 201);
         }
 
         $iki = $this->service->simpan($data);
-        $pesan = "IKI \"{$iki->kode}\" berhasil ditambahkan.";
+        $kodeTampil = $iki->aktor->formatKode((string) $iki->kode);
+        $pesan = "IKI \"{$kodeTampil}\" berhasil ditambahkan.";
         session()->flash('status', $pesan);
 
         return $this->success($pesan, [
             'id' => $iki->id,
-            'redirect' => route('iki.index', ['aktor' => $iki->aktor->value]),
+            'redirect' => route($iki->aktor->routeIndex()),
         ], 201);
     }
 
@@ -104,6 +127,7 @@ class IkiController extends Controller
         return view('iki.daftar.form', [
             'pageTitle' => 'Ubah IKI',
             'iki' => $iki,
+            'aktorBawaan' => $iki->aktor ?? AktorIki::Dosen,
             'opsi' => $this->service->opsiForm(),
             'nilai' => $this->service->relasiTersimpan($iki),
         ]);
@@ -112,10 +136,11 @@ class IkiController extends Controller
     public function update(SimpanIkiRequest $request, Iki $iki): JsonResponse
     {
         $iki = $this->service->ubah($iki, $request->validated());
-        $pesan = "Perubahan IKI \"{$iki->kode}\" berhasil disimpan.";
+        $kodeTampil = $iki->aktor->formatKode((string) $iki->kode);
+        $pesan = "Perubahan IKI \"{$kodeTampil}\" berhasil disimpan.";
         session()->flash('status', $pesan);
 
-        return $this->success($pesan, ['id' => $iki->id, 'redirect' => route('iki.index')]);
+        return $this->success($pesan, ['id' => $iki->id, 'redirect' => route($iki->aktor->routeIndex())]);
     }
 
     public function destroy(Iki $iki): JsonResponse

@@ -7,6 +7,9 @@
 
 @php
     $edit = $iki !== null;
+    $aktorBawaan = $aktorBawaan ?? ($iki?->aktor ?? \App\Enums\AktorIki::Dosen);
+    $routeKembali = route($aktorBawaan->routeIndex());
+    $labelKembali = $aktorBawaan === \App\Enums\AktorIki::Tendik ? 'IKI Tendik' : 'IKI Dosen';
     $nilai = $nilai ?? [];
     $jumlahSub = (int) ($nilai['jumlah_sub'] ?? 0);
     $v = fn (string $kolom, $bawaan = null) => $iki?->{$kolom} ?? $bawaan;
@@ -17,8 +20,8 @@
 @section('content')
     <section class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto flex flex-col gap-6">
         <x-page-header :title="$edit ? 'Ubah IKI' : 'Tambah IKI'"
-            :description="$edit ? 'Ubah klaster IKI '.$iki->kode.' ('.$iki->aktor?->label().').' : 'Tambahkan klaster IKI baru atau pilih klaster induk untuk menambahkan Sub IKI (seperti 2A, 2B, 2C).'"
-            :breadcrumbs="[['label' => 'Indikator Kinerja Individu'], ['label' => 'Daftar IKI', 'url' => route('iki.index')], ['label' => $edit ? 'Ubah IKI' : 'Tambah IKI']]" />
+            :description="$edit ? 'Ubah klaster IKI '.$aktorBawaan->formatKode((string) $iki->kode).' ('.$iki->aktor?->label().').' : 'Tambahkan klaster IKI baru atau pilih klaster induk untuk menambahkan Sub IKI (seperti 2A, 2B, 2C).'"
+            :breadcrumbs="[['label' => 'Indikator Kinerja Individu'], ['label' => $labelKembali, 'url' => $routeKembali], ['label' => $edit ? 'Ubah IKI' : 'Tambah IKI']]" />
 
         <form novalidate data-form-iki class="flex flex-col gap-6"
             data-url="{{ $edit ? route('iki.update', $iki) : route('iki.store') }}"
@@ -55,7 +58,7 @@
                         <select id="aktor" name="aktor" required class="ds-input" @disabled($jumlahSub > 0)
                             aria-describedby="aktor-helper aktor-error">
                             @foreach (\App\Enums\AktorIki::cases() as $aktor)
-                                <option value="{{ $aktor->value }}" @selected(($iki?->aktor?->value ?? 'dosen') === $aktor->value)>{{ $aktor->label() }}</option>
+                                <option value="{{ $aktor->value }}" @selected($aktorBawaan === $aktor)>{{ $aktor->label() }}</option>
                             @endforeach
                         </select>
                         @if ($jumlahSub > 0)
@@ -86,7 +89,7 @@
                     <x-form.field name="kode" label="Kode IKI (Otomatis)"
                         helper="{{ $edit ? 'Kode ditetapkan otomatis saat dibuat.' : 'Otomatis mengikuti klaster baru (IKI-N) atau prefix klaster induk + huruf (mis. IKI-2C).' }}">
                         <input id="kode" type="text" readonly tabindex="-1" data-kode-preview
-                            value="{{ $edit ? $v('kode') : ($opsi['kode_berikutnya']['dosen'] ?? 'IKI-1') }}"
+                            value="{{ $edit ? $aktorBawaan->formatKode((string) $v('kode')) : ($opsi['kode_berikutnya'][$aktorBawaan->value] ?? 'IKI-1') }}"
                             class="ds-input font-mono bg-surface-container-low text-on-surface-variant cursor-default">
                     </x-form.field>
 
@@ -180,7 +183,7 @@
             </div>
 
             <div class="sticky bottom-0 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3 bg-surface-container-lowest border-t border-outline-variant flex flex-wrap justify-end gap-3">
-                <x-button variant="secondary" :href="route('iki.index')">Batal</x-button>
+                <x-button variant="secondary" :href="$routeKembali">Batal</x-button>
                 <x-button type="submit" icon="check" data-loading-text="Menyimpan…">Simpan IKI</x-button>
             </div>
         </form>

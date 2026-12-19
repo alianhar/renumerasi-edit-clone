@@ -43,7 +43,14 @@ return [
         'label' => 'Indikator Kinerja Individu',
         'ability' => 'admin',
         'items' => [
-            ['label' => 'Daftar IKI', 'icon' => 'award', 'route' => 'iki.index'],
+            [
+                'label' => 'Daftar IKI',
+                'icon' => 'award',
+                'children' => [
+                    ['label' => 'IKI Dosen', 'icon' => 'graduation-cap', 'route' => 'iki.dosen.index'],
+                    ['label' => 'IKI Tendik', 'icon' => 'user-cog', 'route' => 'iki.tendik.index'],
+                ],
+            ],
             ['label' => 'Sifat Komponen', 'icon' => 'sliders-horizontal', 'route' => 'iki.sifat-komponen.index'],
         ],
     ],

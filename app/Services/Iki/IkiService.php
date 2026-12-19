@@ -159,9 +159,21 @@ class IkiService
         $semuaSistem = [];
         $klasterPills = [];
         $plafonBobot = 0.0;
+        $bobotSkp = 0.0;
+        $bobotLayanan = 0.0;
 
         foreach ($daftar as $iki) {
-            $plafonBobot += (float) ($iki->bobot ?? 0);
+            $bobotKlaster = (float) ($iki->bobot ?? 0);
+            $plafonBobot += $bobotKlaster;
+            $kodeUpper = strtoupper((string) $iki->kode);
+            if (in_array($kodeUpper, ['IKI-1', 'IKI-T1'], true)) {
+                $bobotSkp += $bobotKlaster;
+            }
+            if (in_array($kodeUpper, ['IKI-2', 'IKI-T2'], true)) {
+                $bobotLayanan += $bobotKlaster;
+            }
+
+            $kodeTampilKlaster = $aktor->formatKode((string) $iki->kode);
             $kodeIku = $ikuPerIki->get($iki->id, []);
             $kodeIkuRingkas = self::ringkasKodeIku($kodeIku);
             foreach ($kodeIku as $k) {
@@ -170,8 +182,8 @@ class IkiService
 
             $subs = $iki->subIki;
             $pillLabel = $subs->isNotEmpty()
-                ? $iki->kode.' ('.$subs->pluck('kode')->map(fn (string $c) => preg_replace('/^IKI-/i', '', $c))->implode('/').')'
-                : $iki->kode;
+                ? $kodeTampilKlaster.' ('.$subs->pluck('kode')->map(fn (string $c) => preg_replace('/^IKI-/i', '', $c))->implode('/').')'
+                : $kodeTampilKlaster;
             $klasterPills[] = ['kode' => $iki->kode, 'label' => $pillLabel];
 
             if ($subs->isNotEmpty()) {
@@ -194,9 +206,11 @@ class IkiService
                         'mendukung_sub' => $aktor->mendukungSub(),
                         'aktor' => $aktor->value,
                         'klaster_kode' => $iki->kode,
+                        'klaster_kode_tampil' => $kodeTampilKlaster,
                         'klaster_nama' => $iki->klaster,
-                        'klaster_bobot' => round((float) $iki->bobot, 2),
+                        'klaster_bobot' => round($bobotKlaster, 2),
                         'kode' => $sub->kode,
+                        'kode_tampil' => $aktor->formatKode((string) $sub->kode),
                         'nama' => $sub->klaster,
                         'sifat_komponen' => $sub->sifatKomponen?->nama_komponen ?? $iki->sifatKomponen?->nama_komponen,
                         'kriteria' => $sub->kriteria,
@@ -226,16 +240,18 @@ class IkiService
                     'mendukung_sub' => $aktor->mendukungSub(),
                     'aktor' => $aktor->value,
                     'klaster_kode' => $iki->kode,
+                    'klaster_kode_tampil' => $kodeTampilKlaster,
                     'klaster_nama' => $iki->klaster,
-                    'klaster_bobot' => round((float) $iki->bobot, 2),
+                    'klaster_bobot' => round($bobotKlaster, 2),
                     'kode' => $iki->kode,
+                    'kode_tampil' => $kodeTampilKlaster,
                     'nama' => $iki->klaster,
                     'sifat_komponen' => $iki->sifatKomponen?->nama_komponen,
                     'kriteria' => $iki->kriteria,
                     'kode_iku' => $kodeIku,
                     'kode_iku_ringkas' => $kodeIkuRingkas,
                     'sistem_bukti' => $bukti,
-                    'bobot' => round((float) $iki->bobot, 2),
+                    'bobot' => round($bobotKlaster, 2),
                     'updated_at' => $iki->updated_at?->toJSON(),
                 ];
             }
@@ -250,6 +266,9 @@ class IkiService
                 'aktor' => $aktor->value,
                 'aktor_label' => $aktor->label(),
                 'plafon_bobot' => round($plafonBobot, 2),
+                'bobot_skp' => round($bobotSkp, 2),
+                'bobot_insentif' => round(max(0.0, $plafonBobot - $bobotSkp), 2),
+                'bobot_layanan' => round($bobotLayanan, 2),
                 'jumlah_klaster' => $daftar->count(),
                 'jumlah_komponen' => count($rows),
                 'jumlah_iku' => count($semuaKodeIku),
@@ -337,6 +356,7 @@ class IkiService
             'aktor_label' => $iki->aktor?->label(),
             'mendukung_sub' => (bool) $iki->aktor?->mendukungSub(),
             'kode' => $iki->kode,
+            'kode_tampil' => ($iki->aktor ?? AktorIki::Dosen)->formatKode((string) $iki->kode),
             'klaster' => $iki->klaster,
             'bobot' => $iki->bobot,
             'sifat_komponen' => $iki->sifatKomponen?->nama_komponen,

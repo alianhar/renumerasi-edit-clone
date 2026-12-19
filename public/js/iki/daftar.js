@@ -36,17 +36,31 @@
         return;
       }
       var elPlafon = root.querySelector('[data-kpi-plafon]');
+      var elPlafonKet = root.querySelector('[data-kpi-plafon-ket]');
       var elKlaster = root.querySelector('[data-kpi-klaster]');
+      var elLayanan = root.querySelector('[data-kpi-layanan]');
       var elIku = root.querySelector('[data-kpi-iku]');
       var elSistem = root.querySelector('[data-kpi-sistem]');
       var elSistemTotal = root.querySelector('[data-kpi-sistem-total]');
+      var elFooterBobot = root.querySelector('[data-footer-total-bobot]');
       var pillsWrap = root.querySelector('[data-klaster-pills]');
 
+      var plafonTeks = App.format.angka(stats.plafon_bobot, 0) + '%';
       if (elPlafon) {
-        elPlafon.textContent = App.format.angka(stats.plafon_bobot, 0) + '%';
+        elPlafon.textContent = plafonTeks;
+      }
+      if (elPlafonKet) {
+        elPlafonKet.textContent = App.format.angka(stats.bobot_skp || 0, 0) + '% SKP + ' +
+          App.format.angka(stats.bobot_insentif || 0, 0) + '% Insentif';
+      }
+      if (elFooterBobot) {
+        elFooterBobot.textContent = plafonTeks;
       }
       if (elKlaster) {
         elKlaster.textContent = stats.jumlah_klaster + ' / ' + stats.jumlah_komponen;
+      }
+      if (elLayanan) {
+        elLayanan.textContent = App.format.angka(stats.bobot_layanan || 0, 0) + '%';
       }
       if (elIku) {
         elIku.textContent = String(stats.jumlah_iku);
@@ -88,14 +102,18 @@
           responsivePriority: 1,
           className: 'min-w-[12rem]',
           render: function (kode, type, row) {
+            var kodeTampil = row.kode_tampil || kode || '';
             if (type !== 'display') {
-              return (row.klaster_kode || '') + ' ' + (kode || '') + ' ' + (row.nama || '') + ' ' + (row.klaster_nama || '');
+              return (row.klaster_kode || '') + ' ' + kodeTampil + ' ' + (kode || '') + ' ' + (row.nama || '') + ' ' + (row.klaster_nama || '');
             }
             var subInfo = row.is_sub
-              ? '<span class="block font-body text-body-sm text-on-surface-variant mt-0.5">Klaster ' + esc(row.klaster_kode) + ': ' + esc(row.klaster_nama) + '</span>'
+              ? '<span class="block font-body text-body-sm text-on-surface-variant mt-0.5">Klaster ' + esc(row.klaster_kode_tampil || row.klaster_kode) + ': ' + esc(row.klaster_nama) + '</span>'
               : '';
-            return '<span class="block font-mono text-mono-sm text-primary font-semibold">' + esc(kode) + '</span>' +
-              '<span class="block font-title text-title-md text-on-surface mt-0.5">' + esc(row.nama) + '</span>' + subInfo;
+            return '<div class="flex items-start gap-3">' +
+              '<span class="min-w-[3.5rem] px-2 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-mono text-mono-sm font-semibold text-center shrink-0">' + esc(kodeTampil) + '</span>' +
+              '<div class="min-w-0">' +
+              '<span class="block font-title text-title-md text-on-surface leading-snug">' + esc(row.nama) + '</span>' + subInfo +
+              '</div></div>';
           }
         },
         {
@@ -255,7 +273,7 @@
     function renderDetail(d) {
       var html = '<div class="flex flex-col gap-2">' +
         '<div class="flex flex-wrap items-center gap-2">' +
-        '<span class="font-mono text-mono-md text-primary">' + esc(d.kode) + '</span>' +
+        '<span class="font-mono text-mono-md text-primary">' + esc(d.kode_tampil || d.kode) + '</span>' +
         '<span class="ds-badge ds-badge-primary">' + esc(d.aktor_label) + '</span>' +
         '<span class="ds-badge ds-badge-success">Bobot ' + esc(App.format.persen(d.bobot)) + '</span>' +
         (d.sifat_komponen ? '<span class="ds-badge ds-badge-neutral">' + esc(d.sifat_komponen) + '</span>' : '') +
@@ -322,7 +340,7 @@
       var baris = list.table.rows().data().toArray().find(function (r) {
         return String(r.iki_id) === String(ikiId);
       });
-      var label = baris ? baris.klaster_kode : 'klaster ini';
+      var label = baris ? (baris.klaster_kode_tampil || baris.klaster_kode) : 'klaster ini';
 
       App.notify.confirmDelete('klaster IKI "' + label + '"').then(function (ok) {
         if (!ok) {
@@ -410,7 +428,7 @@
             '<div class="flex flex-wrap items-center justify-between gap-2">' +
             '<label class="inline-flex items-center gap-3 min-h-11 cursor-pointer">' +
             '<input type="checkbox" checked data-sim-klaster-toggle="' + esc(k.id) + '" class="w-5 h-5 accent-primary">' +
-            '<span class="font-title text-title-md text-on-surface"><span class="font-mono text-primary">' + esc(k.kode) + '</span> — ' + esc(k.klaster) + '</span></label>' +
+            '<span class="font-title text-title-md text-on-surface"><span class="font-mono text-primary">' + esc(k.kode_tampil || k.kode) + '</span> — ' + esc(k.klaster) + '</span></label>' +
             '<span class="ds-badge ds-badge-neutral tabular-nums">Plafon ' + esc(App.format.angka(k.bobot, 0)) + '%</span></div>' +
             '<div class="flex flex-col gap-2.5 pl-3 border-l-2 border-primary-container" data-sim-sub-wrap="' + esc(k.id) + '">' + subHtml + '</div>' +
             '</div>';
@@ -418,7 +436,7 @@
 
         return '<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest flex flex-col gap-2.5">' +
           '<div class="flex flex-wrap items-center justify-between gap-2">' +
-          '<span class="font-title text-title-md text-on-surface"><span class="ds-badge ds-badge-primary font-mono mr-1.5">' + esc(k.kode) + '</span>' + esc(k.klaster) + '</span>' +
+          '<span class="font-title text-title-md text-on-surface"><span class="ds-badge ds-badge-primary font-mono mr-1.5">' + esc(k.kode_tampil || k.kode) + '</span>' + esc(k.klaster) + '</span>' +
           '<span class="font-mono text-body-sm text-on-surface-variant tabular-nums">Maks ' + esc(App.format.angka(k.bobot, 0)) + '%</span></div>' +
           renderKontrolItem(k, 'klaster') + '</div>';
       }).join('');
@@ -524,7 +542,7 @@
 
           hasilSim.querySelector('[data-simulasi-rincian]').innerHTML = (d.klaster || []).map(function (k) {
             return '<div class="flex items-center justify-between gap-2 text-body-sm">' +
-              '<span class="font-body text-on-surface truncate"><strong class="font-mono text-primary">' + esc(k.kode) + '</strong> ' + esc(k.klaster) + '</span>' +
+              '<span class="font-body text-on-surface truncate"><strong class="font-mono text-primary">' + esc(k.kode_tampil || k.kode) + '</strong> ' + esc(k.klaster) + '</span>' +
               '<span class="font-mono text-on-surface tabular-nums whitespace-nowrap">' + esc(App.format.angka(k.skor, 2)) + '% / ' + esc(App.format.angka(k.bobot, 0)) + '%</span></div>';
           }).join('');
         })
