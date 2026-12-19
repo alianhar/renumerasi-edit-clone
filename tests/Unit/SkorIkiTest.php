@@ -3,10 +3,10 @@
 namespace Tests\Unit;
 
 use App\Enums\AktorIki;
+use App\Actions\Iki\SkorIki;
 use App\Models\Iki;
 use App\Models\SubIki;
 use App\Services\Iki\IkiService;
-use App\Services\Iki\SkorIki;
 use Illuminate\Support\Collection;
 use PHPUnit\Framework\TestCase;
 

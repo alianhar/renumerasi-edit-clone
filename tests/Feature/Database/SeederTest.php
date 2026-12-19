@@ -5,22 +5,28 @@ namespace Tests\Feature\Database;
 use App\Enums\AktorIki;
 use App\Enums\LevelPic;
 use App\Enums\Polaritas;
+use App\Models\GradeRemunerasi;
 use App\Models\Iki;
 use App\Models\IkiIku;
 use App\Models\Iku;
 use App\Models\IkuJabatan;
 use App\Models\IkuUnitKerja;
 use App\Models\Jabatan;
+use App\Models\JabatanRemunerasi;
+use App\Models\KebijakanRemunerasi;
 use App\Models\KelompokIndikator;
+use App\Models\RubrikRemunerasi;
 use App\Models\SasaranIndikator;
 use App\Models\SifatKomponen;
 use App\Models\SubIki;
 use App\Models\TahunAnggaran;
 use App\Models\UnitKerja;
 use App\Models\User;
+use App\Services\TahunAnggaranAktif;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -130,6 +136,47 @@ class SeederTest extends TestCase
         $this->assertSame(8, IkiIku::where('iki_id', $iki->id)->count());
     }
 
+    public function test_remunerasi_seed_matches_populated_excel_tariffs_and_keeps_200_locked(): void
+    {
+        $this->assertSame(1, KebijakanRemunerasi::count());
+        $this->assertSame('1.00', KebijakanRemunerasi::firstOrFail()->indeks_penyesuaian_p2);
+        $this->assertSame('3200.0000', KebijakanRemunerasi::firstOrFail()->pir);
+        $this->assertSame(6, JabatanRemunerasi::count());
+        $this->assertSame(4, GradeRemunerasi::count());
+        $this->assertSame(6, RubrikRemunerasi::count());
+        $this->assertSame(2, JabatanRemunerasi::where('aktor', AktorIki::Dosen)->count());
+        $this->assertSame(4, JabatanRemunerasi::where('aktor', AktorIki::Tendik)->count());
+        $nilaiJv = RubrikRemunerasi::whereHas('jabatanRemunerasi', function ($query): void {
+            $query->where('nama_jabatan', 'Rektor')->where('aktor', AktorIki::Dosen);
+        })->value('nilai_jv');
+
+        $this->assertSame('3000.0000', $nilaiJv);
+        $this->assertSame(0, RubrikRemunerasi::where('p2_maks_pengali', '>', 1.5)->count());
+        $this->assertSame(0, RubrikRemunerasi::whereNotNull('p2_200_syarat')->count());
+        $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
+    }
+
+    public function test_remunerasi_tariff_endpoint_applies_the_excel_formula(): void
+    {
+        $tahun = TahunAnggaran::where('tahun', 2026)->firstOrFail();
+        $admin = User::where('username', 'superadmin')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->withSession([TahunAnggaranAktif::SESSION_KEY => $tahun->id])
+            ->getJson(route('remunerasi.data', ['aktor' => AktorIki::Dosen->value]))
+            ->assertOk()
+            ->assertJsonFragment([
+                'nama_jabatan' => 'Rektor',
+                'grade' => 'Grade 17',
+                'nilai_jv' => '3000.0000',
+                'pir' => '3200.0000',
+                'jumlah_remun_100' => '9600000.0000',
+                'p1_tetap_bulanan' => '2880000.0000',
+                'p2_dasar' => '9600000.0000',
+                'p2_plafon_150' => '14400000.0000',
+            ]);
+    }
+
     public function test_demo_data_is_seeded_for_active_year_only(): void
     {
         $this->assertSame(3, User::where('role', User::ROLE_PEGAWAI)->count());
@@ -158,7 +205,7 @@ class SeederTest extends TestCase
 
     public function test_primary_keys_are_uuid_v7(): void
     {
-        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first()] as $model) {
+        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first(), JabatanRemunerasi::first(), GradeRemunerasi::first()] as $model) {
             $this->assertTrue(Str::isUuid($model->getKey(), 7), $model::class.' id bukan UUIDv7');
         }
     }
@@ -177,6 +224,7 @@ class SeederTest extends TestCase
             'users', 'tahun_anggaran', 'unit_kerja', 'jabatan', 'satuan', 'sumber_sistem', 'kelompok_indikator',
             'sasaran_indikator', 'iku', 'iku_unit_kerja', 'katalog_kegiatan', 'verifikator', 'iku_sumber_sistem',
             'dokumen_bukti', 'iku_jabatan', 'sifat_komponen', 'iki', 'sub_iki', 'iki_sistem_bukti', 'iki_iku',
+            'kebijakan_remunerasi', 'jabatan_remunerasi', 'grade_remunerasi', 'rubrik_remunerasi',
         ];
 
         return collect($tables)->mapWithKeys(fn (string $t) => [$t => \DB::table($t)->count()])->all();

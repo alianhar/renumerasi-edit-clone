@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Iki;
+namespace App\Actions\Iki;
 
 use App\Enums\AktorIki;
 use App\Models\Iki;
@@ -180,6 +180,38 @@ class SkorIki
             'plafon_total' => self::PLAFON_TOTAL,
             'klaster' => $rincian,
         ];
+    }
+
+    /**
+     * Struktur kontrol input untuk simulator IKI dan remunerasi.
+     *
+     * @param  Collection<int, Iki>  $daftarIki  sudah eager-load `subIki`
+     * @return list<array<string, mixed>>
+     */
+    public function strukturSkema(Collection $daftarIki): array
+    {
+        return $daftarIki->map(function (Iki $iki): array {
+            $subs = $iki->subIki->sortBy('kode')->values();
+            $punyaSub = $subs->isNotEmpty();
+
+            return [
+                'id' => $iki->id,
+                'kode' => $iki->kode,
+                'klaster' => $iki->klaster,
+                'bobot' => round((float) $iki->bobot, 2),
+                'punya_sub' => $punyaSub,
+                'strategi' => $punyaSub ? 'klaster_sub' : $this->strategiItem($iki),
+                'tiers' => $punyaSub ? [] : $this->tierItem($iki),
+                'sub_iki' => $subs->map(fn (SubIki $sub) => [
+                    'id' => $sub->id,
+                    'kode' => $sub->kode,
+                    'klaster' => $sub->klaster,
+                    'bobot' => round((float) $sub->bobot, 2),
+                    'strategi' => $this->strategiItem($sub),
+                    'tiers' => $this->tierItem($sub),
+                ])->all(),
+            ];
+        })->all();
     }
 
     /**

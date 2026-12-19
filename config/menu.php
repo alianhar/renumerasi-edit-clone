@@ -47,6 +47,16 @@ return [
         ],
     ],
     [
+        'label' => 'Remunerasi',
+        'ability' => 'admin',
+        'items' => [
+            ['label' => 'Master Jabatan Remunerasi', 'icon' => 'briefcase-business', 'route' => 'remunerasi.jabatan.index'],
+            ['label' => 'Master Grade Remunerasi', 'icon' => 'layers-3', 'route' => 'remunerasi.grade.index'],
+            ['label' => 'Rubrik Remunerasi Dosen', 'icon' => 'table-properties', 'route' => 'remunerasi.rubrik.index'],
+            ['label' => 'Simulator Remunerasi', 'icon' => 'calculator', 'route' => 'remunerasi.simulator.index'],
+        ],
+    ],
+    [
         'label' => 'Pengguna',
         'ability' => 'admin',
         'items' => [

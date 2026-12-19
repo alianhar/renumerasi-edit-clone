@@ -2,6 +2,7 @@
 
 namespace App\Services\Iki;
 
+use App\Actions\Iki\SkorIki;
 use App\Enums\AksiAudit;
 use App\Enums\AktorIki;
 use App\Models\Iki;
@@ -360,30 +361,7 @@ class IkiService
      */
     public function strukturSimulasi(AktorIki $aktor): array
     {
-        $daftar = $this->muatSkemaAktor($aktor);
-
-        return $daftar->map(function (Iki $iki): array {
-            $subs = $iki->subIki->sortBy('kode')->values();
-            $punyaSub = $subs->isNotEmpty();
-
-            return [
-                'id' => $iki->id,
-                'kode' => $iki->kode,
-                'klaster' => $iki->klaster,
-                'bobot' => round((float) $iki->bobot, 2),
-                'punya_sub' => $punyaSub,
-                'strategi' => $punyaSub ? 'klaster_sub' : $this->skor->strategiItem($iki),
-                'tiers' => $punyaSub ? [] : $this->skor->tierItem($iki),
-                'sub_iki' => $subs->map(fn (SubIki $sub) => [
-                    'id' => $sub->id,
-                    'kode' => $sub->kode,
-                    'klaster' => $sub->klaster,
-                    'bobot' => round((float) $sub->bobot, 2),
-                    'strategi' => $this->skor->strategiItem($sub),
-                    'tiers' => $this->skor->tierItem($sub),
-                ])->all(),
-            ];
-        })->all();
+        return $this->skor->strukturSkema(Iki::query()->skemaSimulasi($aktor)->get());
     }
 
     /**
@@ -394,7 +372,7 @@ class IkiService
      */
     public function simulasi(AktorIki $aktor, array $isian): array
     {
-        return $this->skor->hitungSkema($this->muatSkemaAktor($aktor), $isian);
+        return $this->skor->hitungSkema(Iki::query()->skemaSimulasi($aktor)->get(), $isian);
     }
 
     /**
@@ -588,31 +566,6 @@ class IkiService
             $iki->delete();
             $this->audit->catat(AksiAudit::Delete, $iki, sebelum: $sebelum);
         });
-    }
-
-    /**
-     * @return Collection<int, Iki>
-     */
-    private function muatSkemaAktor(AktorIki $aktor): Collection
-    {
-        return Iki::query()
-            ->where('aktor', $aktor->value)
-            ->select([
-                'id', 'aktor', 'kode', 'klaster', 'bobot',
-                'label_pengukuran_1', 'nilai_pengukuran_1_min', 'nilai_pengukuran_1_max', 'skor_pengukuran_1',
-                'label_pengukuran_2', 'nilai_pengukuran_2_min', 'nilai_pengukuran_2_max', 'skor_pengukuran_2',
-                'label_pengukuran_3', 'nilai_pengukuran_3_min', 'nilai_pengukuran_3_max', 'skor_pengukuran_3',
-            ])
-            ->with(['subIki' => fn ($q) => $q
-                ->select([
-                    'id', 'iki_id', 'aktor', 'kode', 'klaster', 'bobot',
-                    'label_pengukuran_1', 'nilai_pengukuran_1_min', 'nilai_pengukuran_1_max', 'skor_pengukuran_1',
-                    'label_pengukuran_2', 'nilai_pengukuran_2_min', 'nilai_pengukuran_2_max', 'skor_pengukuran_2',
-                    'label_pengukuran_3', 'nilai_pengukuran_3_min', 'nilai_pengukuran_3_max', 'skor_pengukuran_3',
-                ])
-                ->orderBy('kode')])
-            ->orderBy('kode')
-            ->get();
     }
 
     /**
