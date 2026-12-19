@@ -18,7 +18,7 @@ class GradeRemunerasiController extends Controller
     {
         Gate::authorize('viewAny', GradeRemunerasi::class);
 
-        return view('remunerasi.grade.index', ['pageTitle' => 'Master Grade Remunerasi']);
+        return view('remunerasi.grade.index', ['pageTitle' => 'Grade']);
     }
 
     public function data(): JsonResponse
@@ -27,12 +27,7 @@ class GradeRemunerasiController extends Controller
         $rows = $this->service->daftar()->map(fn (GradeRemunerasi $grade) => [
             'id' => $grade->id,
             'nama' => $grade->nama,
-            'nilai_min' => $grade->nilai_min,
-            'nilai_max' => $grade->nilai_max,
-            'rentang' => $grade->nilai_min === $grade->nilai_max
-                ? (string) $grade->nilai_min
-                : "{$grade->nilai_min}–{$grade->nilai_max}",
-            'rubrik_count' => $grade->rubrik_count,
+            'jabatan_count' => $grade->jabatan_count,
             'updated_at' => $grade->updated_at?->toJSON(),
         ]);
 

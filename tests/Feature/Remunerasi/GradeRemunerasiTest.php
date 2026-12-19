@@ -4,7 +4,7 @@ namespace Tests\Feature\Remunerasi;
 
 use App\Models\AuditLog;
 use App\Models\GradeRemunerasi;
-use App\Models\RubrikRemunerasi;
+use App\Models\Jabatan;
 use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -36,12 +36,10 @@ class GradeRemunerasiTest extends TestCase
         $this->actingAs($pegawai)->postJson(route('remunerasi.grade.store'), [])->assertForbidden();
     }
 
-    public function test_admin_can_view_grade_list_and_range(): void
+    public function test_admin_can_view_grade_list(): void
     {
         GradeRemunerasi::factory()->create([
-            'nama' => 'Grade 13–14',
-            'nilai_min' => 13,
-            'nilai_max' => 14,
+            'nama' => 'Grade 13',
         ]);
 
         $this->actingAs($this->admin())
@@ -53,9 +51,8 @@ class GradeRemunerasiTest extends TestCase
         $this->actingAs($this->admin())
             ->getJson(route('remunerasi.grade.data'))
             ->assertOk()
-            ->assertJsonPath('data.0.nama', 'Grade 13–14')
-            ->assertJsonPath('data.0.rentang', '13–14')
-            ->assertJsonPath('data.0.rubrik_count', 0);
+            ->assertJsonPath('data.0.nama', 'Grade 13')
+            ->assertJsonPath('data.0.jabatan_count', 0);
     }
 
     public function test_admin_can_create_update_and_audit_grade(): void
@@ -64,54 +61,44 @@ class GradeRemunerasiTest extends TestCase
 
         $created = $this->actingAs($admin)
             ->postJson(route('remunerasi.grade.store'), [
-                'nama' => ' Grade 13–14 ',
-                'nilai_min' => 13,
-                'nilai_max' => 14,
+                'nama' => ' Grade 13 ',
             ])
             ->assertCreated()
             ->assertJsonPath('success', true);
 
         $grade = GradeRemunerasi::findOrFail($created->json('data.id'));
-        $this->assertSame('Grade 13–14', $grade->nama);
+        $this->assertSame('Grade 13', $grade->nama);
         $this->assertSame($admin->id, AuditLog::where('entitas_id', $grade->id)->firstOrFail()->user_id);
 
         $this->actingAs($admin)
             ->putJson(route('remunerasi.grade.update', $grade), [
-                'nama' => 'Grade 13 sampai 14',
-                'nilai_min' => 13,
-                'nilai_max' => 14,
+                'nama' => 'Grade 13 baru',
                 'updated_at' => $grade->updated_at->toJSON(),
             ])
             ->assertOk()
             ->assertJsonPath('success', true);
 
-        $this->assertSame('Grade 13 sampai 14', $grade->fresh()->nama);
+        $this->assertSame('Grade 13 baru', $grade->fresh()->nama);
         $this->assertDatabaseHas('audit_log', ['entitas_id' => $grade->id, 'aksi' => 'UPDATE']);
     }
 
     public function test_validation_rejects_invalid_and_duplicate_grade(): void
     {
         $grade = GradeRemunerasi::factory()->create([
-            'nama' => 'Grade 13–14',
-            'nilai_min' => 13,
-            'nilai_max' => 14,
+            'nama' => 'Grade 13',
         ]);
         $admin = $this->admin();
 
         $this->actingAs($admin)
             ->postJson(route('remunerasi.grade.store'), [
                 'nama' => '',
-                'nilai_min' => 15,
-                'nilai_max' => 14,
             ])
             ->assertUnprocessable()
-            ->assertJsonStructure(['errors' => ['nama', 'nilai_max']]);
+            ->assertJsonStructure(['errors' => ['nama']]);
 
         $this->actingAs($admin)
             ->postJson(route('remunerasi.grade.store'), [
                 'nama' => $grade->nama,
-                'nilai_min' => 13,
-                'nilai_max' => 14,
             ])
             ->assertUnprocessable()
             ->assertJsonPath('errors.nama.0', 'Nama grade ini sudah ada.');
@@ -120,17 +107,13 @@ class GradeRemunerasiTest extends TestCase
     public function test_grade_name_cannot_be_reused_after_soft_delete(): void
     {
         $grade = GradeRemunerasi::factory()->create([
-            'nama' => 'Grade 13–14',
-            'nilai_min' => 13,
-            'nilai_max' => 14,
+            'nama' => 'Grade 13',
         ]);
         $grade->delete();
 
         $this->actingAs($this->admin())
             ->postJson(route('remunerasi.grade.store'), [
-                'nama' => 'Grade 13–14',
-                'nilai_min' => 13,
-                'nilai_max' => 14,
+                'nama' => 'Grade 13',
             ])
             ->assertUnprocessable()
             ->assertJsonPath('errors.nama.0', 'Nama grade ini sudah ada.');
@@ -139,50 +122,40 @@ class GradeRemunerasiTest extends TestCase
     public function test_unique_constraint_prevents_duplicate_grade_names(): void
     {
         GradeRemunerasi::factory()->create([
-            'nama' => 'Grade 13–14',
-            'nilai_min' => 13,
-            'nilai_max' => 14,
+            'nama' => 'Grade 13',
         ]);
 
         $this->expectException(QueryException::class);
         GradeRemunerasi::factory()->create([
-            'nama' => 'Grade 13–14',
-            'nilai_min' => 13,
-            'nilai_max' => 14,
+            'nama' => 'Grade 13',
         ]);
     }
 
-    public function test_grade_cannot_be_changed_or_deleted_when_used_by_rubrik(): void
+    public function test_grade_cannot_be_changed_or_deleted_when_used_by_jabatan(): void
     {
         $grade = GradeRemunerasi::factory()->create([
-            'nama' => 'Grade 13–14',
-            'nilai_min' => 13,
-            'nilai_max' => 14,
+            'nama' => 'Grade 13',
         ]);
-        $rubrik = RubrikRemunerasi::factory()->create(['grade_remunerasi_id' => $grade->id]);
-        $rubrik->delete();
+        Jabatan::factory()->create(['grade_remunerasi_id' => $grade->id]);
 
         $this->actingAs($this->admin())
             ->getJson(route('remunerasi.grade.data'))
             ->assertOk()
-            ->assertJsonPath('data.0.rubrik_count', 1);
+            ->assertJsonPath('data.0.jabatan_count', 1);
 
         $this->actingAs($this->admin())
             ->putJson(route('remunerasi.grade.update', $grade), [
                 'nama' => 'Grade Baru',
-                'nilai_min' => 14,
-                'nilai_max' => 15,
                 'updated_at' => $grade->updated_at->toJSON(),
             ])
             ->assertUnprocessable()
-            ->assertJsonPath('errors.grade.0', 'Grade ini sudah dipakai pada tarif remunerasi, jadi nilainya tidak dapat diubah.');
+            ->assertJsonPath('errors.grade.0', 'Grade ini sudah dipakai oleh jabatan, jadi namanya tidak dapat diubah.');
 
         $this->actingAs($this->admin())
             ->deleteJson(route('remunerasi.grade.destroy', $grade))
             ->assertUnprocessable()
             ->assertJsonPath('success', false);
 
-        $this->assertSoftDeleted($rubrik);
         $this->assertNotSoftDeleted($grade);
     }
 
@@ -196,8 +169,6 @@ class GradeRemunerasiTest extends TestCase
         $this->actingAs($this->admin())
             ->putJson(route('remunerasi.grade.update', $grade), [
                 'nama' => 'Grade dari form lama',
-                'nilai_min' => $grade->nilai_min,
-                'nilai_max' => $grade->nilai_max,
                 'updated_at' => $updatedAt,
             ])
             ->assertConflict()

@@ -19,13 +19,12 @@
       url: urls.urlData,
       columns: [
         { data: 'nama', responsivePriority: 1, render: App.table.text },
-        { data: 'rentang', responsivePriority: 2, render: App.table.text },
         {
-          data: 'rubrik_count',
+          data: 'jabatan_count',
           className: 'ds-num dt-body-left',
           responsivePriority: 3,
           render: function (jumlah, type) {
-            return type === 'display' ? App.table.esc(jumlah + ' tarif') : Number(jumlah);
+            return type === 'display' ? App.table.esc(jumlah + ' jabatan') : Number(jumlah);
           }
         },
         {

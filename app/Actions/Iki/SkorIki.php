@@ -10,15 +10,11 @@ use Illuminate\Support\Collection;
 /**
  * Satu sumber kebenaran perhitungan skor IKI (ENGINEERING.md §7, DATABASE.md §2).
  * Tanpa eval: menggunakan 4 strategi terkode (persen_skp, proporsional_alpa, tier, checklist)
- * dengan plafon 150% (80% SKP + 70% insentif).
+ * dengan batas skor total yang dapat diatur pada pengaturan remunerasi.
  */
 class SkorIki
 {
-    public const PLAFON_SKP = 80.0;
-
-    public const PLAFON_INSENTIF = 70.0;
-
-    public const PLAFON_TOTAL = 150.0;
+    public const PLAFON_TOTAL = 200.0;
 
     /** Jumlah hari kerja pembagi rumus kehadiran Tendik IKI-2A (DATABASE.md §2). */
     public const HARI_KERJA_ALPA = 21;
@@ -51,7 +47,7 @@ class SkorIki
     /**
      * Ekstrak daftar tingkat pengukuran (1..3) yang terisi pada item IKI/Sub IKI.
      *
-     * @return list<array{slot: int, label: string, min: ?float, max: ?float, skor: float}>
+     * @return list<array{slot: int, label: string, deskripsi: string, min: ?float, max: ?float, skor: float}>
      */
     public function tierItem(Iki|SubIki $item): array
     {
@@ -70,6 +66,7 @@ class SkorIki
             $tiers[] = [
                 'slot' => $n,
                 'label' => (string) $label,
+                'deskripsi' => (string) ($item->{"deskripsi_pengukuran_{$n}"} ?: $label),
                 'min' => $min !== null ? (float) $min : null,
                 'max' => $max !== null ? (float) $max : null,
                 'skor' => round((float) $skor, 2),
@@ -104,7 +101,7 @@ class SkorIki
      * @param  array{klaster?: array<string, mixed>, sub?: array<string, mixed>}  $isian
      * @return array<string, mixed>
      */
-    public function hitungSkema(Collection $daftarIki, array $isian): array
+    public function hitungSkema(Collection $daftarIki, array $isian, float $plafonTotal = self::PLAFON_TOTAL): array
     {
         $isianKlaster = is_array($isian['klaster'] ?? null) ? $isian['klaster'] : [];
         $isianSub = is_array($isian['sub'] ?? null) ? $isian['sub'] : [];
@@ -112,6 +109,8 @@ class SkorIki
         $rincian = [];
         $skorSkp = 0.0;
         $skorInsentif = 0.0;
+        $plafonSkp = 0.0;
+        $plafonInsentif = 0.0;
 
         foreach ($daftarIki as $iki) {
             $bobotKlaster = round(max(0.0, (float) ($iki->bobot ?? 0)), 2);
@@ -150,8 +149,10 @@ class SkorIki
 
             if (in_array(strtoupper((string) $iki->kode), ['IKI-1', 'IKI-T1'], true)) {
                 $skorSkp += $skorKlaster;
+                $plafonSkp += $bobotKlaster;
             } else {
                 $skorInsentif += $skorKlaster;
+                $plafonInsentif += $bobotKlaster;
             }
 
             $aktorEnum = $iki->aktor instanceof AktorIki ? $iki->aktor : AktorIki::tryFrom((string) $iki->aktor);
@@ -171,17 +172,20 @@ class SkorIki
             ];
         }
 
-        $skorSkp = round(min(self::PLAFON_SKP, $skorSkp), 2);
-        $skorInsentif = round(min(self::PLAFON_INSENTIF, $skorInsentif), 2);
-        $totalSkor = round(min(self::PLAFON_TOTAL, $skorSkp + $skorInsentif), 2);
+        $skorSkp = round(min($plafonSkp, $skorSkp), 2);
+        $skorInsentif = round(min($plafonInsentif, $skorInsentif), 2);
+        $plafonSkp = round($plafonSkp, 2);
+        $plafonInsentif = round($plafonInsentif, 2);
+        $plafonTotal = max(0.0, $plafonTotal);
+        $totalSkor = round(min($plafonTotal, $skorSkp + $skorInsentif), 2);
 
         return [
             'skor_skp' => $skorSkp,
             'skor_insentif' => $skorInsentif,
             'total_skor' => $totalSkor,
-            'plafon_skp' => self::PLAFON_SKP,
-            'plafon_insentif' => self::PLAFON_INSENTIF,
-            'plafon_total' => self::PLAFON_TOTAL,
+            'plafon_skp' => $plafonSkp,
+            'plafon_insentif' => $plafonInsentif,
+            'plafon_total' => $plafonTotal,
             'klaster' => $rincian,
         ];
     }
@@ -206,6 +210,7 @@ class SkorIki
                 'kode' => $iki->kode,
                 'kode_tampil' => $kodeTampil,
                 'klaster' => $iki->klaster,
+                'kriteria' => $iki->kriteria,
                 'bobot' => round((float) $iki->bobot, 2),
                 'punya_sub' => $punyaSub,
                 'strategi' => $punyaSub ? 'klaster_sub' : $this->strategiItem($iki),
@@ -214,6 +219,7 @@ class SkorIki
                     'id' => $sub->id,
                     'kode' => $sub->kode,
                     'klaster' => $sub->klaster,
+                    'kriteria' => $sub->kriteria,
                     'bobot' => round((float) $sub->bobot, 2),
                     'strategi' => $this->strategiItem($sub),
                     'tiers' => $this->tierItem($sub),

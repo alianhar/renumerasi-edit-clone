@@ -27,8 +27,6 @@ class SimpanGradeRemunerasiRequest extends FormRequest
                 'required', 'string', 'max:50',
                 Rule::unique('grade_remunerasi', 'nama')->ignore($grade?->getKey()),
             ],
-            'nilai_min' => ['required', 'integer', 'between:1,99'],
-            'nilai_max' => ['required', 'integer', 'between:1,99', 'gte:nilai_min'],
             'updated_at' => $grade ? ['required', 'date'] : ['nullable', 'prohibited'],
         ];
     }
@@ -40,11 +38,6 @@ class SimpanGradeRemunerasiRequest extends FormRequest
             'nama.required' => 'Nama grade wajib diisi.',
             'nama.max' => 'Nama grade maksimal 50 karakter.',
             'nama.unique' => 'Nama grade ini sudah ada.',
-            'nilai_min.required' => 'Nilai grade terendah wajib diisi.',
-            'nilai_min.between' => 'Nilai grade terendah harus antara 1 dan 99.',
-            'nilai_max.required' => 'Nilai grade tertinggi wajib diisi.',
-            'nilai_max.between' => 'Nilai grade tertinggi harus antara 1 dan 99.',
-            'nilai_max.gte' => 'Nilai grade tertinggi tidak boleh lebih kecil dari nilai terendah.',
             'updated_at.required' => 'Muat ulang data grade sebelum menyimpan perubahan.',
         ];
     }
@@ -54,8 +47,6 @@ class SimpanGradeRemunerasiRequest extends FormRequest
     {
         return [
             'nama' => 'nama grade',
-            'nilai_min' => 'nilai grade terendah',
-            'nilai_max' => 'nilai grade tertinggi',
         ];
     }
 

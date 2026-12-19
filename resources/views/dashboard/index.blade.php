@@ -173,7 +173,7 @@
                     </svg>
                 </span>
                 <p class="font-title text-title-md text-on-surface">IKI Dosen</p>
-                <p class="font-body text-body-sm text-on-surface-variant">Plafon 150%</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Plafon 200%</p>
             </a>
         </section>
 

@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Table('simulasi_remunerasi')]
 #[Fillable([
-    'user_id', 'tahun_anggaran_id', 'rubrik_remunerasi_id', 'nama_skenario', 'aktor',
+    'user_id', 'tahun_anggaran_id', 'jabatan_id', 'rubrik_remunerasi_id', 'nama_skenario', 'aktor',
     'nama_jabatan', 'grade', 'isian_iki', 'hasil',
 ])]
 class SimulasiRemunerasi extends Model
@@ -42,5 +42,10 @@ class SimulasiRemunerasi extends Model
     public function rubrikRemunerasi(): BelongsTo
     {
         return $this->belongsTo(RubrikRemunerasi::class);
+    }
+
+    public function jabatan(): BelongsTo
+    {
+        return $this->belongsTo(Jabatan::class);
     }
 }

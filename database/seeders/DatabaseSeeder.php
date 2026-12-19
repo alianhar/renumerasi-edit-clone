@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             MasterSeeder::class,
             IkuSeeder::class,
             IkiSeeder::class,
-            RubrikRemunerasiSeeder::class,
+            JabatanTarifSeeder::class,
         ]);
 
         if (app()->environment(['local', 'testing'])) {

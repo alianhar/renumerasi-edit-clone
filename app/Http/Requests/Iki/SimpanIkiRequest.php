@@ -84,7 +84,7 @@ class SimpanIkiRequest extends FormRequest
                 ? ['prohibited']
                 : ['nullable', 'uuid', Rule::exists('iki', 'id')->whereNull('deleted_at')],
             'klaster' => ['required', 'string', 'max:255'],
-            'bobot' => ['required', 'numeric', $adalahSub ? 'min:0.01' : 'min:0', 'max:150'],
+            'bobot' => ['required', 'numeric', $adalahSub ? 'min:0.01' : 'min:0', 'max:200'],
             'sifat_komponen_id' => ['nullable', 'uuid', Rule::exists('sifat_komponen', 'id')->whereNull('deleted_at')],
             'kriteria' => [$adalahSub ? 'required' : 'nullable', 'string', 'max:5000'],
             'sumber_sistem_ids' => ['nullable', 'array'],
@@ -98,7 +98,7 @@ class SimpanIkiRequest extends FormRequest
             $rules["label_pengukuran_{$n}"] = ['nullable', 'string', 'max:255'];
             $rules["nilai_pengukuran_{$n}_min"] = ['nullable', 'numeric'];
             $rules["nilai_pengukuran_{$n}_max"] = ['nullable', 'numeric'];
-            $rules["skor_pengukuran_{$n}"] = ['nullable', 'numeric', 'min:0', 'max:150'];
+            $rules["skor_pengukuran_{$n}"] = ['nullable', 'numeric', 'min:0', 'max:200'];
         }
 
         return $rules;
@@ -149,7 +149,7 @@ class SimpanIkiRequest extends FormRequest
             'bobot.required' => 'Bobot plafon wajib diisi.',
             'bobot.numeric' => 'Bobot harus berupa angka (persen).',
             'bobot.min' => 'Bobot tidak boleh negatif.',
-            'bobot.max' => 'Bobot maksimal 150%.',
+            'bobot.max' => 'Bobot maksimal 200%.',
             'updated_at.required' => 'Data versi terakhir tidak lengkap. Muat ulang halaman lalu coba lagi.',
         ];
     }

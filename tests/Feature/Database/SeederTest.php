@@ -5,17 +5,16 @@ namespace Tests\Feature\Database;
 use App\Enums\AktorIki;
 use App\Enums\LevelPic;
 use App\Enums\Polaritas;
+use App\Models\AppSetting;
 use App\Models\GradeRemunerasi;
+use App\Models\GolonganPangkat;
 use App\Models\Iki;
 use App\Models\IkiIku;
 use App\Models\Iku;
 use App\Models\IkuJabatan;
 use App\Models\IkuUnitKerja;
 use App\Models\Jabatan;
-use App\Models\JabatanRemunerasi;
-use App\Models\KebijakanRemunerasi;
 use App\Models\KelompokIndikator;
-use App\Models\RubrikRemunerasi;
 use App\Models\SasaranIndikator;
 use App\Models\SifatKomponen;
 use App\Models\SubIki;
@@ -114,18 +113,28 @@ class SeederTest extends TestCase
     {
         $tendikIki2 = Iki::where('kode', 'IKI-2')->where('aktor', AktorIki::Tendik)->firstOrFail();
 
-        $this->assertSame('30.00', $tendikIki2->bobot);
+        $this->assertSame('40.00', $tendikIki2->bobot);
         $this->assertSame('Wajib', $tendikIki2->sifatKomponen->nama_komponen);
         $this->assertSame(0, $tendikIki2->subIki()->count());
-        $this->assertSame(['30.00', '20.00', '10.00'], [
+        $this->assertSame(['40.00', '26.67', '13.33'], [
             $tendikIki2->skor_pengukuran_1, $tendikIki2->skor_pengukuran_2, $tendikIki2->skor_pengukuran_3,
         ]);
+        $this->assertSame($tendikIki2->label_pengukuran_1, $tendikIki2->deskripsi_pengukuran_1);
         $this->assertSame('80.0000', $tendikIki2->nilai_pengukuran_1_min);
         $this->assertSame('69.9900', $tendikIki2->nilai_pengukuran_3_max);
 
+        $dosenIki3a = SubIki::where('kode', 'IKI-3A')->firstOrFail();
+        $this->assertSame($dosenIki3a->label_pengukuran_1, $dosenIki3a->deskripsi_pengukuran_1);
+
         $iki1 = Iki::where('aktor', AktorIki::Dosen)->where('kode', 'IKI-1')->firstOrFail();
-        $this->assertSame('80.00', $iki1->bobot);
+        $this->assertSame('106.67', $iki1->bobot);
         $this->assertSame('Wajib Dasar', $iki1->sifatKomponen->nama_komponen);
+        $this->assertSame(200.0, round((float) Iki::where('aktor', AktorIki::Dosen)->sum('bobot'), 2));
+        $this->assertSame(200.0, round((float) Iki::where('aktor', AktorIki::Tendik)->sum('bobot'), 2));
+
+        $dosenIki2 = Iki::where('aktor', AktorIki::Dosen)->where('kode', 'IKI-2')->firstOrFail();
+        $this->assertSame('26.67', $dosenIki2->bobot);
+        $this->assertSame(26.67, round((float) SubIki::where('iki_id', $dosenIki2->id)->sum('bobot'), 2));
     }
 
     public function test_iki_is_mapped_to_iku_in_every_year(): void
@@ -136,34 +145,41 @@ class SeederTest extends TestCase
         $this->assertSame(8, IkiIku::where('iki_id', $iki->id)->count());
     }
 
-    public function test_remunerasi_seed_matches_populated_excel_tariffs_and_keeps_200_locked(): void
+    public function test_remunerasi_seed_uses_unified_jabatan_master_and_global_settings(): void
     {
-        $this->assertSame(1, KebijakanRemunerasi::count());
-        $this->assertSame('1.00', KebijakanRemunerasi::firstOrFail()->indeks_penyesuaian_p2);
-        $this->assertSame('3200.0000', KebijakanRemunerasi::firstOrFail()->pir);
-        $this->assertSame(6, JabatanRemunerasi::count());
-        $this->assertSame(4, GradeRemunerasi::count());
-        $this->assertSame(6, RubrikRemunerasi::count());
-        $this->assertSame(2, JabatanRemunerasi::where('aktor', AktorIki::Dosen)->count());
-        $this->assertSame(4, JabatanRemunerasi::where('aktor', AktorIki::Tendik)->count());
-        $nilaiJv = RubrikRemunerasi::whereHas('jabatanRemunerasi', function ($query): void {
-            $query->where('nama_jabatan', 'Rektor')->where('aktor', AktorIki::Dosen);
-        })->value('nilai_jv');
-
-        $this->assertSame('3000.0000', $nilaiJv);
-        $this->assertSame(0, RubrikRemunerasi::where('p2_maks_pengali', '>', 1.5)->count());
-        $this->assertSame(0, RubrikRemunerasi::whereNotNull('p2_200_syarat')->count());
+        $setting = AppSetting::where('setting_key', AppSetting::GLOBAL_KEY)->firstOrFail();
+        $this->assertNull($setting->pir);
+        $this->assertSame('200.00', $setting->p2_plafon_persen);
+        $this->assertSame(7, GradeRemunerasi::count());
+        $this->assertSame(4, Jabatan::whereNotNull('jv')->count());
+        $this->assertSame('3000.0000', Jabatan::where('nama_jabatan', 'Rektor')->value('jv'));
+        $this->assertSame('Grade 17', Jabatan::where('nama_jabatan', 'Rektor')->firstOrFail()->gradeRemunerasi->nama);
         $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
     }
 
-    public function test_remunerasi_tariff_endpoint_applies_the_excel_formula(): void
+    public function test_rubrik_structure_endpoint_returns_seeded_iki_for_each_actor(): void
     {
         $tahun = TahunAnggaran::where('tahun', 2026)->firstOrFail();
         $admin = User::where('username', 'superadmin')->firstOrFail();
 
+        foreach (AktorIki::cases() as $aktor) {
+            $this->actingAs($admin)
+                ->withSession([TahunAnggaranAktif::SESSION_KEY => $tahun->id])
+                ->getJson(route('remunerasi.struktur', ['aktor' => $aktor->value]))
+                ->assertOk()
+                ->assertJsonCount(5, 'data.klaster');
+        }
+    }
+
+    public function test_remunerasi_job_endpoint_applies_global_formula(): void
+    {
+        $tahun = TahunAnggaran::where('tahun', 2026)->firstOrFail();
+        $admin = User::where('username', 'superadmin')->firstOrFail();
+        AppSetting::where('setting_key', AppSetting::GLOBAL_KEY)->update(['pir' => '3200.0000']);
+
         $this->actingAs($admin)
             ->withSession([TahunAnggaranAktif::SESSION_KEY => $tahun->id])
-            ->getJson(route('remunerasi.data', ['aktor' => AktorIki::Dosen->value]))
+            ->getJson(route('remunerasi.data'))
             ->assertOk()
             ->assertJsonFragment([
                 'nama_jabatan' => 'Rektor',
@@ -172,8 +188,8 @@ class SeederTest extends TestCase
                 'pir' => '3200.0000',
                 'jumlah_remun_100' => '9600000.0000',
                 'p1_tetap_bulanan' => '2880000.0000',
-                'p2_dasar' => '9600000.0000',
-                'p2_plafon_150' => '14400000.0000',
+                'p2_dasar' => '6720000.0000',
+                'p2_plafon' => '13440000.0000',
             ]);
     }
 
@@ -205,7 +221,7 @@ class SeederTest extends TestCase
 
     public function test_primary_keys_are_uuid_v7(): void
     {
-        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first(), JabatanRemunerasi::first(), GradeRemunerasi::first()] as $model) {
+        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first(), GradeRemunerasi::first(), AppSetting::first(), GolonganPangkat::factory()->create()] as $model) {
             $this->assertTrue(Str::isUuid($model->getKey(), 7), $model::class.' id bukan UUIDv7');
         }
     }

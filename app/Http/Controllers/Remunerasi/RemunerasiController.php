@@ -27,7 +27,7 @@ class RemunerasiController extends Controller
         Gate::authorize('viewAny', RubrikRemunerasi::class);
 
         return view('remunerasi.rubrik', [
-            'pageTitle' => 'Rubrik Remunerasi Dosen',
+            'pageTitle' => 'Rubrik Remunerasi',
             'aktorList' => AktorIki::cases(),
             ...$this->service->informasiPeriode(),
         ]);
@@ -50,17 +50,18 @@ class RemunerasiController extends Controller
         ]);
     }
 
-    public function data(Request $request): JsonResponse
+    public function data(): JsonResponse
     {
         Gate::authorize('viewAny', RubrikRemunerasi::class);
-        $aktor = AktorIki::tryFrom((string) $request->query('aktor', AktorIki::Dosen->value)) ?? AktorIki::Dosen;
-        $daftar = $this->service->daftar($aktor);
+        $daftar = $this->service->daftar();
 
         $rows = $daftar['rows'];
 
-        return $this->success('Rubrik remunerasi dimuat.', $rows, meta: [
+        return $this->success('Daftar jabatan remunerasi dimuat.', $rows, meta: [
             'tahun' => $daftar['tahun'],
-            'indeks_penyesuaian' => $daftar['indeks'],
+            'pir' => $daftar['pir'],
+            'plafon' => $daftar['plafon'],
+            'konfigurasi_lengkap' => $daftar['konfigurasi_lengkap'],
             'terpotong' => $rows->count() >= RemunerasiService::BATAS_BARIS,
         ]);
     }
@@ -82,10 +83,9 @@ class RemunerasiController extends Controller
         $data = $request->validated();
         $hasil = $this->service->simulasi(
             AktorIki::from($data['aktor']),
-            $data['tarif_id'],
+            $data['jabatan_id'],
             StatusBkd::from($data['status_bkd']),
             ['klaster' => $data['klaster'] ?? [], 'sub' => $data['sub'] ?? []],
-            filter_var($data['syarat_200_terpenuhi'] ?? false, FILTER_VALIDATE_BOOLEAN),
         );
 
         return $this->success('Estimasi remunerasi berhasil dihitung. Hasil ini hanya simulasi.', $hasil);
@@ -109,10 +109,9 @@ class RemunerasiController extends Controller
             (string) $request->user()->getKey(),
             $data['nama_skenario'] ?? null,
             AktorIki::from($data['aktor']),
-            $data['tarif_id'],
+            $data['jabatan_id'],
             StatusBkd::from($data['status_bkd']),
             ['klaster' => $data['klaster'] ?? [], 'sub' => $data['sub'] ?? []],
-            filter_var($data['syarat_200_terpenuhi'] ?? false, FILTER_VALIDATE_BOOLEAN),
         );
 
         return $this->success('Simulasi berhasil disimpan ke daftar perbandingan.', $perbandingan, 201);

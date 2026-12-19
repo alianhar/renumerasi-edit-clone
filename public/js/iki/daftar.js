@@ -493,19 +493,6 @@
       hitungSimulasi();
     }
 
-    function predikatSkor(total) {
-      if (total >= 130) {
-        return { label: 'Istimewa', cls: 'ds-badge-success' };
-      }
-      if (total >= 90) {
-        return { label: 'Baik', cls: 'ds-badge-primary' };
-      }
-      if (total >= 70) {
-        return { label: 'Cukup', cls: 'ds-badge-warning' };
-      }
-      return { label: 'Perlu Pembinaan', cls: 'ds-badge-neutral' };
-    }
-
     function hitungSimulasi() {
       errorSim.classList.add('hidden');
       var klasterPayload = {};
@@ -530,15 +517,14 @@
       }, { globalError: false })
         .done(function (response) {
           var d = response.data;
-          var p = predikatSkor(d.total_skor);
           var badge = hasilSim.querySelector('[data-simulasi-predikat]');
-          badge.className = 'ds-badge ' + p.cls;
-          badge.textContent = p.label;
+          badge.className = 'ds-badge ds-badge-primary';
+          badge.textContent = 'Skor IKI';
 
           hasilSim.querySelector('[data-simulasi-total]').textContent = App.format.persen(d.total_skor);
           hasilSim.querySelector('[data-simulasi-skp]').textContent = App.format.persen(d.skor_skp);
           hasilSim.querySelector('[data-simulasi-insentif]').textContent = App.format.persen(d.skor_insentif);
-          hasilSim.querySelector('[data-simulasi-bar]').style.width = Math.min(100, Math.max(0, (d.total_skor / 150) * 100)) + '%';
+          hasilSim.querySelector('[data-simulasi-bar]').style.width = Math.min(100, Math.max(0, (d.total_skor / d.plafon_total) * 100)) + '%';
 
           hasilSim.querySelector('[data-simulasi-rincian]').innerHTML = (d.klaster || []).map(function (k) {
             return '<div class="flex items-center justify-between gap-2 text-body-sm">' +

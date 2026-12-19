@@ -7,9 +7,9 @@
         data-url-store="{{ route('remunerasi.grade.store') }}"
         data-url-item="{{ route('remunerasi.grade.update', ['gradeRemunerasi' => '__ID__']) }}">
 
-        <x-page-header title="Master Grade Remunerasi"
-            description="Kelola grade atau rentang grade yang dipakai sebagai acuan rubrik remunerasi."
-            :breadcrumbs="[['label' => 'Remunerasi'], ['label' => 'Master Grade Remunerasi']]">
+        <x-page-header title="Grade"
+            description="Kelola tingkat grade yang digunakan pada master jabatan."
+            :breadcrumbs="[['label' => 'Remunerasi'], ['label' => 'Grade']]">
             <x-slot:actions>
                 <x-button icon="plus" data-action="create">Tambah Grade</x-button>
             </x-slot:actions>
@@ -19,8 +19,7 @@
             <thead>
                 <tr>
                     <th>Nama Grade</th>
-                    <th>Rentang Nilai</th>
-                    <th>Jumlah Tarif</th>
+                    <th>Jumlah Jabatan</th>
                     <th>Aksi</th>
                 </tr>
             </thead>

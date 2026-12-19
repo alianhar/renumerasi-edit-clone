@@ -6,8 +6,8 @@
         ? 'Struktur Indikator Kinerja Individu (IKI) Tenaga Kependidikan'
         : 'Struktur Indikator Kinerja Individu (IKI) Dosen';
     $deskripsiHalaman = $adalahTendik
-        ? 'Pemetaan klaster kinerja Tenaga Kependidikan (Tendik) ASN & BLU mencakup kepatuhan SKP, kedisiplinan & layanan prima, pengembangan kompetensi, serta kepakaran kelembagaan dengan plafon bobot maksimal 150%.'
-        : 'Pemetaan klaster dan sub-komponen IKI Dosen (Tridharma), pemetaan kode IKU institusional, sumber bukti digital, serta plafon bobot maksimal 150% (80% SKP + 70% insentif).';
+        ? 'Pemetaan klaster kinerja Tenaga Kependidikan (Tendik) ASN & BLU mencakup kepatuhan SKP, kedisiplinan & layanan prima, pengembangan kompetensi, serta kepakaran kelembagaan dengan plafon bobot maksimal 200%.'
+        : 'Pemetaan klaster dan sub-komponen IKI Dosen (Tridharma), pemetaan kode IKU institusional, sumber bukti digital, serta plafon bobot maksimal 200%.';
     $labelBreadcrumb = $adalahTendik ? 'IKI Tendik' : 'IKI Dosen';
     $tahunLabel = $tahunAktif ? 'TA '.$tahunAktif : 'TA Berjalan';
     $plafonTeks = number_format($stats['plafon_bobot'], 0, ',', '.').'%';

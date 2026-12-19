@@ -3,6 +3,7 @@
 namespace App\Services\Master;
 
 use App\Enums\AksiAudit;
+use App\Models\GradeRemunerasi;
 use App\Models\Jabatan;
 use App\Services\AuditLogger;
 use Illuminate\Database\Eloquent\Collection;
@@ -21,7 +22,7 @@ class JabatanService
     public const BATAS_BARIS = 2000;
 
     /** Kolom yang boleh masuk audit_log. */
-    private const AUDIT_KOLOM = ['kode_jabatan', 'nama_jabatan'];
+    private const AUDIT_KOLOM = ['kode_jabatan', 'nama_jabatan', 'grade_remunerasi_id', 'jv'];
 
     public function __construct(private readonly AuditLogger $audit) {}
 
@@ -31,8 +32,19 @@ class JabatanService
     public function daftar(): Collection
     {
         return Jabatan::query()
-            ->select(['id', 'kode_jabatan', 'nama_jabatan', 'updated_at'])
+            ->select(['id', 'kode_jabatan', 'nama_jabatan', 'grade_remunerasi_id', 'jv', 'updated_at'])
+            ->with('gradeRemunerasi:id,nama')
             ->orderBy('kode_jabatan')
+            ->limit(self::BATAS_BARIS)
+            ->get();
+    }
+
+    /** @return Collection<int, GradeRemunerasi> */
+    public function daftarGrade(): Collection
+    {
+        return GradeRemunerasi::query()
+            ->select(['id', 'nama'])
+            ->orderBy('nama')
             ->limit(self::BATAS_BARIS)
             ->get();
     }
@@ -46,6 +58,8 @@ class JabatanService
             $jabatan = Jabatan::create([
                 'kode_jabatan' => $data['kode_jabatan'],
                 'nama_jabatan' => $data['nama_jabatan'],
+                'grade_remunerasi_id' => $data['grade_remunerasi_id'] ?? null,
+                'jv' => $data['jv'] ?? null,
             ]);
             $this->audit->catat(AksiAudit::Create, $jabatan, sesudah: $jabatan->only(self::AUDIT_KOLOM));
 
@@ -69,6 +83,8 @@ class JabatanService
             $jabatan->update([
                 'kode_jabatan' => $data['kode_jabatan'],
                 'nama_jabatan' => $data['nama_jabatan'],
+                'grade_remunerasi_id' => $data['grade_remunerasi_id'] ?? null,
+                'jv' => $data['jv'] ?? null,
             ]);
             $this->audit->catat(AksiAudit::Update, $jabatan, $sebelum, $jabatan->only(self::AUDIT_KOLOM));
 

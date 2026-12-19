@@ -2,6 +2,7 @@
   'use strict';
 
   $(function () {
+    var batasWaktuPermintaan = 15000;
     var App = window.App;
     var root = document.querySelector('[data-remun-page]');
     if (!root) {
@@ -23,6 +24,7 @@
     var errorBox = root.querySelector('[data-simulasi-error]');
     var selectTarif = root.querySelector('[data-tarif-select]');
     var tombolSimpan = root.querySelector('[data-simpan-perbandingan]');
+    var petunjukPilihJabatan = root.querySelector('[data-pilih-jabatan-hint]');
     var tabelPerbandingan = App.table.create('#tabel-perbandingan-remunerasi', {
       url: urls.urlPerbandingan,
       columns: [
@@ -45,8 +47,7 @@
             return type === 'display' ? App.table.esc(App.format.persen(nilai)) : Number(nilai);
           }
         },
-        { data: 'predikat', responsivePriority: 5, render: App.table.text },
-        { data: 'status_bkd', responsivePriority: 6, render: renderStatusBkd },
+        { data: 'status_bkd', responsivePriority: 5, render: renderStatusBkd },
         { data: 'p1_tetap_bulanan', className: 'ds-num dt-body-left', responsivePriority: 7, render: renderRupiah },
         { data: 'p2_dibayar', className: 'ds-num dt-body-left', responsivePriority: 8, render: renderRupiah },
         { data: 'total_estimasi', className: 'ds-num dt-body-left', responsivePriority: 4, render: renderRupiah },
@@ -108,7 +109,8 @@
       selectTarif.replaceChildren(new Option('Memuat pilihan jabatan…', ''));
       selectTarif.disabled = true;
       root.querySelector('[data-rubrik-state]').textContent = 'Memuat pilihan jabatan…';
-      root.querySelector('[data-target-iki]').textContent = 'Target publikasi jabatan ditampilkan sebagai panduan, bukan syarat otomatis.';
+      root.querySelector('[data-target-iki]').textContent = 'Pilihan jabatan memerlukan Grade dan nilai JV.';
+      petunjukPilihJabatan.textContent = 'Memuat pilihan jabatan untuk mengaktifkan pengaturan capaian IKI…';
       resetHasil('Pilih jabatan dan isi capaian untuk menghitung estimasi.');
 
       $.ajax({
@@ -116,6 +118,7 @@
         method: 'GET',
         dataType: 'json',
         data: { aktor: aktor },
+        timeout: batasWaktuPermintaan,
         globalError: false
       }).done(function (response) {
         if (requestId !== urutanRubrik) {
@@ -125,7 +128,7 @@
         var rows = response.data || [];
         selectTarif._rubrik = rows;
         selectTarif.replaceChildren(new Option(
-          rows.length ? 'Pilih jabatan' : 'Tarif belum tersedia',
+          rows.length ? 'Pilih jabatan' : 'Jabatan belum tersedia',
           ''
         ));
         rows.forEach(function (row) {
@@ -134,14 +137,24 @@
         });
         selectTarif.disabled = rows.length === 0;
         root.querySelector('[data-rubrik-state]').textContent = rows.length
-          ? rows.length + ' pilihan jabatan tersedia untuk TA ' + (response.meta.tahun || 'terpilih') + '.'
-          : 'Tarif untuk kategori ini belum tersedia.';
+          ? rows.length + ' jabatan siap dihitung untuk TA ' + (response.meta.tahun || 'terpilih') + '.'
+          : (response.meta.konfigurasi_lengkap
+            ? 'Belum ada jabatan dengan Grade dan nilai JV lengkap.'
+            : 'Lengkapi PIR pada Pengaturan Remunerasi terlebih dahulu.');
+        if (!rows.length) {
+          petunjukPilihJabatan.textContent = response.meta.konfigurasi_lengkap
+            ? 'Lengkapi Grade dan nilai JV pada master Jabatan sebelum mengatur capaian.'
+            : 'Lengkapi PIR pada Pengaturan Remunerasi sebelum memilih jabatan.';
+        } else {
+          petunjukPilihJabatan.textContent = 'Pilih jabatan terlebih dahulu untuk mengaktifkan pengaturan capaian IKI.';
+        }
       }).fail(function (xhr) {
-        if (requestId !== urutanRubrik || xhr.status === 0) {
+        if (requestId !== urutanRubrik) {
           return;
         }
         selectTarif.replaceChildren(new Option('Pilihan jabatan gagal dimuat', ''));
         root.querySelector('[data-rubrik-state]').textContent = App.ajax.messageFrom(xhr, 'Pilihan jabatan gagal dimuat.');
+        petunjukPilihJabatan.textContent = 'Pilihan jabatan belum tersedia. Muat ulang halaman atau periksa koneksi.';
       });
     }
 
@@ -150,22 +163,14 @@
       var daftar = selectTarif._rubrik || [];
       tarifTerpilih = row ? daftar.find(function (item) { return item.id === id; }) || null : null;
       urutanSimulasi++;
+      aturKetersediaanIsian();
 
-      var syaratWrap = root.querySelector('[data-syarat-200-wrap]');
-      var syaratInput = root.querySelector('[data-syarat-200]');
-      var syarat = tarifTerpilih ? tarifTerpilih.p2_200_syarat : null;
-      var tampilkanSyarat = tarifTerpilih
-        && Number(tarifTerpilih.p2_maks_pengali) >= 2
-        && tarifTerpilih.p2_200_min_skor !== null
-        && Boolean(syarat);
-      syaratWrap.classList.toggle('hidden', !tampilkanSyarat);
-      syaratInput.checked = false;
       root.querySelector('[data-target-iki]').textContent = tarifTerpilih
-        ? 'Panduan target jabatan: ' + (tarifTerpilih.target_iki_3a || 'Belum ditentukan') + '. Target ini belum menjadi syarat otomatis.'
-        : 'Target publikasi jabatan ditampilkan sebagai panduan, bukan syarat otomatis.';
-      root.querySelector('[data-syarat-200-label]').textContent = tampilkanSyarat
-        ? syarat + ' (skor minimum ' + App.format.persen(tarifTerpilih.p2_200_min_skor) + ')'
-        : '';
+        ? 'Grade ' + tarifTerpilih.grade + ' — JV ' + App.format.angka(tarifTerpilih.nilai_jv, 4) + '.'
+        : 'Pilihan jabatan memerlukan Grade dan nilai JV.';
+      if (!tarifTerpilih) {
+        petunjukPilihJabatan.textContent = 'Pilih jabatan terlebih dahulu untuk mengaktifkan pengaturan capaian IKI.';
+      }
       resetHasil(tarifTerpilih
         ? 'Menghitung estimasi…'
         : 'Pilih jabatan dan isi capaian untuk menghitung estimasi.');
@@ -173,6 +178,21 @@
       if (tarifTerpilih) {
         jadwalkanHitung();
       }
+    }
+
+    function aturKetersediaanIsian() {
+      var tersedia = Boolean(tarifTerpilih);
+      root.querySelectorAll('[data-preset-skor]').forEach(function (button) {
+        button.disabled = !tersedia;
+      });
+      controlList.querySelectorAll('input, select').forEach(function (input) {
+        var wadahSub = input.closest('[data-sim-sub-wrap]');
+        var toggleInduk = wadahSub
+          ? root.querySelector('[data-sim-klaster-toggle="' + CSS.escape(wadahSub.dataset.simSubWrap) + '"]')
+          : null;
+        input.disabled = !tersedia || Boolean(toggleInduk && !toggleInduk.checked);
+      });
+      petunjukPilihJabatan.hidden = tersedia;
     }
 
     function renderKontrol(item, prefix) {
@@ -232,6 +252,7 @@
       daftar = daftar || [];
       if (!daftar.length) {
         controlList.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Skema IKI kategori ini belum tersedia.</p>';
+        aturKetersediaanIsian();
         return;
       }
 
@@ -254,6 +275,7 @@
           '<div class="flex flex-col gap-3 pl-3 border-l-2 border-primary-container" data-sim-sub-wrap="' +
           esc(klaster.id) + '">' + subItems + '</div></fieldset>';
       }).join('');
+      aturKetersediaanIsian();
     }
 
     function loadStruktur() {
@@ -264,6 +286,7 @@
         method: 'GET',
         dataType: 'json',
         data: { aktor: aktor },
+        timeout: batasWaktuPermintaan,
         globalError: false
       }).done(function (response) {
         if (requestId !== urutanStruktur) {
@@ -272,7 +295,7 @@
         renderStruktur(response.data.klaster);
         jadwalkanHitung();
       }).fail(function (xhr) {
-        if (requestId !== urutanStruktur || xhr.status === 0) {
+        if (requestId !== urutanStruktur) {
           return;
         }
         controlList.replaceChildren();
@@ -323,11 +346,10 @@
       var isian = ambilIsian();
       return {
         aktor: aktor,
-        tarif_id: tarifTerpilih.id,
+        jabatan_id: tarifTerpilih.id,
         status_bkd: statusBkd.value,
         klaster: isian.klaster,
-        sub: isian.sub,
-        syarat_200_terpenuhi: root.querySelector('[data-syarat-200]').checked
+        sub: isian.sub
       };
     }
 
@@ -335,29 +357,32 @@
       hasilAktif = data;
       tombolSimpan.disabled = false;
       errorBox.classList.add('hidden');
-      result.querySelector('[data-hasil-predikat]').textContent = data.predikat;
+      result.querySelector('[data-hasil-status]').textContent = renderStatusBkd(data.status_bkd, 'display');
       result.querySelector('[data-hasil-skp]').textContent = App.format.persen(data.skor_skp);
       result.querySelector('[data-hasil-insentif]').textContent = App.format.persen(data.skor_insentif);
       result.querySelector('[data-hasil-skor]').textContent = App.format.persen(data.total_skor);
       result.querySelector('[data-hasil-pengali]').textContent = data.faktor_pengali === null
         ? 'Ditahan'
-        : Number(data.faktor_pengali).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '×';
+        : Number(data.persentase_p2).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
       result.querySelector('[data-hasil-dasar]').textContent = App.format.nilai(data.jumlah_remun_100, 'Rupiah');
       result.querySelector('[data-hasil-p1]').textContent = App.format.nilai(data.p1_tetap_bulanan, 'Rupiah');
+      result.querySelector('[data-hasil-p2-plafon]').textContent = App.format.nilai(data.p2_plafon, 'Rupiah');
       result.querySelector('[data-hasil-p2]').textContent = data.p2_dibayar === null
         ? 'Ditahan — status BKD belum diketahui'
         : App.format.nilai(data.p2_dibayar, 'Rupiah');
-      result.querySelector('[data-hasil-total]').textContent = data.total_estimasi === null
-        ? 'Belum dapat dihitung'
-        : App.format.nilai(data.total_estimasi, 'Rupiah');
+      result.querySelector('[data-hasil-total]').textContent = App.format.nilai(data.total_estimasi, 'Rupiah');
+      result.querySelector('[data-label-total-estimasi]').textContent = data.status_bkd === 'belum_diketahui'
+        ? 'Total jika BKD M'
+        : data.status_bkd === 'tidak_memenuhi' ? 'Total saat BKD TM' : 'Total estimasi';
       result.querySelector('[data-status-pencairan]').textContent = data.status_pencairan;
     }
 
     function resetHasil(pesan) {
       hasilAktif = null;
       tombolSimpan.disabled = true;
-      result.querySelector('[data-hasil-predikat]').textContent = 'Belum dihitung';
-      ['skp', 'insentif', 'skor', 'pengali', 'dasar', 'p1', 'p2', 'total'].forEach(function (nama) {
+      result.querySelector('[data-hasil-status]').textContent = 'Belum dihitung';
+      result.querySelector('[data-label-total-estimasi]').textContent = 'Total estimasi';
+      ['skp', 'insentif', 'skor', 'pengali', 'dasar', 'p1', 'p2-plafon', 'p2', 'total'].forEach(function (nama) {
         result.querySelector('[data-hasil-' + nama + ']').textContent = '–';
       });
       result.querySelector('[data-status-pencairan]').textContent = pesan;
@@ -371,7 +396,11 @@
       var requestId = ++urutanSimulasi;
       errorBox.classList.add('hidden');
       tombolSimpan.disabled = true;
-      App.ajax.send(urls.urlSimulasi, 'POST', payloadSimulasi(), { globalError: false })
+      result.querySelector('[data-status-pencairan]').textContent = 'Menghitung estimasi…';
+      App.ajax.send(urls.urlSimulasi, 'POST', payloadSimulasi(), {
+        globalError: false,
+        timeout: batasWaktuPermintaan
+      })
         .done(function (response) {
           if (requestId !== urutanSimulasi) {
             return;
@@ -379,11 +408,13 @@
           tampilkanHasil(response.data);
         })
         .fail(function (xhr) {
-          if (requestId !== urutanSimulasi || xhr.status === 0) {
+          if (requestId !== urutanSimulasi) {
             return;
           }
           errorBox.textContent = App.ajax.messageFrom(xhr, 'Simulasi gagal dihitung.');
           errorBox.classList.remove('hidden');
+          result.querySelector('[data-status-pencairan]').textContent =
+            'Estimasi belum tersedia. Periksa pesan galat, lalu coba lagi.';
         });
     }
 
@@ -392,6 +423,11 @@
       hasilAktif = null;
       tombolSimpan.disabled = true;
       window.clearTimeout(timerHitung);
+      if (!tarifTerpilih) {
+        resetHasil('Pilih jabatan terlebih dahulu agar estimasi dapat dihitung.');
+        return;
+      }
+      resetHasil('Menghitung estimasi…');
       timerHitung = window.setTimeout(hitungSimulasi, 250);
     }
 
@@ -400,13 +436,14 @@
         aktor = button.dataset.tabAktor;
         tarifTerpilih = null;
         urutanSimulasi++;
+        aturKetersediaanIsian();
         updateTabState();
         muatRubrik();
         loadStruktur();
       });
     });
 
-    selectTarif.addEventListener('change', function () {
+    $(selectTarif).on('change', function () {
       pilihTarif(selectTarif.value);
     });
 
@@ -462,7 +499,7 @@
       });
     });
 
-    $(root).on('input change', '[data-simulasi-daftar] input, [data-simulasi-daftar] select, [data-status-bkd], [data-syarat-200]', function () {
+    $(root).on('input change', '[data-simulasi-daftar] input, [data-simulasi-daftar] select, [data-status-bkd]', function () {
       var input = this;
       if (input.matches('[data-sim-number]')) {
         var key = input.dataset.simKlaster ? 'klaster:' + input.dataset.simKlaster : 'sub:' + input.dataset.simSub;

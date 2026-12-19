@@ -21,10 +21,9 @@ class SimulasiRemunerasiRequest extends FormRequest
     {
         return [
             'aktor' => ['required', Rule::enum(AktorIki::class)],
-            'tarif_id' => ['required', 'uuid'],
+            'jabatan_id' => ['required', 'uuid', Rule::exists('jabatan', 'id')->whereNull('deleted_at')],
             'nama_skenario' => ['nullable', 'string', 'max:120'],
             'status_bkd' => ['required', Rule::enum(StatusBkd::class)],
-            'syarat_200_terpenuhi' => ['nullable', 'boolean'],
             'klaster' => ['nullable', 'array', 'max:50'],
             'klaster.*' => ['nullable'],
             'sub' => ['nullable', 'array', 'max:100'],
@@ -37,7 +36,8 @@ class SimulasiRemunerasiRequest extends FormRequest
     {
         return [
             'aktor.required' => 'Pilih kategori pegawai terlebih dahulu.',
-            'tarif_id.required' => 'Pilih jabatan atau grade untuk simulasi.',
+            'jabatan_id.required' => 'Pilih jabatan untuk simulasi.',
+            'jabatan_id.exists' => 'Jabatan yang dipilih tidak tersedia.',
             'status_bkd.required' => 'Pilih status BKD semester berjalan.',
         ];
     }

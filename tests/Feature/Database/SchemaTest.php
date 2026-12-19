@@ -14,6 +14,7 @@ use App\Models\UnitKerja;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -96,6 +97,14 @@ class SchemaTest extends TestCase
 
         $this->expectException(QueryException::class);
         $iku->jabatanPic()->attach($jabatan, ['level_pic' => 3]);
+    }
+
+    public function test_iki_and_sub_iki_have_description_columns_for_each_tier(): void
+    {
+        $kolom = ['deskripsi_pengukuran_1', 'deskripsi_pengukuran_2', 'deskripsi_pengukuran_3'];
+
+        $this->assertTrue(Schema::hasColumns('iki', $kolom));
+        $this->assertTrue(Schema::hasColumns('sub_iki', $kolom));
     }
 
     public function test_master_in_use_cannot_be_hard_deleted(): void

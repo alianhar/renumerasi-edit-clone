@@ -30,4 +30,9 @@ class GradeRemunerasi extends Model
     {
         return $this->hasMany(RubrikRemunerasi::class);
     }
+
+    public function jabatan(): HasMany
+    {
+        return $this->hasMany(Jabatan::class);
+    }
 }

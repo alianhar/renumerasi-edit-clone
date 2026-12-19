@@ -2,10 +2,10 @@
 
 namespace App\Policies;
 
-use App\Models\JabatanRemunerasi;
+use App\Models\GolonganPangkat;
 use App\Models\User;
 
-class JabatanRemunerasiPolicy
+class GolonganPangkatPolicy
 {
     public function viewAny(User $user): bool
     {
@@ -17,12 +17,12 @@ class JabatanRemunerasiPolicy
         return $user->isSuperAdmin();
     }
 
-    public function update(User $user, JabatanRemunerasi $jabatan): bool
+    public function update(User $user, GolonganPangkat $golonganPangkat): bool
     {
         return $user->isSuperAdmin();
     }
 
-    public function delete(User $user, JabatanRemunerasi $jabatan): bool
+    public function delete(User $user, GolonganPangkat $golonganPangkat): bool
     {
         return $user->isSuperAdmin();
     }

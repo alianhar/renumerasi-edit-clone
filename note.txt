@@ -1,37 +1,60 @@
 master umum
-    - UNIT KERJA (ada disidenar)
+
+    - app settings:
+        - PIR (price index rupiah),
+        (iki section)
+            - p2 insentif plafon (persen)
+
+    - UNIT KERJA (ada disidebar)
         - id
         - nama_unit
         - kode_unit
 
-    - PEGAWAI (ada disidenar)
-        SKIP DULU
-    
-    - JABATAN (ada disidenar)
+    - GOLONGAN_PANGKAT
+        - id,
+        - kode golongan,
+
+    - PEGAWAI (ada disidebar)
+        id,
+        nama,
+        user_id
+        jabatan_id
+        golongan_id
+
+    - GRADE
+        id,
+        nama,
+
+    - JABATAN (ada disidebar)
         -id
+        -grade_id,
+        -jv
         -kode JABATAN
         -nama jabatan
+        -
 
-    - SATUAN (ada disidenar)
+    - SATUAN (ada disidebar)
         - id,
         nama_satuan
 
-    - SUMBER SISTEM (ada disidenar)
+    - SUMBER SISTEM (ada disidebar)
         id,
         nama,
         link (optional)
 
+
+
 IKU
     MASTER
-        - KELOMPOK INDIKATOR (ada disidenar)
+        - KELOMPOK INDIKATOR (ada disidebar)
             - id,
             nama
 
-        - SASARAN / INDIKATOR INDUK KONKIN (ada disidenar)
+        - SASARAN / INDIKATOR INDUK KONKIN (ada disidebar)
             fields: id,
             id_kelompok_indikator
 
-    - IKU (ada disidenar)
+    - IKU (ada disidebar)
         fields: id,
         kode_iku
         id_sasaran_indikator,
@@ -49,8 +72,8 @@ IKU
         cacatan,
         catatan_verifikasi (optional)
         periode_waktu (tahunan, triwulan, semester)
-    
-    - KATALOG KEGIATAN (ada disidenar)
+
+    - KATALOG KEGIATAN (ada disidebar)
         id,
         id_iku,
         kode_kegiatan,
@@ -77,7 +100,7 @@ IKU
         id_iku,p
         id_jabatan
 
-    
+
 IKI
     master
         Sifat Komponen
@@ -87,7 +110,7 @@ IKI
 
     IKI
 
-        IKI 
+        IKI
             id,
             kode,
             klaster (optional),
@@ -123,7 +146,7 @@ IKI
             label_pengukuran_3
             nilai_pengukuran_3_max
             nilai_pengukuran_3_min
-            
+
         SISTEM BUKTI (PIVOT)
             id
             id_iki (nullabel)

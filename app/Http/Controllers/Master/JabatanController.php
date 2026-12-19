@@ -19,7 +19,10 @@ class JabatanController extends Controller
     {
         Gate::authorize('viewAny', Jabatan::class);
 
-        return view('master.jabatan.index', ['pageTitle' => 'Jabatan']);
+        return view('master.jabatan.index', [
+            'pageTitle' => 'Jabatan',
+            'daftarGrade' => $this->service->daftarGrade(),
+        ]);
     }
 
     public function data(): JsonResponse
@@ -30,6 +33,9 @@ class JabatanController extends Controller
             'id' => $j->id,
             'kode_jabatan' => $j->kode_jabatan,
             'nama_jabatan' => $j->nama_jabatan,
+            'grade_remunerasi_id' => $j->grade_remunerasi_id,
+            'grade' => $j->gradeRemunerasi?->nama,
+            'jv' => $j->jv,
             'updated_at' => $j->updated_at?->toJSON(),
         ]);
 

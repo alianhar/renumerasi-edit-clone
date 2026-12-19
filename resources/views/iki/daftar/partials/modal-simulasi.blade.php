@@ -1,7 +1,7 @@
 {{--
     Modal Kalkulator Simulasi Skor IKI (layout 2 kolom mengikuti prototipe AI Studio):
     Kiri: preset cepat + kontrol slider/tier/alpa per klaster & Sub IKI.
-    Kanan: kartu ringkasan sticky Akumulasi Skor IKI (SKP 80% + Insentif 70% = Maks 150%).
+    Kanan: kartu ringkasan sticky Akumulasi Skor IKI sampai plafon 200%.
 --}}
 <x-modal id="modal-simulasi-iki" title="Simulator Input Capaian & Skor IKI" size="xl">
     <form novalidate data-form-simulasi-iki>
@@ -26,11 +26,11 @@
                     </button>
                     <button type="button" data-sim-preset="unggul"
                         class="min-h-11 px-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-label-md text-on-surface">
-                        Profil Unggul (135%)
+                        Profil Unggul (150%)
                     </button>
                     <button type="button" data-sim-preset="maksimal"
                         class="min-h-11 px-3.5 rounded-lg border border-primary bg-primary-container text-on-primary-container hover:bg-primary/15 font-label text-label-md">
-                        Plafon Maksimal (150%)
+                        Plafon Maksimal (200%)
                     </button>
                     <button type="button" data-sim-preset="reset"
                         class="min-h-11 px-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-error-container font-label text-label-md text-error">
@@ -52,7 +52,7 @@
                             <span class="font-label text-label-md text-on-surface-variant">Akumulasi Skor IKI</span>
                             <div class="flex items-baseline gap-2">
                                 <span class="font-headline text-display-lg-mobile text-primary tabular-nums" data-simulasi-total>0%</span>
-                                <span class="font-body text-body-sm text-on-surface-variant">/ 150% Maks.</span>
+                                <span class="font-body text-body-sm text-on-surface-variant">/ 200% Maks.</span>
                             </div>
                         </div>
                         <span class="ds-badge ds-badge-neutral" data-simulasi-predikat>Belum dihitung</span>
@@ -64,19 +64,19 @@
                         </div>
                         <div class="flex justify-between font-mono text-body-sm text-on-surface-variant tabular-nums">
                             <span>0%</span>
-                            <span>80% SKP</span>
-                            <span>130%</span>
-                            <span>150%</span>
+                            <span>{{ $skpTeks }} SKP</span>
+                            <span>100%</span>
+                            <span>200%</span>
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-body text-body-md text-on-surface-variant">Skor SKP (IKI-1, maks 80%)</span>
+                            <span class="font-body text-body-md text-on-surface-variant">Skor SKP (IKI-1, maks {{ $skpTeks }})</span>
                             <span class="font-mono text-title-md text-on-surface tabular-nums" data-simulasi-skp>0%</span>
                         </div>
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-body text-body-md text-on-surface-variant">Skor Insentif (IKI-2..5, maks 70%)</span>
+                            <span class="font-body text-body-md text-on-surface-variant">Skor Insentif (IKI-2..5, maks {{ $insentifTeks }})</span>
                             <span class="font-mono text-title-md text-on-surface tabular-nums" data-simulasi-insentif>0%</span>
                         </div>
                     </div>

@@ -19,9 +19,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Table('sub_iki')]
 #[Fillable([
     'iki_id', 'kode', 'klaster', 'kriteria', 'bobot', 'aktor', 'sifat_komponen_id',
-    'label_pengukuran_1', 'nilai_pengukuran_1_max', 'nilai_pengukuran_1_min', 'skor_pengukuran_1',
-    'label_pengukuran_2', 'nilai_pengukuran_2_max', 'nilai_pengukuran_2_min', 'skor_pengukuran_2',
-    'label_pengukuran_3', 'nilai_pengukuran_3_max', 'nilai_pengukuran_3_min', 'skor_pengukuran_3',
+    'label_pengukuran_1', 'deskripsi_pengukuran_1', 'nilai_pengukuran_1_max', 'nilai_pengukuran_1_min', 'skor_pengukuran_1',
+    'label_pengukuran_2', 'deskripsi_pengukuran_2', 'nilai_pengukuran_2_max', 'nilai_pengukuran_2_min', 'skor_pengukuran_2',
+    'label_pengukuran_3', 'deskripsi_pengukuran_3', 'nilai_pengukuran_3_max', 'nilai_pengukuran_3_min', 'skor_pengukuran_3',
 ])]
 class SubIki extends Model
 {

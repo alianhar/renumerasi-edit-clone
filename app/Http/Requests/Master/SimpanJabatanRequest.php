@@ -34,6 +34,8 @@ class SimpanJabatanRequest extends FormRequest
                 Rule::unique('jabatan', 'kode_jabatan')->ignore($jabatan?->getKey()),
             ],
             'nama_jabatan' => ['required', 'string', 'max:150'],
+            'grade_remunerasi_id' => ['nullable', 'uuid', Rule::exists('grade_remunerasi', 'id')->whereNull('deleted_at')],
+            'jv' => ['nullable', 'numeric', 'min:0', 'max:100000'],
             // Optimistic lock: nilai updated_at yang dilihat pengguna saat membuka form ubah.
             'updated_at' => $jabatan ? ['required', 'date'] : ['nullable', 'prohibited'],
         ];
@@ -50,6 +52,10 @@ class SimpanJabatanRequest extends FormRequest
             'kode_jabatan.unique' => 'Kode jabatan ini sudah ada (mungkin pada data yang pernah dihapus).',
             'nama_jabatan.required' => 'Nama jabatan wajib diisi.',
             'nama_jabatan.max' => 'Nama jabatan maksimal 150 karakter.',
+            'grade_remunerasi_id.exists' => 'Grade yang dipilih tidak tersedia.',
+            'jv.numeric' => 'Nilai JV harus berupa angka.',
+            'jv.min' => 'Nilai JV tidak boleh kurang dari 0.',
+            'jv.max' => 'Nilai JV maksimal 100.000.',
         ];
     }
 
@@ -63,7 +69,7 @@ class SimpanJabatanRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        foreach (['kode_jabatan', 'nama_jabatan'] as $kolom) {
+        foreach (['kode_jabatan', 'nama_jabatan', 'jv'] as $kolom) {
             if (is_string($this->input($kolom))) {
                 $this->merge([$kolom => trim($this->input($kolom))]);
             }

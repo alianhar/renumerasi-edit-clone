@@ -46,9 +46,9 @@ class SubIkiService
             ->where('iki_id', $iki->getKey())
             ->select([
                 'id', 'iki_id', 'kode', 'klaster', 'kriteria', 'bobot', 'aktor', 'sifat_komponen_id',
-                'label_pengukuran_1', 'nilai_pengukuran_1_min', 'nilai_pengukuran_1_max', 'skor_pengukuran_1',
-                'label_pengukuran_2', 'nilai_pengukuran_2_min', 'nilai_pengukuran_2_max', 'skor_pengukuran_2',
-                'label_pengukuran_3', 'nilai_pengukuran_3_min', 'nilai_pengukuran_3_max', 'skor_pengukuran_3',
+                'label_pengukuran_1', 'deskripsi_pengukuran_1', 'nilai_pengukuran_1_min', 'nilai_pengukuran_1_max', 'skor_pengukuran_1',
+                'label_pengukuran_2', 'deskripsi_pengukuran_2', 'nilai_pengukuran_2_min', 'nilai_pengukuran_2_max', 'skor_pengukuran_2',
+                'label_pengukuran_3', 'deskripsi_pengukuran_3', 'nilai_pengukuran_3_min', 'nilai_pengukuran_3_max', 'skor_pengukuran_3',
                 'updated_at',
             ])
             ->with([
@@ -67,14 +67,17 @@ class SubIkiService
                 'sifat_komponen_id' => $sub->sifat_komponen_id,
                 'sifat_komponen' => $sub->sifatKomponen?->nama_komponen,
                 'label_pengukuran_1' => $sub->label_pengukuran_1,
+                'deskripsi_pengukuran_1' => $sub->deskripsi_pengukuran_1,
                 'nilai_pengukuran_1_min' => $sub->nilai_pengukuran_1_min,
                 'nilai_pengukuran_1_max' => $sub->nilai_pengukuran_1_max,
                 'skor_pengukuran_1' => $sub->skor_pengukuran_1,
                 'label_pengukuran_2' => $sub->label_pengukuran_2,
+                'deskripsi_pengukuran_2' => $sub->deskripsi_pengukuran_2,
                 'nilai_pengukuran_2_min' => $sub->nilai_pengukuran_2_min,
                 'nilai_pengukuran_2_max' => $sub->nilai_pengukuran_2_max,
                 'skor_pengukuran_2' => $sub->skor_pengukuran_2,
                 'label_pengukuran_3' => $sub->label_pengukuran_3,
+                'deskripsi_pengukuran_3' => $sub->deskripsi_pengukuran_3,
                 'nilai_pengukuran_3_min' => $sub->nilai_pengukuran_3_min,
                 'nilai_pengukuran_3_max' => $sub->nilai_pengukuran_3_max,
                 'skor_pengukuran_3' => $sub->skor_pengukuran_3,
@@ -234,6 +237,7 @@ class SubIkiService
 
         foreach ([1, 2, 3] as $n) {
             $dasar["label_pengukuran_{$n}"] = $data["label_pengukuran_{$n}"] ?? null;
+            $dasar["deskripsi_pengukuran_{$n}"] = $data["label_pengukuran_{$n}"] ?? null;
             $dasar["nilai_pengukuran_{$n}_min"] = $data["nilai_pengukuran_{$n}_min"] ?? null;
             $dasar["nilai_pengukuran_{$n}_max"] = $data["nilai_pengukuran_{$n}_max"] ?? null;
             $dasar["skor_pengukuran_{$n}"] = $data["skor_pengukuran_{$n}"] ?? null;

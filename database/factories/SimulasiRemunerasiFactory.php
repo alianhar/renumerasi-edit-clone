@@ -3,9 +3,8 @@
 namespace Database\Factories;
 
 use App\Enums\AktorIki;
-use App\Models\JabatanRemunerasi;
-use App\Models\KebijakanRemunerasi;
-use App\Models\RubrikRemunerasi;
+use App\Models\GradeRemunerasi;
+use App\Models\Jabatan;
 use App\Models\SimulasiRemunerasi;
 use App\Models\TahunAnggaran;
 use App\Models\User;
@@ -19,17 +18,15 @@ class SimulasiRemunerasiFactory extends Factory
     public function definition(): array
     {
         $tahun = TahunAnggaran::factory();
-        $jabatan = JabatanRemunerasi::factory();
+        $grade = GradeRemunerasi::factory();
 
         return [
             'user_id' => User::factory(),
             'tahun_anggaran_id' => $tahun,
-            'rubrik_remunerasi_id' => RubrikRemunerasi::factory([
-                'kebijakan_remunerasi_id' => KebijakanRemunerasi::factory([
-                    'tahun_anggaran_id' => $tahun,
-                ]),
-                'jabatan_remunerasi_id' => $jabatan,
-            ]),
+            'jabatan_id' => Jabatan::factory()
+                ->for($grade, 'gradeRemunerasi')
+                ->state(['jv' => '10.0000']),
+            'rubrik_remunerasi_id' => null,
             'nama_skenario' => fake()->sentence(3),
             'aktor' => AktorIki::Dosen->value,
             'nama_jabatan' => 'Asisten Ahli',

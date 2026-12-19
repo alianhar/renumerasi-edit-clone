@@ -122,6 +122,7 @@ class IkiDaftarTest extends TestCase
         $iki = Iki::where('aktor', AktorIki::Tendik->value)->firstOrFail();
         $this->assertSame('30.00', $iki->skor_pengukuran_1);
         $this->assertSame('15.00', $iki->skor_pengukuran_2);
+        $this->assertSame('Tinggi', $iki->deskripsi_pengukuran_1);
     }
 
     public function test_store_sub_iki_via_iki_store_is_rejected_for_tendik(): void

@@ -25,6 +25,16 @@
       columns: [
         { data: 'kode_jabatan', render: App.table.text },
         { data: 'nama_jabatan', render: App.table.text },
+        { data: 'grade', render: App.table.text },
+        {
+          data: 'jv',
+          className: 'ds-num dt-body-left',
+          render: function (nilai, type) {
+            return type === 'display' && nilai !== null
+              ? App.table.esc(App.format.angka(nilai, 4))
+              : nilai;
+          }
+        },
         {
           data: 'id',
           orderable: false,

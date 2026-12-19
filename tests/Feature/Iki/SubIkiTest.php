@@ -94,5 +94,6 @@ class SubIkiTest extends TestCase
         $sub = SubIki::where('iki_id', $dosen->id)->firstOrFail();
         $this->assertSame('15.00', $sub->skor_pengukuran_1);
         $this->assertSame('10.00', $sub->skor_pengukuran_2);
+        $this->assertSame('Tier 1', $sub->deskripsi_pengukuran_1);
     }
 }

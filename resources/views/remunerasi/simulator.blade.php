@@ -19,31 +19,40 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <article class="ds-card p-5 flex flex-col gap-2">
                 <h2 class="font-title text-title-md text-on-surface">Formula estimasi</h2>
-                <p class="font-body text-body-md text-on-surface">Dasar remunerasi = Nilai Jabatan (JV) × Price Index Rupiah (PIR); P1 = 30% dasar. Total = P1 + (P2 dasar × indeks × pengali skor IKI).</p>
+                <p class="font-body text-body-md text-on-surface">Dasar remunerasi = Nilai Jabatan (JV) × Price Index Rupiah (PIR). P1 = 30% dasar; P2 = 70% dasar × skor IKI ÷ 100, dibatasi plafon.</p>
                 <p class="font-body text-body-sm text-on-surface-variant">
-                    P2 memakai dasar remunerasi 100%, bergantung pada skor IKI terverifikasi, dan dapat ditahan oleh status BKD. Batas 200% tetap terkunci.
+                    Skor IKI dihitung proporsional sampai plafon yang diatur. P2 dibayarkan hanya jika status Beban Kerja Dosen (BKD) Memenuhi (M).
                 </p>
                 <p class="font-body text-body-sm text-on-surface-variant">
-                    Periode pencairan P2 belum ditetapkan di simulator; hasil ini bukan bukti pembayaran.
+                    Hasil merupakan simulasi, bukan bukti pembayaran.
                 </p>
             </article>
             <article class="ds-card p-5 flex flex-col gap-2">
-                <h2 class="font-title text-title-md text-on-surface">Periode terpilih</h2>
+                <h2 class="font-title text-title-md text-on-surface">Tahun simulasi</h2>
                 <p class="font-headline text-headline-md text-primary" data-periode-remun>
                     {{ $tahun ?? 'Belum dipilih' }}
                 </p>
                 <p class="font-body text-body-sm text-on-surface-variant">
-                    Indeks penyesuaian P2:
-                    <span class="font-mono tabular-nums" data-indeks-remun>{{ $indeks ? number_format((float) $indeks, 2, ',', '.') . '×' : 'Belum tersedia' }}</span>
+                    PIR global:
+                    <span class="font-mono tabular-nums">{{ $pir !== null ? number_format((float) $pir, 4, ',', '.') : 'Belum diatur' }}</span>
                 </p>
             </article>
             <article class="ds-card p-5 flex flex-col gap-2 bg-warning-container">
-                <h2 class="font-title text-title-md text-on-warning-container">Batas perhitungan</h2>
+                <h2 class="font-title text-title-md text-on-warning-container">Plafon skor IKI</h2>
                 <p class="font-body text-body-md text-on-warning-container">
-                    Skor IKI dibatasi 150%. Opsi 200% tetap terkunci sampai jabatan, ambang skor, dan syarat resminya ditetapkan.
+                    Batas yang digunakan: {{ number_format((float) ($plafon ?? 200), 2, ',', '.') }}%.
                 </p>
             </article>
         </div>
+
+        @unless ($konfigurasi_lengkap)
+            <div class="p-4 rounded-lg border border-warning bg-warning-container flex flex-wrap items-center justify-between gap-3" role="status">
+                <p class="font-body text-body-md text-on-warning-container">
+                    Pengaturan PIR belum lengkap. Isi PIR sebelum menjalankan simulasi remunerasi.
+                </p>
+                <x-button href="{{ route('remunerasi.pengaturan.index') }}" variant="secondary">Buka Pengaturan Remunerasi</x-button>
+            </div>
+        @endunless
 
         <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Rubrik pegawai">
             @foreach ($aktorList as $aktor)
@@ -87,32 +96,26 @@
                             Memuat pilihan jabatan…
                         </p>
                         <p class="font-body text-body-sm text-on-surface-variant" data-target-iki aria-live="polite">
-                            Target publikasi jabatan ditampilkan sebagai panduan, bukan syarat otomatis.
+                            Pilihan jabatan memerlukan Grade dan nilai JV.
                         </p>
                     </div>
                 </div>
 
-                <div class="hidden p-4 rounded-lg border border-warning bg-warning-container" data-syarat-200-wrap>
-                    <label class="inline-flex items-start gap-3 min-h-11 cursor-pointer">
-                        <input type="checkbox" data-syarat-200 class="w-5 h-5 mt-1 accent-primary">
-                        <span class="font-body text-body-md text-on-warning-container">
-                            Saya mengonfirmasi syarat khusus 200% berikut terpenuhi:
-                            <span class="block font-label text-label-md" data-syarat-200-label></span>
-                        </span>
-                    </label>
-                </div>
-
                 <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Preset capaian simulasi">
-                    <button type="button" data-preset-skor="maksimal"
+                    <button type="button" data-preset-skor="maksimal" disabled
                         class="min-h-11 px-3.5 rounded-lg border border-primary bg-primary-container text-on-primary-container font-label text-label-md">
                         Isi capaian maksimal
                     </button>
-                    <button type="button" data-preset-skor="reset"
+                    <button type="button" data-preset-skor="reset" disabled
                         class="min-h-11 px-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md">
                         Atur ulang ke 0%
                     </button>
                 </div>
 
+                <p class="px-4 py-3 rounded-md bg-primary-container text-on-primary-container font-body text-body-md"
+                    role="status" data-pilih-jabatan-hint>
+                    Pilih jabatan terlebih dahulu untuk mengaktifkan pengaturan capaian IKI.
+                </p>
                 <div class="flex flex-col gap-3" data-simulasi-daftar aria-live="polite">
                     <p class="font-body text-body-md text-on-surface-variant">Memuat komponen IKI…</p>
                 </div>
@@ -127,15 +130,15 @@
                 <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
                         <h2 class="font-headline text-headline-md text-on-surface">Hasil estimasi</h2>
-                        <p class="font-body text-body-sm text-on-surface-variant">Skor IKI maksimal 150%</p>
+                        <p class="font-body text-body-sm text-on-surface-variant">Plafon: {{ number_format((float) ($plafon ?? 200), 2, ',', '.') }}%</p>
                     </div>
-                    <span class="ds-badge ds-badge-neutral" data-hasil-predikat>Belum dihitung</span>
+                    <span class="ds-badge ds-badge-neutral" data-hasil-status>Belum dihitung</span>
                 </div>
 
                 <p class="hidden px-4 py-3 rounded-md bg-error-container text-on-error-container font-body text-body-md"
                     role="alert" data-simulasi-error></p>
                 <p class="font-body text-body-md text-on-surface-variant" data-status-pencairan>
-                    Pilih satu tarif dan isi capaian untuk menghitung estimasi.
+                    Pilih jabatan dan isi capaian untuk menghitung estimasi.
                 </p>
 
                 <dl class="flex flex-col gap-3 border-t border-outline-variant pt-4">
@@ -152,7 +155,7 @@
                         <dd class="font-mono text-title-md text-primary tabular-nums" data-hasil-skor>–</dd>
                     </div>
                     <div class="flex justify-between gap-3">
-                        <dt class="font-body text-body-md text-on-surface-variant">Pengali P2</dt>
+                        <dt class="font-body text-body-md text-on-surface-variant">Capaian P2 dari plafon</dt>
                         <dd class="font-mono text-body-md text-on-surface tabular-nums" data-hasil-pengali>–</dd>
                     </div>
                     <div class="flex justify-between gap-3">
@@ -164,11 +167,15 @@
                         <dd class="font-mono text-body-md text-on-surface tabular-nums" data-hasil-p1>–</dd>
                     </div>
                     <div class="flex justify-between gap-3">
+                        <dt class="font-body text-body-md text-on-surface-variant">P2 pada plafon penuh</dt>
+                        <dd class="font-mono text-body-md text-on-surface tabular-nums" data-hasil-p2-plafon>–</dd>
+                    </div>
+                    <div class="flex justify-between gap-3">
                         <dt class="font-body text-body-md text-on-surface-variant">P2 dibayarkan</dt>
                         <dd class="font-mono text-body-md text-on-surface tabular-nums" data-hasil-p2>–</dd>
                     </div>
                     <div class="flex justify-between gap-3 border-t border-outline-variant pt-3">
-                        <dt class="font-title text-title-md text-on-surface">Total estimasi</dt>
+                        <dt class="font-title text-title-md text-on-surface" data-label-total-estimasi>Total estimasi</dt>
                         <dd class="font-mono text-title-md text-primary tabular-nums" data-hasil-total>–</dd>
                     </div>
                 </dl>
@@ -198,7 +205,6 @@
                         <th>Kategori</th>
                         <th>Jabatan</th>
                         <th>Skor IKI</th>
-                        <th>Predikat</th>
                         <th>Status BKD</th>
                         <th>P1 / bulan</th>
                         <th>P2</th>
@@ -210,33 +216,6 @@
             </x-table-shell>
         </section>
 
-        <section class="ds-card p-5 flex flex-col gap-4">
-            <div>
-                <h2 class="font-headline text-headline-md text-on-surface">Predikat dan pengali P2</h2>
-                <p class="font-body text-body-sm text-on-surface-variant">
-                    Batas skor dibaca tanpa celah: nilai tepat 70, 90, 110, dan 130 masuk ke rentang baru.
-                </p>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full min-w-[42rem] text-left">
-                    <thead class="font-label text-label-md text-on-surface border-b border-outline-variant">
-                        <tr>
-                            <th class="p-3">Predikat</th>
-                            <th class="p-3">Rentang skor IKI</th>
-                            <th class="p-3">Pengali P2</th>
-                            <th class="p-3">Dampak BKD</th>
-                        </tr>
-                    </thead>
-                    <tbody class="font-body text-body-md text-on-surface divide-y divide-outline-variant">
-                        <tr><td class="p-3">Istimewa</td><td class="p-3">130%–150%</td><td class="p-3">1,50×</td><td class="p-3">P2 tetap bergantung pada status M</td></tr>
-                        <tr><td class="p-3">Sangat Baik</td><td class="p-3">110%–kurang dari 130%</td><td class="p-3">1,25×</td><td class="p-3">P2 tetap bergantung pada status M</td></tr>
-                        <tr><td class="p-3">Baik</td><td class="p-3">90%–kurang dari 110%</td><td class="p-3">1,00×</td><td class="p-3">P2 tetap bergantung pada status M</td></tr>
-                        <tr><td class="p-3">Cukup</td><td class="p-3">70%–kurang dari 90%</td><td class="p-3">0,75×</td><td class="p-3">P2 tetap bergantung pada status M</td></tr>
-                        <tr><td class="p-3">Kurang / Tertunda</td><td class="p-3">0%–kurang dari 70%</td><td class="p-3">0,00×</td><td class="p-3">P2 tidak cair</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
     </section>
 @endsection
 

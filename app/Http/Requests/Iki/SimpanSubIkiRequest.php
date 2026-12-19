@@ -72,7 +72,7 @@ class SimpanSubIkiRequest extends FormRequest
         $rules = [
             'klaster' => ['required', 'string', 'max:255'],
             'kriteria' => ['required', 'string', 'max:5000'],
-            'bobot' => ['required', 'numeric', 'min:0.01', 'max:150'],
+            'bobot' => ['required', 'numeric', 'min:0.01', 'max:200'],
             'sifat_komponen_id' => ['nullable', 'uuid', Rule::exists('sifat_komponen', 'id')->whereNull('deleted_at')],
             'sumber_sistem_ids' => ['nullable', 'array'],
             'sumber_sistem_ids.*' => ['uuid', 'distinct', Rule::exists('sumber_sistem', 'id')->whereNull('deleted_at')],
@@ -83,7 +83,7 @@ class SimpanSubIkiRequest extends FormRequest
             $rules["label_pengukuran_{$n}"] = ['nullable', 'string', 'max:255'];
             $rules["nilai_pengukuran_{$n}_min"] = ['nullable', 'numeric'];
             $rules["nilai_pengukuran_{$n}_max"] = ['nullable', 'numeric'];
-            $rules["skor_pengukuran_{$n}"] = ['nullable', 'numeric', 'min:0', 'max:150'];
+            $rules["skor_pengukuran_{$n}"] = ['nullable', 'numeric', 'min:0', 'max:200'];
         }
 
         return $rules;

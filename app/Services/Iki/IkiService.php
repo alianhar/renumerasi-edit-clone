@@ -280,7 +280,7 @@ class IkiService
     }
 
     /**
-     * Ringkasan total bobot klaster per aktor (terhadap plafon 150%) lewat agregat SQL.
+     * Ringkasan total bobot klaster per aktor (terhadap plafon 200%) lewat agregat SQL.
      *
      * @return array{dosen: float, tendik: float}
      */
@@ -311,9 +311,9 @@ class IkiService
             'subIki' => fn ($q) => $q
                 ->select([
                     'id', 'iki_id', 'kode', 'klaster', 'kriteria', 'bobot', 'aktor', 'sifat_komponen_id',
-                    'label_pengukuran_1', 'nilai_pengukuran_1_min', 'nilai_pengukuran_1_max', 'skor_pengukuran_1',
-                    'label_pengukuran_2', 'nilai_pengukuran_2_min', 'nilai_pengukuran_2_max', 'skor_pengukuran_2',
-                    'label_pengukuran_3', 'nilai_pengukuran_3_min', 'nilai_pengukuran_3_max', 'skor_pengukuran_3',
+                    'label_pengukuran_1', 'deskripsi_pengukuran_1', 'nilai_pengukuran_1_min', 'nilai_pengukuran_1_max', 'skor_pengukuran_1',
+                    'label_pengukuran_2', 'deskripsi_pengukuran_2', 'nilai_pengukuran_2_min', 'nilai_pengukuran_2_max', 'skor_pengukuran_2',
+                    'label_pengukuran_3', 'deskripsi_pengukuran_3', 'nilai_pengukuran_3_min', 'nilai_pengukuran_3_max', 'skor_pengukuran_3',
                 ])
                 ->with(['sifatKomponen:id,nama_komponen', 'sistemBukti.sumberSistem:id,nama'])
                 ->orderBy('kode'),
@@ -604,6 +604,7 @@ class IkiService
 
         foreach ([1, 2, 3] as $n) {
             $dasar["label_pengukuran_{$n}"] = $punyaSub ? null : ($data["label_pengukuran_{$n}"] ?? null);
+            $dasar["deskripsi_pengukuran_{$n}"] = $punyaSub ? null : ($data["label_pengukuran_{$n}"] ?? null);
             $dasar["nilai_pengukuran_{$n}_min"] = $punyaSub ? null : ($data["nilai_pengukuran_{$n}_min"] ?? null);
             $dasar["nilai_pengukuran_{$n}_max"] = $punyaSub ? null : ($data["nilai_pengukuran_{$n}_max"] ?? null);
             $dasar["skor_pengukuran_{$n}"] = $punyaSub ? null : ($data["skor_pengukuran_{$n}"] ?? null);

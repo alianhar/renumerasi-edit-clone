@@ -3,7 +3,7 @@
     "aktor": "Dosen",
     "kode": "IKI-1",
     "klaster": "Capaian Sasaran Kinerja Pegawai (SKP)",
-    "bobot": "80.00",
+    "bobot": "106.67",
     "kriteria": "Realisasi target SKP tahunan sesuai perjanjian kinerja berjenjang dengan atasan langsung (Dekan / Direktur Pascasarjana) dengan predikat minimal Baik (termasuk kepatuhan BKD reguler).",
     "sifat_komponen": "Wajib Dasar",
     "pengukuran": [],
@@ -20,7 +20,7 @@
     "aktor": "Dosen",
     "kode": "IKI-2",
     "klaster": "Inovasi Pembelajaran OBE & Pembimbingan Prestasi Mahasiswa",
-    "bobot": "20.00",
+    "bobot": "26.67",
     "kriteria": null,
     "sifat_komponen": null,
     "pengukuran": [],
@@ -36,7 +36,7 @@
         "kode": "IKI-2A",
         "klaster": "Wajib",
         "kriteria": "Menyusun dan mengimplementasikan RPS berbasis Outcome-Based Education (OBE) dengan paradigma Wahdatul 'Ulum dan Konvergensi Tridharma (mengintegrasikan hasil riset/PkM ke dalam materi ajar dan jurnal perkuliahan di SIAKAD UINSU).",
-        "bobot": "10.00",
+        "bobot": "13.33",
         "sifat_komponen": "Wajib",
         "pengukuran": [],
         "sistem_bukti": [
@@ -50,7 +50,7 @@
         "kode": "IKI-2B",
         "klaster": "Opsional",
         "kriteria": "Membina mahasiswa hingga meraih prestasi akademik/non-akademik tingkat nasional (>=2 provinsi) atau internasional (>=2 negara), menjadi presenter konferensi internasional, atau membimbing program MBKM/mobilitas global.",
-        "bobot": "10.00",
+        "bobot": "13.34",
         "sifat_komponen": "Opsional",
         "pengukuran": [],
         "sistem_bukti": [
@@ -65,7 +65,7 @@
     "aktor": "Dosen",
     "kode": "IKI-3",
     "klaster": "Produktivitas Akademik Bereputasi (Di Luar Klaim BKD Reguler)",
-    "bobot": "20.00",
+    "bobot": "26.67",
     "kriteria": null,
     "sifat_komponen": null,
     "pengukuran": [],
@@ -81,26 +81,26 @@
         "kode": "IKI-3A",
         "klaster": "Publikasi Bereputasi",
         "kriteria": "Publikasi artikel ilmiah hasil riset per tahun (di luar klaim BKD reguler): • Guru Besar: min. 1 jurnal internasional bereputasi (Scopus/WoS) per tahun (Tahun berjalan T-0 = 15%, T-1 = 10%, T-2 = 5%). • Lektor Kepala: min. 1 jurnal nasional terakreditasi SINTA 2 per tahun (T-0 = 15%, T-1 = 10%, T-2 = 5%). • Lektor & Asisten Ahli: min. 1 jurnal nasional terakreditasi SINTA 3 per tahun (T-0 = 15%, T-1 = 10%, T-2 = 5%).",
-        "bobot": "15.00",
+        "bobot": "20.00",
         "sifat_komponen": null,
         "pengukuran": [
           {
             "label": "T-0 (publikasi tahun berjalan)",
             "min": "0",
             "max": "0",
-            "skor": "15.00"
+            "skor": "20.00"
           },
           {
             "label": "T-1 (publikasi 1 tahun sebelumnya)",
             "min": "1",
             "max": "1",
-            "skor": "10.00"
+            "skor": "13.33"
           },
           {
             "label": "T-2 (publikasi 2 tahun sebelumnya)",
             "min": "2",
             "max": "2",
-            "skor": "5.00"
+            "skor": "6.67"
           }
         ],
         "sistem_bukti": [
@@ -114,7 +114,7 @@
         "kode": "IKI-3B",
         "klaster": "Sitasi & Buku ISBN",
         "kriteria": "Memiliki ID Scopus aktif dengan peningkatan jumlah sitasi karya ilmiah (>= 10 sitasi), atau menerbitkan buku referensi/buku ajar ber-ISBN yang diterbitkan secara nasional/internasional.",
-        "bobot": "5.00",
+        "bobot": "6.67",
         "sifat_komponen": null,
         "pengukuran": [],
         "sistem_bukti": [
@@ -131,7 +131,7 @@
     "aktor": "Dosen",
     "kode": "IKI-4",
     "klaster": "Riset, Pengabdian Masyarakat Berdampak & Hilirisasi Inovasi",
-    "bobot": "10.00",
+    "bobot": "13.33",
     "kriteria": null,
     "sifat_komponen": null,
     "pengukuran": [],
@@ -147,7 +147,7 @@
         "kode": "IKI-4A",
         "klaster": "PkM Wajib",
         "kriteria": "Melaksanakan Pengabdian kepada Masyarakat (PkM) berbasis roadmap dan lembaga keagamaan di bawah Kemenag (pesantren, madrasah, masjid/majelis taklim) yang dilaporkan pada sistem Litapdimas/LP2M.",
-        "bobot": "5.00",
+        "bobot": "6.66",
         "sifat_komponen": "Wajib",
         "pengukuran": [],
         "sistem_bukti": [
@@ -160,7 +160,7 @@
         "kode": "IKI-4B",
         "klaster": "Diseminasi/HKI/Komersialisasi",
         "kriteria": "Mengekspose hasil penelitian atau PkM melalui media massa, seminar, maupun pameran, atau menghasilkan produk inovasi yang memperoleh sertifikat HKI/Paten terdaftar maupun dikomersialisasikan melalui Pusbangnis BLU.",
-        "bobot": "5.00",
+        "bobot": "6.67",
         "sifat_komponen": null,
         "pengukuran": [],
         "sistem_bukti": [
@@ -176,7 +176,7 @@
     "aktor": "Dosen",
     "kode": "IKI-5",
     "klaster": "Kontribusi pada Reputasi Global, Akreditasi & Kerja Sama",
-    "bobot": "20.00",
+    "bobot": "26.66",
     "kriteria": "Memenuhi salah satu indikator rekognisi/kolaborasi strategis berikut: • Menjadi Duta Reputasi Nasional/Internasional (visiting professor/lecturer, keynote/invited speaker, praktisi mengajar, atau mitra bestari/editor jurnal bereputasi). • Terlibat aktif dalam tim taskforce akreditasi internasional program studi (ASIIN, FIBAA, AQAS, dll.) atau pembukaan prodi baru/RPL. • Menghasilkan luaran kerja sama aktif (PKS/MoA) berupa riset/publikasi kolaboratif, pertukaran akademik, atau kemitraan DUDI/kelas kerja sama.",
     "sifat_komponen": "Pilihan Strategis",
     "pengukuran": [],
@@ -198,7 +198,7 @@
     "aktor": "Tendik",
     "kode": "IKI-1",
     "klaster": "Capaian Sasaran Kinerja Pegawai (SKP)",
-    "bobot": "80.00",
+    "bobot": "106.67",
     "kriteria": "Realisasi target SKP tahunan yang ditetapkan di awal tahun sesuai uraian tugas dan fungsi jabatan (prinsip SMART: Spesifik, Measurable, Achievable, Relevant, Time-bound) dan selaras dengan target unit kerja, dengan predikat minimal Baik.",
     "sifat_komponen": "Wajib Dasar",
     "pengukuran": [],
@@ -214,7 +214,7 @@
     "aktor": "Tendik",
     "kode": "IKI-2",
     "klaster": "Kedisiplinan Kehadiran & Mutu Layanan Prima",
-    "bobot": "30.00",
+    "bobot": "40.00",
     "kriteria": "Kehadiran fisik 100% tanpa keterlambatan atau ketidakhadiran tanpa keterangan dalam satu tahun (kecuali alasan sakit/dispensasi resmi), serta indeks kepuasan layanan dari pengguna (mahasiswa, dosen, atau unit/mitra lain) mencapai standar yang ditetapkan unit tanpa komplain layanan yang terbukti: • Skor kepuasan & kehadiran >= 80% = 30% • Skor kepuasan & kehadiran 70% - 79,9% = 20% • Skor kepuasan & kehadiran < 70% = 10%",
     "sifat_komponen": "Wajib",
     "pengukuran": [
@@ -222,19 +222,19 @@
         "label": "Skor kepuasan & kehadiran >= 80%",
         "min": "80",
         "max": "100",
-        "skor": "30.00"
+        "skor": "40.00"
       },
       {
         "label": "Skor kepuasan & kehadiran 70% - 79,9%",
         "min": "70",
         "max": "79.99",
-        "skor": "20.00"
+        "skor": "26.67"
       },
       {
         "label": "Skor kepuasan & kehadiran < 70%",
         "min": "0",
         "max": "69.99",
-        "skor": "10.00"
+        "skor": "13.33"
       }
     ],
     "sistem_bukti": [
@@ -254,7 +254,7 @@
     "aktor": "Tendik",
     "kode": "IKI-3",
     "klaster": "Peningkatan Kompetensi Profesional & Sertifikasi",
-    "bobot": "10.00",
+    "bobot": "13.33",
     "kriteria": "Memperoleh sertifikasi kompetensi profesi dari lembaga resmi (BNSP, Kementerian/LPNK, atau lembaga profesi yang diakui: pustakawan, arsiparis, pranata komputer, pengelola keuangan/PBJ) yang relevan dengan bidang tugas pada tahun berjalan, atau mengikuti pelatihan/pengembangan diri minimal 24 Jam Pelajaran (JP) akumulatif dalam setahun.",
     "sifat_komponen": "Wajib Pengembangan",
     "pengukuran": [],
@@ -273,7 +273,7 @@
     "aktor": "Tendik",
     "kode": "IKI-4",
     "klaster": "Partisipasi Aktif dalam Program Prioritas Universitas",
-    "bobot": "10.00",
+    "bobot": "13.33",
     "kriteria": "Menjadi anggota tim kerja, gugus tugas (satgas), auditor Mutu Internal (AMI), atau panitia kegiatan prioritas yang dibentuk berdasarkan SK atasan langsung (Kepala Biro / Dekan / Direktur / Ketua Lembaga) untuk mencapai target IKU tertentu (minimal 5 SK dalam satu tahun).",
     "sifat_komponen": "Penugasan Unit",
     "pengukuran": [],
@@ -296,7 +296,7 @@
     "aktor": "Tendik",
     "kode": "IKI-5",
     "klaster": "Kompetensi Khusus & Kepakaran Kelembagaan",
-    "bobot": "20.00",
+    "bobot": "26.67",
     "kriteria": "Memenuhi salah satu penugasan kepakaran strategis berikut: • Menjadi Tim Ahli / Tim Penyusun Kebijakan / Ketua Tim Kerja yang ditetapkan melalui SK Rektor dalam program pengembangan strategis Universitas (akreditasi internasional, pemeringkatan THE/QS, BLU Maturity, RBA/SAKIP, ISO). • Menjadi narasumber, instruktur, maupun pembahas pada forum/instansi di luar UINSU Medan.",
     "sifat_komponen": "Pilihan Strategis",
     "pengukuran": [],

@@ -4,7 +4,7 @@ namespace App\Services\Remunerasi;
 
 use App\Enums\AksiAudit;
 use App\Models\GradeRemunerasi;
-use App\Models\RubrikRemunerasi;
+use App\Models\Jabatan;
 use App\Services\AuditLogger;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -18,7 +18,7 @@ class GradeRemunerasiService
 {
     public const BATAS_BARIS = 2000;
 
-    private const AUDIT_KOLOM = ['nama', 'nilai_min', 'nilai_max'];
+    private const AUDIT_KOLOM = ['nama'];
 
     public function __construct(private readonly AuditLogger $audit) {}
 
@@ -26,15 +26,14 @@ class GradeRemunerasiService
     public function daftar(): Collection
     {
         return GradeRemunerasi::query()
-            ->select(['id', 'nama', 'nilai_min', 'nilai_max', 'updated_at'])
-            ->withCount(['rubrik as rubrik_count' => fn (Builder $query) => $query->withTrashed()])
-            ->orderBy('nilai_min')
-            ->orderBy('nilai_max')
+            ->select(['id', 'nama', 'updated_at'])
+            ->withCount(['jabatan as jabatan_count' => fn (Builder $query) => $query->withTrashed()])
+            ->orderBy('nama')
             ->limit(self::BATAS_BARIS)
             ->get();
     }
 
-    /** @param array{nama: string, nilai_min: int, nilai_max: int} $data */
+    /** @param array{nama: string} $data */
     public function simpan(array $data): GradeRemunerasi
     {
         try {
@@ -51,7 +50,7 @@ class GradeRemunerasiService
         }
     }
 
-    /** @param array{nama: string, nilai_min: int, nilai_max: int, updated_at: string} $data */
+    /** @param array{nama: string, updated_at: string} $data */
     public function ubah(GradeRemunerasi $grade, array $data): GradeRemunerasi
     {
         try {
@@ -62,24 +61,16 @@ class GradeRemunerasiService
                     throw new ConflictHttpException('Grade remunerasi sudah diubah pengguna lain. Muat ulang daftar sebelum mencoba lagi.');
                 }
 
-                $perubahan = $item->only(self::AUDIT_KOLOM) !== [
-                    'nama' => $data['nama'],
-                    'nilai_min' => (int) $data['nilai_min'],
-                    'nilai_max' => (int) $data['nilai_max'],
-                ];
+                $perubahan = $item->nama !== $data['nama'];
 
-                if ($perubahan && $this->jumlahRubrik($item) > 0) {
+                if ($perubahan && $this->jumlahJabatan($item) > 0) {
                     throw ValidationException::withMessages([
-                        'grade' => 'Grade ini sudah dipakai pada tarif remunerasi, jadi nilainya tidak dapat diubah.',
+                        'grade' => 'Grade ini sudah dipakai oleh jabatan, jadi namanya tidak dapat diubah.',
                     ]);
                 }
 
                 $sebelum = $item->only(self::AUDIT_KOLOM);
-                $item->update([
-                    'nama' => $data['nama'],
-                    'nilai_min' => $data['nilai_min'],
-                    'nilai_max' => $data['nilai_max'],
-                ]);
+                $item->update(['nama' => $data['nama']]);
                 $this->audit->catat(AksiAudit::Update, $item, $sebelum, $item->only(self::AUDIT_KOLOM));
 
                 return $item;
@@ -95,11 +86,11 @@ class GradeRemunerasiService
     {
         DB::transaction(function () use ($grade): void {
             $item = GradeRemunerasi::query()->whereKey($grade->getKey())->lockForUpdate()->firstOrFail();
-            $jumlahRubrik = $this->jumlahRubrik($item);
+            $jumlahJabatan = $this->jumlahJabatan($item);
 
-            if ($jumlahRubrik > 0) {
+            if ($jumlahJabatan > 0) {
                 throw ValidationException::withMessages([
-                    'grade' => "Grade \"{$item->nama}\" masih dipakai oleh {$jumlahRubrik} tarif remunerasi, jadi tidak dapat dihapus.",
+                    'grade' => "Grade \"{$item->nama}\" masih dipakai oleh {$jumlahJabatan} jabatan, jadi tidak dapat dihapus.",
                 ]);
             }
 
@@ -109,9 +100,9 @@ class GradeRemunerasiService
         });
     }
 
-    private function jumlahRubrik(GradeRemunerasi $grade): int
+    private function jumlahJabatan(GradeRemunerasi $grade): int
     {
-        return RubrikRemunerasi::withTrashed()
+        return Jabatan::withTrashed()
             ->where('grade_remunerasi_id', $grade->id)
             ->count();
     }

@@ -94,7 +94,7 @@
                     </x-form.field>
 
                     <x-form.field name="bobot" label="Bobot (%)" required
-                        helper="Dalam persen (0–150). Untuk Sub IKI, tidak boleh melebihi sisa bobot klaster induk.">
+                        helper="Dalam persen (0–200). Untuk Sub IKI, tidak boleh melebihi sisa bobot klaster induk.">
                         <input id="bobot" name="bobot" type="text" inputmode="decimal" required autocomplete="off" data-numeric
                             data-raw="{{ $iki?->bobot }}" placeholder="Contoh: 15" class="ds-input tabular-nums"
                             aria-describedby="bobot-helper bobot-error">

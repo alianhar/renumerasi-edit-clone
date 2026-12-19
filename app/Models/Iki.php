@@ -22,9 +22,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Table('iki')]
 #[Fillable([
     'kode', 'klaster', 'kriteria', 'bobot', 'aktor', 'sifat_komponen_id',
-    'label_pengukuran_1', 'nilai_pengukuran_1_max', 'nilai_pengukuran_1_min', 'skor_pengukuran_1',
-    'label_pengukuran_2', 'nilai_pengukuran_2_max', 'nilai_pengukuran_2_min', 'skor_pengukuran_2',
-    'label_pengukuran_3', 'nilai_pengukuran_3_max', 'nilai_pengukuran_3_min', 'skor_pengukuran_3',
+    'label_pengukuran_1', 'deskripsi_pengukuran_1', 'nilai_pengukuran_1_max', 'nilai_pengukuran_1_min', 'skor_pengukuran_1',
+    'label_pengukuran_2', 'deskripsi_pengukuran_2', 'nilai_pengukuran_2_max', 'nilai_pengukuran_2_min', 'skor_pengukuran_2',
+    'label_pengukuran_3', 'deskripsi_pengukuran_3', 'nilai_pengukuran_3_max', 'nilai_pengukuran_3_min', 'skor_pengukuran_3',
 ])]
 class Iki extends Model
 {
@@ -51,17 +51,17 @@ class Iki extends Model
     public function scopeSkemaSimulasi(Builder $query, AktorIki $aktor): Builder
     {
         $kolom = [
-            'id', 'aktor', 'kode', 'klaster', 'bobot',
-            'label_pengukuran_1', 'nilai_pengukuran_1_min', 'nilai_pengukuran_1_max', 'skor_pengukuran_1',
-            'label_pengukuran_2', 'nilai_pengukuran_2_min', 'nilai_pengukuran_2_max', 'skor_pengukuran_2',
-            'label_pengukuran_3', 'nilai_pengukuran_3_min', 'nilai_pengukuran_3_max', 'skor_pengukuran_3',
+            'id', 'aktor', 'kode', 'klaster', 'kriteria', 'bobot',
+            'label_pengukuran_1', 'deskripsi_pengukuran_1', 'nilai_pengukuran_1_min', 'nilai_pengukuran_1_max', 'skor_pengukuran_1',
+            'label_pengukuran_2', 'deskripsi_pengukuran_2', 'nilai_pengukuran_2_min', 'nilai_pengukuran_2_max', 'skor_pengukuran_2',
+            'label_pengukuran_3', 'deskripsi_pengukuran_3', 'nilai_pengukuran_3_min', 'nilai_pengukuran_3_max', 'skor_pengukuran_3',
         ];
 
         return $query
             ->where('aktor', $aktor->value)
             ->select($kolom)
             ->with(['subIki' => fn ($sub) => $sub
-                ->select(['id', 'iki_id', 'aktor', 'kode', 'klaster', 'bobot', ...array_slice($kolom, 5)])
+                ->select(['id', 'iki_id', 'aktor', 'kode', 'klaster', 'kriteria', 'bobot', ...array_slice($kolom, 6)])
                 ->orderBy('kode')])
             ->orderBy('kode');
     }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Master\JabatanController;
+use App\Http\Controllers\Master\GolonganPangkatController;
 use App\Http\Controllers\Master\KelompokIndikatorController;
 use App\Http\Controllers\Master\SasaranIndikatorController;
 use App\Http\Controllers\Master\SatuanController;
@@ -15,6 +16,14 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('master')->name('master.')->group(function () {
+    Route::controller(GolonganPangkatController::class)->prefix('golongan-pangkat')->name('golongan-pangkat.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{golonganPangkat}', 'update')->whereUuid('golonganPangkat')->name('update');
+        Route::delete('/{golonganPangkat}', 'destroy')->whereUuid('golonganPangkat')->name('destroy');
+    });
+
     Route::controller(TahunAnggaranController::class)->prefix('tahun-anggaran')->name('tahun-anggaran.')->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/data', 'data')->name('data');

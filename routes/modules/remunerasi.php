@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Remunerasi\GradeRemunerasiController;
-use App\Http\Controllers\Remunerasi\JabatanRemunerasiController;
+use App\Http\Controllers\Remunerasi\AppSettingController;
 use App\Http\Controllers\Remunerasi\RemunerasiController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,14 +17,11 @@ Route::prefix('remunerasi')->name('remunerasi.')->controller(RemunerasiControlle
     Route::delete('/perbandingan/{id}', 'hapusPerbandingan')->whereUuid('id')->name('perbandingan.destroy');
 });
 
-Route::prefix('remunerasi/jabatan')->name('remunerasi.jabatan.')
-    ->controller(JabatanRemunerasiController::class)
+Route::prefix('remunerasi/pengaturan')->name('remunerasi.pengaturan.')
+    ->controller(AppSettingController::class)
     ->group(function (): void {
         Route::get('/', 'index')->name('index');
-        Route::get('/data', 'data')->name('data');
-        Route::post('/', 'store')->name('store');
-        Route::put('/{jabatanRemunerasi}', 'update')->whereUuid('jabatanRemunerasi')->name('update');
-        Route::delete('/{jabatanRemunerasi}', 'destroy')->whereUuid('jabatanRemunerasi')->name('destroy');
+        Route::put('/{appSetting}', 'update')->whereUuid('appSetting')->name('update');
     });
 
 Route::prefix('remunerasi/grade')->name('remunerasi.grade.')

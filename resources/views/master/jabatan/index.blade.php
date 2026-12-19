@@ -9,7 +9,7 @@
         data-url-item="{{ route('master.jabatan.update', ['jabatan' => '__ID__']) }}">
 
         <x-page-header title="Jabatan"
-            description="Jabatan yang dapat ditetapkan sebagai penanggung jawab (PIC) IKU di lingkungan universitas."
+            description="Jabatan untuk penanggung jawab IKU dan dasar perhitungan remunerasi."
             :breadcrumbs="[['label' => 'Data Master'], ['label' => 'Jabatan']]">
             <x-slot:actions>
                 <x-button icon="plus" data-action="create">Tambah Jabatan</x-button>
@@ -21,6 +21,8 @@
                 <tr>
                     <th>Kode Jabatan</th>
                     <th>Nama Jabatan</th>
+                    <th>Grade</th>
+                    <th>Nilai JV</th>
                     <th>Aksi</th>
                 </tr>
             </thead>

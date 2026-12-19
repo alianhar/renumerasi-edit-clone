@@ -1,5 +1,5 @@
 {{-- Satu modal dipakai untuk tambah dan ubah; judul & isi diatur public/js/master/jabatan.js. --}}
-<x-modal id="modal-jabatan" title="Tambah Jabatan" size="sm">
+<x-modal id="modal-jabatan" title="Tambah Jabatan" size="md">
     <form novalidate data-form-jabatan>
         <div class="ds-modal__body flex flex-col gap-5">
             <p class="hidden px-4 py-3 rounded-md bg-error-container text-on-error-container font-body text-body-md" role="alert" data-form-error></p>
@@ -16,6 +16,22 @@
                 helper="Nama lengkap jabatan, maksimal 150 karakter. Contoh: Wakil Rektor Bidang AUPK.">
                 <input id="nama_jabatan" name="nama_jabatan" type="text" maxlength="150" required autocomplete="off"
                     placeholder="Contoh: Wakil Rektor Bidang AUPK" class="ds-input" aria-describedby="nama_jabatan-helper nama_jabatan-error">
+            </x-form.field>
+
+            <x-form.field name="grade_remunerasi_id" label="Grade">
+                <select id="grade_remunerasi_id" name="grade_remunerasi_id" class="ds-input"
+                    aria-describedby="grade_remunerasi_id-error">
+                    <option value="">Pilih grade (opsional)</option>
+                    @foreach ($daftarGrade as $grade)
+                        <option value="{{ $grade->id }}">{{ $grade->nama }}</option>
+                    @endforeach
+                </select>
+            </x-form.field>
+
+            <x-form.field name="jv" label="Nilai jabatan (JV)"
+                helper="Isi nilai JV untuk perhitungan remunerasi, maksimal 100.000.">
+                <input id="jv" name="jv" type="number" min="0" max="100000" step="0.0001" class="ds-input"
+                    aria-describedby="jv-helper jv-error">
             </x-form.field>
         </div>
 

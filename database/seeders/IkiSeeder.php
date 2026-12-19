@@ -87,9 +87,9 @@ class IkiSeeder extends Seeder
     }
 
     /**
-     * Ubah daftar tier [{label,min,max,skor}] ke kolom label/nilai/skor_pengukuran_1..3.
+     * Ubah daftar tier [{label,min,max,skor}] ke kolom label/deskripsi/nilai/skor_pengukuran_1..3.
      *
-     * @param  array<int, array{label: string, min: string, max: string, skor: string}>  $tiers
+     * @param  array<int, array{label: string, min: string, max: string, skor: string, deskripsi?: string}>  $tiers
      * @return array<string, string|null>
      */
     private function pengukuran(array $tiers, string $label): array
@@ -102,6 +102,7 @@ class IkiSeeder extends Seeder
         foreach ([1, 2, 3] as $n) {
             $tier = $tiers[$n - 1] ?? null;
             $kolom["label_pengukuran_{$n}"] = $tier['label'] ?? null;
+            $kolom["deskripsi_pengukuran_{$n}"] = $tier['deskripsi'] ?? $tier['label'] ?? null;
             $kolom["nilai_pengukuran_{$n}_min"] = $tier['min'] ?? null;
             $kolom["nilai_pengukuran_{$n}_max"] = $tier['max'] ?? null;
             $kolom["skor_pengukuran_{$n}"] = $tier['skor'] ?? null;
