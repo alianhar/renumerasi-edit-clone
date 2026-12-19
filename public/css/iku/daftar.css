@@ -2,3 +2,8 @@
 [data-iku-page] #tabel-iku tbody tr {
     cursor: pointer;
 }
+
+/* Badge kelompok indikator berbentuk kotak bersudut tumpul, bukan pil bulat. */
+.ds-badge-kelompok {
+    border-radius: var(--radius-md);
+}

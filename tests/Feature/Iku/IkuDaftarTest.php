@@ -467,9 +467,83 @@ class IkuDaftarTest extends TestCase
         $this->actingAs($this->admin())->get(route('iku.daftar.edit', $iku))
             ->assertOk()
             ->assertSee('value="IKU.UJI.07"', false)
-            ->assertSee('data-raw="3.5000"', false)
+            ->assertDontSee('name="target"', false)
+            ->assertDontSee('data-raw="3.5000"', false)
             ->assertSee('value="Bukti Tersimpan"', false)
             ->assertSee('name="updated_at"', false);
+    }
+
+    public function test_index_table_shows_new_columns_without_capaian(): void
+    {
+        $this->actingAs($this->admin())->get(route('iku.daftar.index'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'No', 'Kode', 'Kelompok Indikator', 'Sasaran Indikator',
+                'Deskripsi Indikator Sasaran Program', 'Satuan',
+            ])
+            ->assertDontSee('<th>Target</th>', false)
+            ->assertDontSee('<th>Realisasi</th>', false)
+            ->assertDontSee('<th>Capaian</th>', false)
+            ->assertDontSee('<th>Aksi</th>', false)
+            ->assertSee('data-detail-realisasi', false)
+            ->assertSee('data-detail-delete', false);
+    }
+
+    public function test_data_uses_kelompok_from_sasaran_and_returns_sasaran_and_deskripsi(): void
+    {
+        $kelompokLain = KelompokIndikator::factory()->create(['nama' => 'Kelompok dari Sasaran']);
+        $sasaranLain = SasaranIndikator::factory()->create([
+            'nama' => 'Sasaran Uji Khusus',
+            'kelompok_indikator_id' => $kelompokLain->id,
+        ]);
+        // kelompok_indikator_id IKU sengaja berbeda: daftar wajib mengikuti sasaran indikator.
+        $this->iku([
+            'kode_iku' => 'IKU.UJI.10',
+            'kelompok_indikator_id' => $this->kelompok->id,
+            'sasaran_indikator_id' => $sasaranLain->id,
+            'deskripsi_indikator_sasaran_program' => 'Deskripsi dari sasaran',
+        ]);
+
+        $this->actingAs($this->admin())->getJson(route('iku.daftar.data'))
+            ->assertOk()
+            ->assertJsonPath('data.0.kelompok', 'Kelompok dari Sasaran')
+            ->assertJsonPath('data.0.sasaran', 'Sasaran Uji Khusus')
+            ->assertJsonPath('data.0.deskripsi', 'Deskripsi dari sasaran');
+    }
+
+    public function test_show_uses_kelompok_from_sasaran(): void
+    {
+        $kelompokLain = KelompokIndikator::factory()->create(['nama' => 'Kelompok Detail Sasaran']);
+        $sasaranLain = SasaranIndikator::factory()->create([
+            'nama' => 'Sasaran Detail',
+            'kelompok_indikator_id' => $kelompokLain->id,
+        ]);
+        $iku = $this->iku([
+            'kelompok_indikator_id' => $this->kelompok->id,
+            'sasaran_indikator_id' => $sasaranLain->id,
+        ]);
+
+        $this->actingAs($this->admin())->getJson(route('iku.daftar.show', $iku))
+            ->assertOk()
+            ->assertJsonPath('data.kelompok', 'Kelompok Detail Sasaran')
+            ->assertJsonPath('data.sasaran', 'Sasaran Detail');
+    }
+
+    public function test_update_without_target_keeps_existing_target(): void
+    {
+        $iku = $this->iku(['kode_iku' => 'IKU.UJI.11', 'target' => 12.5]);
+        $payload = $this->payload([
+            'kode_iku' => 'IKU.UJI.12',
+            'updated_at' => $iku->updated_at->toJSON(),
+        ]);
+        unset($payload['target']);
+
+        $this->actingAs($this->admin())->putJson(route('iku.daftar.update', $iku), $payload)
+            ->assertOk()
+            ->assertJsonPath('success', true);
+
+        $this->assertSame('IKU.UJI.12', $iku->fresh()->kode_iku);
+        $this->assertSame('12.5000', $iku->fresh()->target);
     }
 
     public function test_update_changes_fields_and_replaces_relations_with_audit_diff(): void

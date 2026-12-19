@@ -19,56 +19,51 @@
       return template.replace('__ID__', encodeURIComponent(id));
     };
 
-    function badgeStatus(status) {
-      return status === 'aktif'
-        ? '<span class="ds-badge ds-badge-success">Aktif</span>'
-        : '<span class="ds-badge ds-badge-neutral">Nonaktif</span>';
+    function badgeKelompok(nama) {
+      return '<span class="ds-badge ds-badge-primary ds-badge-kelompok">' + esc(nama || '-') + '</span>';
     }
 
-    // Kolom angka: tampil berformat, urut/cari memakai nilai asli.
-    function angkaKolom(formatter) {
-      return function (data, type, row) {
-        if (type === 'display') {
-          return esc(formatter(data, row));
-        }
-        return data === null || data === undefined ? -1 : Number(data);
-      };
+    function badgeInfo(label, nilai) {
+      return '<span class="ds-badge ds-badge-neutral">' + esc(label) + ': ' + esc(nilai || '-') + '</span>';
     }
 
     var list = App.table.create('#tabel-iku', {
       url: urls.urlData,
+      order: [[1, 'asc']],
       // Detail dibuka lewat panel samping; matikan child row Responsive agar tidak ada tombol segitiga di kiri baris.
       responsive: { details: false },
       columns: [
-        { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
-        { data: 'indikator', responsivePriority: 2, className: 'min-w-[18rem]', render: App.table.text },
-        { data: 'kelompok', responsivePriority: 9, render: App.table.text },
-        { data: 'satuan', responsivePriority: 8, render: App.table.text },
-        { data: 'target', responsivePriority: 5, className: 'ds-num whitespace-nowrap', render: angkaKolom(function (v, row) { return App.format.nilai(v, row.satuan); }) },
-        { data: 'realisasi', responsivePriority: 7, className: 'ds-num whitespace-nowrap', render: angkaKolom(function (v, row) { return App.format.nilai(v, row.satuan); }) },
-        { data: 'capaian', responsivePriority: 4, className: 'ds-num whitespace-nowrap', render: angkaKolom(function (v) { return App.format.persen(v); }) },
         {
-          data: 'status',
-          responsivePriority: 6,
-          render: function (status, type) {
-            return type === 'display' ? badgeStatus(status) : status;
-          }
-        },
-        {
-          data: 'id',
-          responsivePriority: 3,
+          data: null,
           orderable: false,
           searchable: false,
-          render: function (id) {
-            return terkunci
-              ? App.table.actions(id, ['view', 'simulasi'])
-              : App.table.actions(id, ['view', 'realisasi', 'edit', 'delete'], { edit: fill(urls.urlEdit, id) });
+          responsivePriority: 1,
+          className: 'ds-num whitespace-nowrap',
+          render: function (data, type, row, meta) {
+            if (type !== 'display') {
+              return '';
+            }
+            var mulai = meta.settings && meta.settings._iDisplayStart ? meta.settings._iDisplayStart : 0;
+            return mulai + meta.row + 1;
           }
-        }
+        },
+        { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
+        {
+          data: 'kelompok',
+          responsivePriority: 4,
+          render: function (nilai, type) {
+            return type === 'display' ? badgeKelompok(nilai) : (nilai || '');
+          }
+        },
+        { data: 'sasaran', responsivePriority: 3, render: App.table.text },
+        { data: 'deskripsi', responsivePriority: 2, render: App.table.text },
+        { data: 'satuan', responsivePriority: 5, render: App.table.text },
+        // Kolom status disembunyikan agar filter status tetap berfungsi.
+        { data: 'status', visible: false }
       ]
     });
 
-    // Filter kolom (di sisi klien): 2 = Kelompok, 7 = Status.
+    // Filter kolom (di sisi klien): 2 = Kelompok, 6 = Status (kolom status disembunyikan).
     function filterKolom(selectId, kolom) {
       $('#' + selectId).on('change', function () {
         var nilai = this.value;
@@ -77,13 +72,16 @@
       });
     }
     filterKolom('filter-kelompok', 2);
-    filterKolom('filter-status', 7);
+    filterKolom('filter-status', 6);
 
     // ---------- Detail ----------
     var modalDetail = document.getElementById('modal-detail');
     var bodyDetail = modalDetail.querySelector('[data-detail-body]');
     var linkUbah = modalDetail.querySelector('[data-detail-edit]');
     var linkUnit = modalDetail.querySelector('[data-detail-unit]');
+    var btnRealisasiDetail = modalDetail.querySelector('[data-detail-realisasi]');
+    var btnHapusDetail = modalDetail.querySelector('[data-detail-delete]');
+    var detailTrigger = null;
 
     function daftar(items) {
       if (!items || !items.length) {
@@ -106,67 +104,97 @@
         : '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
     }
 
-    function bagian(judul, isi) {
-      return '<section class="flex flex-col gap-2"><h3 class="font-title text-title-lg text-on-surface">' + esc(judul) + '</h3>' + isi + '</section>';
-    }
-
-    function fakta(label, nilai, tebal) {
-      return '<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-1">' +
-        '<span class="font-label text-label-md text-on-surface-variant">' + esc(label) + '</span>' +
-        '<span class="' + (tebal ? 'font-headline text-headline-md text-primary tabular-nums' : 'font-body text-body-md text-on-surface') + '">' + esc(nilai) + '</span></div>';
+    function daftarPic(pic) {
+      pic = pic || {};
+      var tingkat = [[1, 'PIC 1'], [2, 'PIC 2'], [3, 'PIC 3']];
+      var adaIsi = false;
+      var baris = tingkat.map(function (item) {
+        var nama = Array.isArray(pic[item[0]]) ? pic[item[0]] : [];
+        if (nama.length) {
+          adaIsi = true;
+        }
+        return '<p class="font-body text-body-md text-on-surface">' +
+          '<span class="font-label text-label-md text-on-surface-variant">' + item[1] + ': </span>' +
+          (nama.length ? nama.map(esc).join(', ') : '<span class="text-on-surface-variant">Belum diisi</span>') +
+          '</p>';
+      }).join('');
+      if (!adaIsi) {
+        return '<p class="font-body text-body-md text-on-surface-variant">Belum diisi.</p>';
+      }
+      return '<div class="flex flex-col gap-1">' + baris + '</div>';
     }
 
     function renderDetail(d) {
       var html = '';
-      html += '<div class="flex flex-col gap-3">' +
-        '<div class="flex flex-wrap items-center gap-2"><span class="font-mono text-mono-md text-primary">' + esc(d.kode_iku) + '</span>' +
-        badgeStatus(d.status) + '<span class="ds-badge ds-badge-primary">Tahun ' + esc(d.tahun) + '</span>' +
-        (d.tahun_terkunci ? '<span class="ds-badge ds-badge-warning">Tahun terkunci</span>' : '') + '</div>' +
-        '<h3 class="font-headline text-headline-md text-on-surface">' + esc(d.indikator) + '</h3></div>';
 
-      html += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' +
-        fakta('Target', App.format.nilai(d.target, d.satuan), true) +
-        fakta('Realisasi', App.format.nilai(d.realisasi, d.satuan), true) +
-        fakta('Capaian', App.format.persen(d.capaian), true) + '</div>';
+      // Judul: kode IKU di atas, indikator sasaran program sebagai judul utama.
+      html += '<div class="flex flex-col gap-2">' +
+        '<span class="font-mono text-mono-md text-primary font-semibold">' + esc(d.kode_iku) + '</span>' +
+        '<h3 class="font-headline text-headline-md text-on-surface">' + esc(d.indikator) + '</h3>' +
+        '</div>';
 
-      html += '<p class="font-body text-body-sm text-on-surface-variant">' + esc(d.rumus_capaian) + '</p>';
-      if (d.catatan_rumus) {
-        html += '<p class="px-4 py-3 rounded-md bg-warning-container text-on-warning-container font-body text-body-md">' + esc(d.catatan_rumus) + '</p>';
-      }
+      // Ringkasan badge: kelompok indikator, satuan, periode.
+      html += '<div class="flex flex-wrap items-center gap-2">' +
+        badgeKelompok(d.kelompok) +
+        badgeInfo('Satuan', d.satuan) +
+        badgeInfo('Periode', d.periode_label) +
+        '</div>';
 
-      html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-        fakta('Kelompok indikator', d.kelompok) + fakta('Satuan', d.satuan) +
-        fakta('Arah capaian', d.polaritas_label) + fakta('Periode pelaporan', d.periode_label) + '</div>';
+      // Kotak sasaran / indikator induk KONKIN.
+      html += '<section class="p-4 rounded-lg border border-outline-variant bg-surface-container-low flex flex-col gap-2">' +
+        '<h3 class="font-title text-title-lg text-on-surface">SASARAN / INDIKATOR INDUK KONKIN</h3>' +
+        blokTeks(d.sasaran) +
+        '</section>';
 
-      html += bagian('Sasaran / indikator induk KONKIN', blokTeks(d.sasaran));
-      html += bagian('Deskripsi indikator', blokTeks(d.deskripsi));
-      html += bagian('Formula perhitungan (dari SK)', blokFormula(d.formula_perhitungan));
-      if (d.deskripsi_pembilang || d.deskripsi_penyebut) {
-        html += bagian('Pembilang', blokTeks(d.deskripsi_pembilang)) + bagian('Penyebut', blokTeks(d.deskripsi_penyebut));
-      }
+      // Target akhir (sementara belum ada isian) dan PIC.
+      html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
+          '<h3 class="font-title text-title-lg text-on-surface">Target Akhir</h3>' +
+          '<p class="font-body text-body-md text-on-surface-variant">Belum diisi</p>' +
+        '</div>' +
+        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
+          '<h3 class="font-title text-title-lg text-on-surface">PIC</h3>' +
+          daftarPic(d.pic) +
+        '</div>' +
+        '</div>';
 
-      html += '<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">' +
-        bagian('PIC 1 (Wakil Rektor)', daftar(d.pic[1])) +
-        bagian('PIC 2 (Pimpinan Unit/Dekan/Biro)', daftar(d.pic[2])) +
-        bagian('PIC 3 (Pelaksana Teknis)', daftar(d.pic[3])) + '</div>';
+      // Formula & sumber data.
+      html += '<section class="flex flex-col gap-3">' +
+        '<h3 class="font-title text-title-lg text-on-surface">FORMULA & SUMBER DATA</h3>' +
+        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-2">' +
+          '<span class="font-label text-label-md text-on-surface-variant">Formula perhitungan</span>' +
+          blokFormula(d.formula_perhitungan) +
+          (d.catatan_rumus
+            ? '<p class="px-4 py-3 rounded-md bg-warning-container text-on-warning-container font-body text-body-md">' + esc(d.catatan_rumus) + '</p>'
+            : '') +
+        '</div>' +
+        '<div class="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest flex flex-col gap-3">' +
+          '<div class="flex flex-col gap-1">' +
+            '<span class="font-label text-label-md text-on-surface-variant">Sumber data</span>' +
+            daftar(d.sumber_sistem) +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+            '<div class="flex flex-col gap-1">' +
+              '<span class="font-label text-label-md text-on-surface-variant">Unit verifikator</span>' +
+              daftar(d.verifikator) +
+            '</div>' +
+            '<div class="flex flex-col gap-1">' +
+              '<span class="font-label text-label-md text-on-surface-variant">Dokumen bukti</span>' +
+              daftar(d.dokumen_bukti) +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '</section>';
 
-      html += '<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">' +
-        bagian('Sumber sistem', daftar(d.sumber_sistem)) +
-        bagian('Unit verifikator', daftar(d.verifikator)) +
-        bagian('Dokumen bukti', daftar(d.dokumen_bukti)) + '</div>';
-
-      html += '<p class="font-body text-body-md text-on-surface-variant">' +
-        'Katalog kegiatan: <strong>' + esc(d.jumlah_katalog) + '</strong> · Unit kerja bertarget: <strong>' + esc(d.jumlah_unit) + '</strong></p>';
-
-      if (d.catatan) {
-        html += bagian('Catatan', blokTeks(d.catatan));
-      }
       return html;
     }
 
     function bukaDetail(id, trigger) {
+      detailTrigger = trigger || null;
       bodyDetail.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Memuat detail…</p>';
       linkUbah.hidden = true;
+      btnRealisasiDetail.hidden = true;
+      btnHapusDetail.hidden = true;
       App.modal.open(modalDetail, { title: 'Detail IKU', trigger: trigger });
 
       $.ajax({ url: fill(urls.urlShow, id), method: 'GET', dataType: 'json', globalError: false })
@@ -177,9 +205,13 @@
             App.formula.render(bodyDetail);
           }
           linkUnit.href = fill(urls.urlUnit, d.id);
+          btnRealisasiDetail.dataset.id = d.id;
+          btnRealisasiDetail.hidden = false;
           if (!terkunci) {
             linkUbah.href = fill(urls.urlEdit, d.id);
             linkUbah.hidden = false;
+            btnHapusDetail.dataset.id = d.id;
+            btnHapusDetail.hidden = false;
           }
         })
         .fail(function (xhr) {
@@ -235,13 +267,13 @@
       catatan.classList.toggle('hidden', !d.catatan_rumus);
     }
 
-    $(root).on('click', '[data-action="realisasi"], [data-action="simulasi"]', function () {
-      idR = this.dataset.id;
+    function bukaRealisasi(id, trigger) {
+      idR = id;
       App.form.reset(formR);
       hasil.hidden = true;
       elR('kode').textContent = '';
       elR('indikator').textContent = 'Memuat…';
-      App.modal.open(modalR, { title: terkunci ? 'Simulasi Capaian' : 'Realisasi dan Simulasi', trigger: this });
+      App.modal.open(modalR, { title: terkunci ? 'Simulasi Capaian' : 'Realisasi dan Simulasi', trigger: trigger });
 
       $.ajax({ url: fill(urls.urlShow, idR), method: 'GET', dataType: 'json', data: { ringkas: 1 }, globalError: false })
         .done(function (response) {
@@ -271,6 +303,17 @@
         .fail(function (xhr) {
           elR('indikator').textContent = App.ajax.messageFrom(xhr, 'Data IKU gagal dimuat.');
         });
+    }
+
+    $(root).on('click', '[data-action="realisasi"], [data-action="simulasi"]', function () {
+      bukaRealisasi(this.dataset.id, this);
+    });
+
+    $(modalDetail).on('click', '[data-detail-realisasi]', function () {
+      var id = this.dataset.id;
+      App.modal.close(modalDetail, { force: true }).then(function () {
+        bukaRealisasi(id, detailTrigger);
+      });
     });
 
     // Hitung capaian (simulasi): tidak menyimpan apa pun.
@@ -327,8 +370,8 @@
     });
 
     // ---------- Hapus ----------
-    $(root).on('click', '[data-action="delete"]', function () {
-      var row = list.find(this.dataset.id);
+    function hapusIku(id, setelahHapus) {
+      var row = list.find(id);
       if (!row) {
         return;
       }
@@ -338,6 +381,9 @@
         }
         App.ajax.send(fill(urls.urlItem, row.id), 'DELETE')
           .done(function (response) {
+            if (setelahHapus) {
+              setelahHapus();
+            }
             App.notify.success(response.message);
             list.reload();
           })
@@ -347,6 +393,16 @@
               list.reload();
             }
           });
+      });
+    }
+
+    $(root).on('click', '[data-action="delete"]', function () {
+      hapusIku(this.dataset.id);
+    });
+
+    $(modalDetail).on('click', '[data-detail-delete]', function () {
+      hapusIku(this.dataset.id, function () {
+        App.modal.close(modalDetail, { force: true });
       });
     });
 

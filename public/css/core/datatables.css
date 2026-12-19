@@ -174,10 +174,50 @@ div.dt-container .dt-empty {
     height: 1.125rem;
 }
 
-/* Aksi hapus banyak (checkbox baris + tombol di atas tabel) */
+/* Aksi hapus banyak: checkbox & klik baris memilih baris, tombol di kanan atas tabel */
+table.dataTable.ds-bulk-table > tbody > tr:not(.child) {
+    cursor: pointer;
+}
+
+table.dataTable > tbody > tr.ds-bulk-selected > *,
+table.dataTable.hover > tbody > tr.ds-bulk-selected:hover > *,
+table.dataTable.display > tbody > tr.ds-bulk-selected:hover > * {
+    background-color: var(--color-primary-container) !important;
+}
+
+table.dataTable th.ds-bulk-cell,
+table.dataTable td.ds-bulk-cell {
+    width: 4rem;
+    min-width: 4rem;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    text-align: center;
+}
+
+.ds-bulk-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+}
+
+.ds-bulk-check {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.ds-bulk-check:disabled {
+    cursor: not-allowed;
+}
+
 .ds-bulk-bar {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.75rem;
     margin-bottom: 0.75rem;
 }
@@ -213,33 +253,4 @@ div.dt-container .dt-empty {
 .ds-bulk-delete svg {
     width: 1.125rem;
     height: 1.125rem;
-}
-
-table.dataTable th.ds-bulk-cell,
-table.dataTable td.ds-bulk-cell {
-    width: 4rem;
-    min-width: 4rem;
-    padding-left: 0.25rem;
-    padding-right: 0.25rem;
-    text-align: center;
-}
-
-.ds-bulk-label {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    cursor: pointer;
-}
-
-.ds-bulk-check {
-    width: 1.25rem;
-    height: 1.25rem;
-    accent-color: var(--color-primary);
-    cursor: pointer;
-}
-
-.ds-bulk-check:disabled {
-    cursor: not-allowed;
 }

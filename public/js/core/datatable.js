@@ -75,7 +75,7 @@
    *  - params: objek/fungsi parameter query (filter tahun/unit, dsb.)
    *  - order: urutan awal, default [[0, 'asc']]
    *  - responsive: opsi Responsive (default true; mis. { details: false } agar tidak ada ikon segitiga/baris anak)
-   *  - bulkDelete: { url, label? } -> tambah kolom centang, tombol hapus banyak di atas tabel (tersembunyi bila kosong)
+   *  - bulkDelete: { url } -> kolom checkbox + klik baris ikut mencentang; tombol hapus banyak di kanan atas tabel
    * Return: { table, reload(), find(id) }.
    */
   function create(selector, options) {
@@ -94,13 +94,16 @@
     var bulkAll = null;
     var bulkCount = null;
 
+    if (bulkDelete) {
+      el.classList.add('ds-bulk-table');
+    }
+
     var columns = options.columns.slice();
     if (bulkDelete) {
       columns.unshift({
         data: null,
         orderable: false,
         searchable: false,
-        responsivePriority: 1,
         className: 'ds-bulk-cell',
         render: function (data, type, row) {
           if (type !== 'display') {
@@ -141,12 +144,11 @@
       if (!bulkDelete) {
         return;
       }
-      var jumlah = selected.size;
       if (bulkBar) {
-        bulkBar.hidden = jumlah === 0;
+        bulkBar.hidden = selected.size === 0;
       }
       if (bulkCount) {
-        bulkCount.textContent = jumlah;
+        bulkCount.textContent = selected.size;
       }
       if (bulkAll) {
         var baris = barisTersaring();
@@ -160,6 +162,33 @@
         bulkAll.indeterminate = terpilih > 0 && terpilih < baris.length;
         bulkAll.disabled = baris.length === 0;
       }
+    }
+
+    function tandaiSatuBaris(tr, terpilih) {
+      tr.classList.toggle('ds-bulk-selected', terpilih);
+      if (terpilih) {
+        tr.setAttribute('aria-selected', 'true');
+      } else {
+        tr.removeAttribute('aria-selected');
+      }
+      var checkbox = tr.querySelector('[data-bulk-check]');
+      if (checkbox) {
+        checkbox.checked = terpilih;
+      }
+    }
+
+    function tandaiBarisBulk() {
+      if (!bulkDelete) {
+        return;
+      }
+      table.rows({ page: 'current' }).every(function () {
+        var data = this.data();
+        var tr = this.node();
+        if (!tr) {
+          return;
+        }
+        tandaiSatuBaris(tr, !!(data && data.id !== undefined && selected.has(String(data.id))));
+      });
     }
 
     function hentikanKlikResponsifBulk() {
@@ -213,6 +242,10 @@
         } else {
           selected.delete(id);
         }
+        var tr = this.closest('tr');
+        if (tr) {
+          tandaiSatuBaris(tr, this.checked);
+        }
         refreshBulk();
       });
 
@@ -230,8 +263,37 @@
         refreshBulk();
       });
 
+      scope.on('click', 'tbody > tr', function (event) {
+        if (event.target.closest('a, button, input, select, textarea, label, [data-action], .ds-row-actions')) {
+          return;
+        }
+        if (this.classList.contains('child')) {
+          return;
+        }
+        // Pada tabel responsif yang menciut, kolom kontrol pertama tetap dipakai untuk membuka detail baris.
+        if (el.classList.contains('collapsed') && event.target.closest('td.dtr-control')) {
+          return;
+        }
+        var row = table.row(this).data();
+        if (!row || row.id === undefined) {
+          return;
+        }
+        var id = String(row.id);
+        var terpilih;
+        if (selected.has(id)) {
+          selected.delete(id);
+          terpilih = false;
+        } else {
+          selected.add(id);
+          terpilih = true;
+        }
+        tandaiSatuBaris(this, terpilih);
+        refreshBulk();
+      });
+
       table.on('draw', function () {
         hentikanKlikResponsifBulk();
+        tandaiBarisBulk();
         refreshBulk();
       });
 

@@ -10,11 +10,24 @@
             <x-lucide-building-2 class="w-5 h-5" aria-hidden="true" />
             <span>Target per unit kerja</span>
         </a>
-        <a data-detail-edit hidden href="#"
+        <button type="button" data-detail-realisasi hidden
             class="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-md border border-surface-container-high bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+            <x-lucide-gauge class="w-5 h-5" aria-hidden="true" />
+            <span>{{ $tahun->terkunci ? 'Simulasi Capaian' : 'Realisasi & Simulasi' }}</span>
+        </button>
+        <button type="button" data-detail-delete hidden
+            class="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-md border border-error bg-error-container text-on-error-container font-label text-label-lg hover:opacity-90">
+            <x-lucide-trash-2 class="w-5 h-5" aria-hidden="true" />
+            <span>Hapus IKU</span>
+        </button>
+        <button type="button" data-modal-close
+            class="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-md border border-surface-container-high bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+            <span>Tutup</span>
+        </button>
+        <a data-detail-edit hidden href="#"
+            class="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container">
             <x-lucide-pencil class="w-5 h-5" aria-hidden="true" />
-            <span>Ubah IKU</span>
+            <span>Edit IKU</span>
         </a>
-        <x-button data-modal-close>Tutup</x-button>
     </div>
 </x-modal>

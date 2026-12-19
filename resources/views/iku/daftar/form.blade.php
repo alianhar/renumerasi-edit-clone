@@ -119,23 +119,14 @@
             </x-form.section>
 
             {{-- 2. Pengukuran --}}
-            <x-form.section title="2. Pengukuran" description="Target, arah capaian, dan rumus perhitungan.">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <x-form.field name="target" label="Target tahun {{ $tahun->tahun }} (level universitas)"
-                        helper="Boleh dikosongkan dulu. Gunakan koma untuk desimal, mis. 3,5. Contoh Rupiah: 200.269.125.000">
-                        <input id="target" name="target" type="text" inputmode="decimal" autocomplete="off" data-numeric
-                            data-raw="{{ $iku?->target }}" placeholder="Contoh: 85 atau 3,5" class="ds-input tabular-nums"
-                            aria-describedby="target-helper target-error">
-                    </x-form.field>
-
-                    <x-form.field name="periode_waktu" label="Periode pelaporan" required helper="Seberapa sering capaian IKU ini dilaporkan.">
-                        <select id="periode_waktu" name="periode_waktu" required class="ds-input" aria-describedby="periode_waktu-helper periode_waktu-error">
-                            @foreach (\App\Enums\PeriodeWaktu::cases() as $periode)
-                                <option value="{{ $periode->value }}" @selected(($iku?->periode_waktu?->value ?? 'triwulan') === $periode->value)>{{ $periode->label() }}</option>
-                            @endforeach
-                        </select>
-                    </x-form.field>
-                </div>
+            <x-form.section title="2. Pengukuran" description="Arah capaian dan rumus perhitungan.">
+                <x-form.field name="periode_waktu" label="Periode pelaporan" required helper="Seberapa sering capaian IKU ini dilaporkan.">
+                    <select id="periode_waktu" name="periode_waktu" required class="ds-input" aria-describedby="periode_waktu-helper periode_waktu-error">
+                        @foreach (\App\Enums\PeriodeWaktu::cases() as $periode)
+                            <option value="{{ $periode->value }}" @selected(($iku?->periode_waktu?->value ?? 'triwulan') === $periode->value)>{{ $periode->label() }}</option>
+                        @endforeach
+                    </select>
+                </x-form.field>
 
                 <fieldset class="flex flex-col gap-1.5">
                     <legend class="font-label text-label-lg text-on-surface">Arah capaian <span class="text-error" aria-hidden="true">*</span></legend>
