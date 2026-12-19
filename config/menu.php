@@ -28,6 +28,9 @@ return [
             ['label' => 'Sumber Sistem', 'icon' => 'server', 'route' => 'master.sumber-sistem.index'],
             ['label' => 'Kelompok Indikator', 'icon' => 'layers', 'route' => 'master.kelompok-indikator.index'],
             ['label' => 'Sasaran Indikator', 'icon' => 'flag', 'route' => 'master.sasaran-indikator.index'],
+            ['label' => 'Pangkat & Golongan', 'icon' => 'medal', 'route' => 'kepegawaian.pangkat.index'],
+            ['label' => 'Jenis Kepegawaian', 'icon' => 'badge-check', 'route' => 'kepegawaian.jenis.index'],
+            ['label' => 'Kategori Pegawai', 'icon' => 'user-cog', 'route' => 'kepegawaian.kategori.index'],
         ],
     ],
     [
@@ -62,6 +65,14 @@ return [
             ['label' => 'Master Grade Remunerasi', 'icon' => 'layers-3', 'route' => 'remunerasi.grade.index'],
             ['label' => 'Rubrik Remunerasi Dosen', 'icon' => 'table-properties', 'route' => 'remunerasi.rubrik.index'],
             ['label' => 'Simulator Remunerasi', 'icon' => 'calculator', 'route' => 'remunerasi.simulator.index'],
+        ],
+    ],
+    [
+        'label' => 'Kepegawaian',
+        'ability' => 'admin',
+        'items' => [
+            ['label' => 'Data Pegawai', 'icon' => 'users-round', 'route' => 'kepegawaian.pegawai.index'],
+            ['label' => 'UNOR (Organisasi)', 'icon' => 'git-branch', 'route' => 'kepegawaian.unor.index'],
         ],
     ],
     [

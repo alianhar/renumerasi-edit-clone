@@ -27,5 +27,6 @@ Route::middleware(['auth'])->group(function () {
         require __DIR__.'/modules/iki.php';
         require __DIR__.'/modules/pengguna.php';
         require __DIR__.'/modules/remunerasi.php';
+        require __DIR__.'/modules/kepegawaian.php';
     });
 });
