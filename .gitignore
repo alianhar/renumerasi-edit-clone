@@ -21,9 +21,11 @@
 /storage/*.key
 /storage/pail
 /vendor
+/source
 _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
 .htaccess
 .claude/settings.local.json
+note2.txt

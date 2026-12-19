@@ -74,7 +74,7 @@ IKU
 
     - PIVOT_IKU_JABATAN(PIVOT DARI PIC IKU)
         id,
-        id_iku,
+        id_iku,p
         id_jabatan
 
     
@@ -137,3 +137,39 @@ IKI
 
 
 
+
+
+
+pada saat salah satu row diklik, modal detail menampilkan  
+    - kode iku bagian paling atas (warna font utama) lalu indikator sasaran programnya (header modal)
+    - dibawahnya ada informasi badge kelompok indikator, satuan dan periode
+    - lalu dibawahnya (didalam sebuah kotak ada judul SASARAN / INDIKATOR INDUK KONKIN)
+    - lalu ada target akhir (untuk sekarang masih kosong) dan PIC
+    - informasi FORMULA & SUMBER DATA
+    - lalu ada tombol aksi tutup dan edit iku
+
+
+dibawah menu Daftar IKU ada menu TARGET & FORMULA IKU
+menu TARGET & FORMULA IKU
+    - sub judul halaman "SPESIFIKASI TEKNIS & TRAYEKTORI RENSTRA" dan judul besarnya "Target & Formula Perhitungan IKU {{periode}}"
+    - halaman ini dibagi jadi 2 section (kiri 30% (daftar iku) dan kanan (detail iku ketika di klik))
+    - pada section kiri adalah daftar iku terdiri dari informasi 
+        - bagian atas ada informasi kode ikut (kiri) dan tahun: target
+        - bagian bawah ada informasi indikator sasaaran programnya
+    - ketika salah satu row iku diklik, maka muncul detail ikunya serta section kalkulator simulasi
+
+
+pada route /iku buatkan agar tampilan detail iku jadi lebih bagus lagi
+
+
+
+
+
+cari tarif remunerasi 100%
+    JV * PIR
+
+tarif remunerasi:
+    p2 reguler 100$ => p2 insentif
+    diatas 100% itu p2 tambahan
+        cara cari: tentukan ada di berapa %, 150% * p2 reguler
+    p1 gaji = tarif remon (30%)
