@@ -2,17 +2,24 @@
 
 use App\Http\Controllers\Iku\IkuController;
 use App\Http\Controllers\Iku\IkuRealisasiController;
+use App\Http\Controllers\Iku\IkuTargetFormulaController;
 use App\Http\Controllers\Iku\IkuUnitKerjaController;
 use App\Http\Controllers\Iku\KatalogKegiatanController;
 use Illuminate\Support\Facades\Route;
 
 /*
 | Modul IKU. Dimuat dari routes/web.php di dalam grup auth + can:admin.
-| Nama rute: iku.daftar.* (Daftar IKU), iku.unit.* (target/realisasi per unit), iku.katalog.* (katalog kegiatan).
-| Rute statis (/data, /tambah, /salin, /katalog) dideklarasikan sebelum /{iku}.
+| Nama rute: iku.daftar.* (Daftar IKU), iku.unit.* (target/realisasi per unit), iku.katalog.* (katalog kegiatan),
+| iku.target-formula.* (Target & Formula IKU).
+| Rute statis (/data, /tambah, /salin, /katalog, /target-formula) dideklarasikan sebelum /{iku}.
 */
 
 Route::prefix('iku')->name('iku.')->group(function () {
+    // Halaman spesifikasi teknis: daftar IKU + detail + kalkulator simulasi.
+    Route::controller(IkuTargetFormulaController::class)->prefix('target-formula')->name('target-formula.')->group(function () {
+        Route::get('/', 'index')->name('index');
+    });
+
     Route::controller(IkuController::class)->name('daftar.')->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/data', 'data')->name('data');

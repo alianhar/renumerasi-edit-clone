@@ -35,6 +35,7 @@ return [
         'ability' => 'admin',
         'items' => [
             ['label' => 'Daftar IKU', 'icon' => 'target', 'route' => 'iku.daftar.index'],
+            ['label' => 'Target & Formula IKU', 'icon' => 'calculator', 'route' => 'iku.target-formula.index'],
             ['label' => 'Katalog Kegiatan', 'icon' => 'list-checks', 'route' => 'iku.katalog.index'],
         ],
     ],
