@@ -47,21 +47,11 @@
         },
         { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
         { data: 'kelompok', responsivePriority: 4, render: App.table.text },
-        { data: 'sasaran', responsivePriority: 3, className: 'min-w-[14rem]', render: App.table.text },
-        { data: 'deskripsi', responsivePriority: 2, className: 'min-w-[18rem]', render: App.table.text },
+        { data: 'sasaran', responsivePriority: 3, render: App.table.text },
+        { data: 'deskripsi', responsivePriority: 2, render: App.table.text },
         { data: 'satuan', responsivePriority: 5, render: App.table.text },
-        { data: 'status', visible: false },
-        {
-          data: 'id',
-          responsivePriority: 1,
-          orderable: false,
-          searchable: false,
-          render: function (id) {
-            return terkunci
-              ? App.table.actions(id, ['view', 'simulasi'])
-              : App.table.actions(id, ['view', 'realisasi', 'edit', 'delete'], { edit: fill(urls.urlEdit, id) });
-          }
-        }
+        // Kolom status disembunyikan agar filter status tetap berfungsi.
+        { data: 'status', visible: false }
       ]
     });
 
@@ -81,6 +71,9 @@
     var bodyDetail = modalDetail.querySelector('[data-detail-body]');
     var linkUbah = modalDetail.querySelector('[data-detail-edit]');
     var linkUnit = modalDetail.querySelector('[data-detail-unit]');
+    var btnRealisasiDetail = modalDetail.querySelector('[data-detail-realisasi]');
+    var btnHapusDetail = modalDetail.querySelector('[data-detail-delete]');
+    var detailTrigger = null;
 
     function daftar(items) {
       if (!items || !items.length) {
@@ -162,8 +155,11 @@
     }
 
     function bukaDetail(id, trigger) {
+      detailTrigger = trigger || null;
       bodyDetail.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Memuat detail…</p>';
       linkUbah.hidden = true;
+      btnRealisasiDetail.hidden = true;
+      btnHapusDetail.hidden = true;
       App.modal.open(modalDetail, { title: 'Detail IKU', trigger: trigger });
 
       $.ajax({ url: fill(urls.urlShow, id), method: 'GET', dataType: 'json', globalError: false })
@@ -174,9 +170,13 @@
             App.formula.render(bodyDetail);
           }
           linkUnit.href = fill(urls.urlUnit, d.id);
+          btnRealisasiDetail.dataset.id = d.id;
+          btnRealisasiDetail.hidden = false;
           if (!terkunci) {
             linkUbah.href = fill(urls.urlEdit, d.id);
             linkUbah.hidden = false;
+            btnHapusDetail.dataset.id = d.id;
+            btnHapusDetail.hidden = false;
           }
         })
         .fail(function (xhr) {
@@ -232,13 +232,13 @@
       catatan.classList.toggle('hidden', !d.catatan_rumus);
     }
 
-    $(root).on('click', '[data-action="realisasi"], [data-action="simulasi"]', function () {
-      idR = this.dataset.id;
+    function bukaRealisasi(id, trigger) {
+      idR = id;
       App.form.reset(formR);
       hasil.hidden = true;
       elR('kode').textContent = '';
       elR('indikator').textContent = 'Memuat…';
-      App.modal.open(modalR, { title: terkunci ? 'Simulasi Capaian' : 'Realisasi dan Simulasi', trigger: this });
+      App.modal.open(modalR, { title: terkunci ? 'Simulasi Capaian' : 'Realisasi dan Simulasi', trigger: trigger });
 
       $.ajax({ url: fill(urls.urlShow, idR), method: 'GET', dataType: 'json', data: { ringkas: 1 }, globalError: false })
         .done(function (response) {
@@ -268,6 +268,17 @@
         .fail(function (xhr) {
           elR('indikator').textContent = App.ajax.messageFrom(xhr, 'Data IKU gagal dimuat.');
         });
+    }
+
+    $(root).on('click', '[data-action="realisasi"], [data-action="simulasi"]', function () {
+      bukaRealisasi(this.dataset.id, this);
+    });
+
+    $(modalDetail).on('click', '[data-detail-realisasi]', function () {
+      var id = this.dataset.id;
+      App.modal.close(modalDetail, { force: true }).then(function () {
+        bukaRealisasi(id, detailTrigger);
+      });
     });
 
     // Hitung capaian (simulasi): tidak menyimpan apa pun.
@@ -324,8 +335,8 @@
     });
 
     // ---------- Hapus ----------
-    $(root).on('click', '[data-action="delete"]', function () {
-      var row = list.find(this.dataset.id);
+    function hapusIku(id, setelahHapus) {
+      var row = list.find(id);
       if (!row) {
         return;
       }
@@ -335,6 +346,9 @@
         }
         App.ajax.send(fill(urls.urlItem, row.id), 'DELETE')
           .done(function (response) {
+            if (setelahHapus) {
+              setelahHapus();
+            }
             App.notify.success(response.message);
             list.reload();
           })
@@ -344,6 +358,16 @@
               list.reload();
             }
           });
+      });
+    }
+
+    $(root).on('click', '[data-action="delete"]', function () {
+      hapusIku(this.dataset.id);
+    });
+
+    $(modalDetail).on('click', '[data-detail-delete]', function () {
+      hapusIku(this.dataset.id, function () {
+        App.modal.close(modalDetail, { force: true });
       });
     });
 

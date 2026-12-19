@@ -479,11 +479,14 @@ class IkuDaftarTest extends TestCase
             ->assertOk()
             ->assertSeeInOrder([
                 'No', 'Kode', 'Kelompok Indikator', 'Sasaran Indikator',
-                'Deskripsi Indikator Sasaran Program', 'Satuan', 'Aksi',
+                'Deskripsi Indikator Sasaran Program', 'Satuan',
             ])
             ->assertDontSee('<th>Target</th>', false)
             ->assertDontSee('<th>Realisasi</th>', false)
-            ->assertDontSee('<th>Capaian</th>', false);
+            ->assertDontSee('<th>Capaian</th>', false)
+            ->assertDontSee('<th>Aksi</th>', false)
+            ->assertSee('data-detail-realisasi', false)
+            ->assertSee('data-detail-delete', false);
     }
 
     public function test_data_uses_kelompok_from_sasaran_and_returns_sasaran_and_deskripsi(): void

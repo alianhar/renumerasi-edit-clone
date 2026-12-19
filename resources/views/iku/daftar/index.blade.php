@@ -74,7 +74,6 @@
                     <th>Deskripsi Indikator Sasaran Program</th>
                     <th>Satuan</th>
                     <th class="hidden">Status</th>
-                    <th>Aksi</th>
                 </tr>
             </thead>
         </x-table-shell>
