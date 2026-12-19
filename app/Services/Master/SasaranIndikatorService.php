@@ -104,17 +104,49 @@ class SasaranIndikatorService
     public function hapus(SasaranIndikator $sasaranIndikator): void
     {
         DB::transaction(function () use ($sasaranIndikator): void {
-            $dipakai = $sasaranIndikator->iku()->count();
+            $item = SasaranIndikator::query()->whereKey($sasaranIndikator->getKey())->lockForUpdate()->firstOrFail();
+            $this->hapusItem($item);
+        });
+    }
 
-            if ($dipakai > 0) {
+    /**
+     * Hapus banyak (soft delete) dalam satu transaksi. Bila salah satu masih dipakai, semua dibatalkan.
+     *
+     * @param  array<int, string>  $ids
+     */
+    public function hapusBanyak(array $ids): int
+    {
+        $ids = array_values(array_unique($ids));
+
+        return DB::transaction(function () use ($ids): int {
+            $daftar = SasaranIndikator::query()->whereKey($ids)->lockForUpdate()->get();
+
+            if ($daftar->count() !== count($ids)) {
                 throw ValidationException::withMessages([
-                    'sasaranIndikator' => "Sasaran indikator \"{$sasaranIndikator->nama}\" masih dipakai oleh {$dipakai} IKU, jadi tidak dapat dihapus.",
+                    'ids' => 'Sebagian data yang dipilih tidak ditemukan atau sudah dihapus. Muat ulang daftar lalu coba lagi.',
                 ]);
             }
 
-            $sebelum = $sasaranIndikator->only(self::AUDIT_KOLOM);
-            $sasaranIndikator->delete();
-            $this->audit->catat(AksiAudit::Delete, $sasaranIndikator, sebelum: $sebelum);
+            foreach ($daftar as $item) {
+                $this->hapusItem($item);
+            }
+
+            return $daftar->count();
         });
+    }
+
+    private function hapusItem(SasaranIndikator $item): void
+    {
+        $dipakai = $item->iku()->count();
+
+        if ($dipakai > 0) {
+            throw ValidationException::withMessages([
+                'sasaranIndikator' => "Sasaran indikator \"{$item->nama}\" masih dipakai oleh {$dipakai} IKU, jadi tidak dapat dihapus.",
+            ]);
+        }
+
+        $sebelum = $item->only(self::AUDIT_KOLOM);
+        $item->delete();
+        $this->audit->catat(AksiAudit::Delete, $item, sebelum: $sebelum);
     }
 }

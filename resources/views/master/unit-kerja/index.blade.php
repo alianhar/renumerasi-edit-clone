@@ -5,6 +5,7 @@
         data-unit-kerja-page
         data-url-data="{{ route('master.unit-kerja.data') }}"
         data-url-store="{{ route('master.unit-kerja.store') }}"
+        data-url-hapus-banyak="{{ route('master.unit-kerja.hapus-banyak') }}"
         data-url-item="{{ route('master.unit-kerja.update', ['unitKerja' => '__ID__']) }}">
 
         <x-page-header title="Unit Kerja"

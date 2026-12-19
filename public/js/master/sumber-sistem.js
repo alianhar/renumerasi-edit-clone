@@ -21,6 +21,7 @@
 
     var list = App.table.create('#tabel-sumber-sistem', {
       url: urls.urlData,
+      bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
         { data: 'nama', render: App.table.text },
         { data: 'link', render: App.table.text, defaultContent: '' },

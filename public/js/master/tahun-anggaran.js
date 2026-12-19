@@ -33,6 +33,7 @@
 
     var list = App.table.create('#tabel-tahun-anggaran', {
       url: urls.urlData,
+      bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
         { data: 'tahun', render: App.table.text },
         {

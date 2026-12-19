@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\HapusBanyakRequest;
 use App\Http\Requests\Master\SimpanSasaranIndikatorRequest;
 use App\Models\SasaranIndikator;
 use App\Services\Master\SasaranIndikatorService;
@@ -53,6 +54,15 @@ class SasaranIndikatorController extends Controller
         $item = $this->service->ubah($sasaranIndikator, $request->validated());
 
         return $this->success("Perubahan sasaran indikator \"{$item->nama}\" berhasil disimpan.", ['id' => $item->id]);
+    }
+
+    public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
+    {
+        Gate::authorize('deleteAny', SasaranIndikator::class);
+
+        $jumlah = $this->service->hapusBanyak($request->validated('ids'));
+
+        return $this->success("{$jumlah} sasaran indikator berhasil dihapus.", ['jumlah' => $jumlah]);
     }
 
     public function destroy(SasaranIndikator $sasaranIndikator): JsonResponse

@@ -173,3 +173,73 @@ div.dt-container .dt-empty {
     width: 1.125rem;
     height: 1.125rem;
 }
+
+/* Aksi hapus banyak (checkbox baris + tombol di atas tabel) */
+.ds-bulk-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.ds-bulk-bar[hidden] {
+    display: none !important;
+}
+
+.ds-bulk-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-md);
+    background-color: var(--color-error-container);
+    color: var(--color-on-error-container);
+    font-size: var(--text-label-lg);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ds-bulk-delete:hover {
+    box-shadow: 0 2px 8px rgb(15 23 42 / 0.14);
+}
+
+.ds-bulk-delete:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.ds-bulk-delete svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+table.dataTable th.ds-bulk-cell,
+table.dataTable td.ds-bulk-cell {
+    width: 4rem;
+    min-width: 4rem;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    text-align: center;
+}
+
+.ds-bulk-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+}
+
+.ds-bulk-check {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.ds-bulk-check:disabled {
+    cursor: not-allowed;
+}

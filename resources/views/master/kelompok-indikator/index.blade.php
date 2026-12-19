@@ -5,6 +5,7 @@
         data-page-root
         data-url-data="{{ route('master.kelompok-indikator.data') }}"
         data-url-store="{{ route('master.kelompok-indikator.store') }}"
+        data-url-hapus-banyak="{{ route('master.kelompok-indikator.hapus-banyak') }}"
         data-url-item="{{ route('master.kelompok-indikator.update', ['kelompokIndikator' => '__ID__']) }}">
 
         <x-page-header title="Kelompok Indikator"

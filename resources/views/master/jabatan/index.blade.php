@@ -5,6 +5,7 @@
         data-jabatan-page
         data-url-data="{{ route('master.jabatan.data') }}"
         data-url-store="{{ route('master.jabatan.store') }}"
+        data-url-hapus-banyak="{{ route('master.jabatan.hapus-banyak') }}"
         data-url-item="{{ route('master.jabatan.update', ['jabatan' => '__ID__']) }}">
 
         <x-page-header title="Jabatan"

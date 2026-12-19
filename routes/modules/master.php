@@ -20,6 +20,7 @@ Route::prefix('master')->name('master.')->group(function () {
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{tahunAnggaran}', 'update')->whereUuid('tahunAnggaran')->name('update');
+        Route::delete('/hapus-banyak', 'hapusBanyak')->name('hapus-banyak');
         Route::delete('/{tahunAnggaran}', 'destroy')->whereUuid('tahunAnggaran')->name('destroy');
     });
 
@@ -28,6 +29,7 @@ Route::prefix('master')->name('master.')->group(function () {
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{unitKerja}', 'update')->whereUuid('unitKerja')->name('update');
+        Route::delete('/hapus-banyak', 'hapusBanyak')->name('hapus-banyak');
         Route::delete('/{unitKerja}', 'destroy')->whereUuid('unitKerja')->name('destroy');
     });
 
@@ -36,6 +38,7 @@ Route::prefix('master')->name('master.')->group(function () {
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{jabatan}', 'update')->whereUuid('jabatan')->name('update');
+        Route::delete('/hapus-banyak', 'hapusBanyak')->name('hapus-banyak');
         Route::delete('/{jabatan}', 'destroy')->whereUuid('jabatan')->name('destroy');
     });
 
@@ -44,6 +47,7 @@ Route::prefix('master')->name('master.')->group(function () {
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{satuan}', 'update')->whereUuid('satuan')->name('update');
+        Route::delete('/hapus-banyak', 'hapusBanyak')->name('hapus-banyak');
         Route::delete('/{satuan}', 'destroy')->whereUuid('satuan')->name('destroy');
     });
 
@@ -52,6 +56,7 @@ Route::prefix('master')->name('master.')->group(function () {
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{sumberSistem}', 'update')->whereUuid('sumberSistem')->name('update');
+        Route::delete('/hapus-banyak', 'hapusBanyak')->name('hapus-banyak');
         Route::delete('/{sumberSistem}', 'destroy')->whereUuid('sumberSistem')->name('destroy');
     });
 
@@ -60,6 +65,7 @@ Route::prefix('master')->name('master.')->group(function () {
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{kelompokIndikator}', 'update')->whereUuid('kelompokIndikator')->name('update');
+        Route::delete('/hapus-banyak', 'hapusBanyak')->name('hapus-banyak');
         Route::delete('/{kelompokIndikator}', 'destroy')->whereUuid('kelompokIndikator')->name('destroy');
     });
 
@@ -68,6 +74,7 @@ Route::prefix('master')->name('master.')->group(function () {
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{sasaranIndikator}', 'update')->whereUuid('sasaranIndikator')->name('update');
+        Route::delete('/hapus-banyak', 'hapusBanyak')->name('hapus-banyak');
         Route::delete('/{sasaranIndikator}', 'destroy')->whereUuid('sasaranIndikator')->name('destroy');
     });
 });

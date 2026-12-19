@@ -5,6 +5,7 @@
         data-page-root
         data-url-data="{{ route('master.sasaran-indikator.data') }}"
         data-url-store="{{ route('master.sasaran-indikator.store') }}"
+        data-url-hapus-banyak="{{ route('master.sasaran-indikator.hapus-banyak') }}"
         data-url-item="{{ route('master.sasaran-indikator.update', ['sasaranIndikator' => '__ID__']) }}">
 
         <x-page-header title="Sasaran Indikator"

@@ -21,6 +21,7 @@
 
     var list = App.table.create('#tabel-unit-kerja', {
       url: urls.urlData,
+      bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
         { data: 'kode_unit', render: App.table.text },
         { data: 'nama_unit', render: App.table.text },

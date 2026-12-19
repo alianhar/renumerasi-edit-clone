@@ -80,17 +80,49 @@ class SatuanService
     public function hapus(Satuan $satuan): void
     {
         DB::transaction(function () use ($satuan): void {
-            $dipakai = $satuan->iku()->count();
+            $item = Satuan::query()->whereKey($satuan->getKey())->lockForUpdate()->firstOrFail();
+            $this->hapusItem($item);
+        });
+    }
 
-            if ($dipakai > 0) {
+    /**
+     * Hapus banyak (soft delete) dalam satu transaksi. Bila salah satu masih dipakai, semua dibatalkan.
+     *
+     * @param  array<int, string>  $ids
+     */
+    public function hapusBanyak(array $ids): int
+    {
+        $ids = array_values(array_unique($ids));
+
+        return DB::transaction(function () use ($ids): int {
+            $daftar = Satuan::query()->whereKey($ids)->lockForUpdate()->get();
+
+            if ($daftar->count() !== count($ids)) {
                 throw ValidationException::withMessages([
-                    'satuan' => "Satuan \"{$satuan->nama_satuan}\" masih dipakai oleh {$dipakai} IKU, jadi tidak dapat dihapus.",
+                    'ids' => 'Sebagian data yang dipilih tidak ditemukan atau sudah dihapus. Muat ulang daftar lalu coba lagi.',
                 ]);
             }
 
-            $sebelum = $satuan->only(self::AUDIT_KOLOM);
-            $satuan->delete();
-            $this->audit->catat(AksiAudit::Delete, $satuan, sebelum: $sebelum);
+            foreach ($daftar as $item) {
+                $this->hapusItem($item);
+            }
+
+            return $daftar->count();
         });
+    }
+
+    private function hapusItem(Satuan $satuan): void
+    {
+        $dipakai = $satuan->iku()->count();
+
+        if ($dipakai > 0) {
+            throw ValidationException::withMessages([
+                'satuan' => "Satuan \"{$satuan->nama_satuan}\" masih dipakai oleh {$dipakai} IKU, jadi tidak dapat dihapus.",
+            ]);
+        }
+
+        $sebelum = $satuan->only(self::AUDIT_KOLOM);
+        $satuan->delete();
+        $this->audit->catat(AksiAudit::Delete, $satuan, sebelum: $sebelum);
     }
 }

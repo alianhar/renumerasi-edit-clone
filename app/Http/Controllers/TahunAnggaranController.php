@@ -6,6 +6,7 @@ use App\Models\TahunAnggaran;
 use App\Services\TahunAnggaranAktif;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TahunAnggaranController extends Controller
 {
@@ -17,7 +18,7 @@ class TahunAnggaranController extends Controller
     public function pilih(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'tahun_anggaran_id' => ['required', 'uuid', 'exists:tahun_anggaran,id'],
+            'tahun_anggaran_id' => ['required', 'uuid', Rule::exists('tahun_anggaran', 'id')->whereNull('deleted_at')],
         ]);
 
         $tahun = TahunAnggaran::query()->findOrFail($data['tahun_anggaran_id']);

@@ -189,7 +189,7 @@ class TahunAnggaranTest extends TestCase
         $this->actingAs($this->admin())->deleteJson(route('master.tahun-anggaran.destroy', $tahun))
             ->assertOk()->assertJsonPath('success', true);
 
-        $this->assertDatabaseMissing('tahun_anggaran', ['id' => $tahun->id]);
+        $this->assertSoftDeleted($tahun);
         $this->assertDatabaseHas('audit_log', ['entitas_id' => $tahun->id, 'aksi' => 'DELETE']);
     }
 

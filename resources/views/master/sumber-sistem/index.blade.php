@@ -5,6 +5,7 @@
         data-sumber-sistem-page
         data-url-data="{{ route('master.sumber-sistem.data') }}"
         data-url-store="{{ route('master.sumber-sistem.store') }}"
+        data-url-hapus-banyak="{{ route('master.sumber-sistem.hapus-banyak') }}"
         data-url-item="{{ route('master.sumber-sistem.update', ['sumberSistem' => '__ID__']) }}">
 
         <x-page-header title="Sumber Sistem"

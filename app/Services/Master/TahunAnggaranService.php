@@ -111,27 +111,61 @@ class TahunAnggaranService
     {
         DB::transaction(function () use ($tahunAnggaran): void {
             $tahun = TahunAnggaran::query()->whereKey($tahunAnggaran->getKey())->lockForUpdate()->firstOrFail();
-
-            $dipakai = $tahun->iku()->count();
-
-            if ($dipakai > 0) {
-                throw ValidationException::withMessages([
-                    'tahun_anggaran' => "Tahun anggaran {$tahun->tahun} masih dipakai oleh {$dipakai} IKU, jadi tidak dapat dihapus.",
-                ]);
-            }
-
-            if ($tahun->aktif) {
-                throw ValidationException::withMessages([
-                    'tahun_anggaran' => "Tahun anggaran {$tahun->tahun} sedang aktif, jadi tidak dapat dihapus. Jadikan tahun lain aktif terlebih dahulu.",
-                ]);
-            }
-
-            $sebelum = $tahun->only(self::AUDIT_KOLOM);
-            $tahun->delete();
-            $this->audit->catat(AksiAudit::Delete, $tahun, sebelum: $sebelum);
+            $this->hapusItem($tahun);
         });
 
         TahunAnggaranAktif::lupakanCache();
+    }
+
+    /**
+     * Hapus banyak (soft delete) dalam satu transaksi. Bila salah satu masih dipakai atau aktif, semua dibatalkan.
+     *
+     * @param  array<int, string>  $ids
+     */
+    public function hapusBanyak(array $ids): int
+    {
+        $ids = array_values(array_unique($ids));
+
+        $jumlah = DB::transaction(function () use ($ids): int {
+            $daftar = TahunAnggaran::query()->whereKey($ids)->lockForUpdate()->get();
+
+            if ($daftar->count() !== count($ids)) {
+                throw ValidationException::withMessages([
+                    'ids' => 'Sebagian data yang dipilih tidak ditemukan atau sudah dihapus. Muat ulang daftar lalu coba lagi.',
+                ]);
+            }
+
+            foreach ($daftar as $tahun) {
+                $this->hapusItem($tahun);
+            }
+
+            return $daftar->count();
+        });
+
+        TahunAnggaranAktif::lupakanCache();
+
+        return $jumlah;
+    }
+
+    private function hapusItem(TahunAnggaran $tahun): void
+    {
+        $dipakai = $tahun->iku()->count();
+
+        if ($dipakai > 0) {
+            throw ValidationException::withMessages([
+                'tahun_anggaran' => "Tahun anggaran {$tahun->tahun} masih dipakai oleh {$dipakai} IKU, jadi tidak dapat dihapus.",
+            ]);
+        }
+
+        if ($tahun->aktif) {
+            throw ValidationException::withMessages([
+                'tahun_anggaran' => "Tahun anggaran {$tahun->tahun} sedang aktif, jadi tidak dapat dihapus. Jadikan tahun lain aktif terlebih dahulu.",
+            ]);
+        }
+
+        $sebelum = $tahun->only(self::AUDIT_KOLOM);
+        $tahun->delete();
+        $this->audit->catat(AksiAudit::Delete, $tahun, sebelum: $sebelum);
     }
 
     /**

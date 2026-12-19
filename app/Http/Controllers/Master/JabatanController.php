@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\HapusBanyakRequest;
 use App\Http\Requests\Master\SimpanJabatanRequest;
 use App\Models\Jabatan;
 use App\Services\Master\JabatanService;
@@ -49,6 +50,15 @@ class JabatanController extends Controller
         $jabatan = $this->service->ubah($jabatan, $request->validated());
 
         return $this->success("Perubahan jabatan \"{$jabatan->nama_jabatan}\" berhasil disimpan.", ['id' => $jabatan->id]);
+    }
+
+    public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
+    {
+        Gate::authorize('deleteAny', Jabatan::class);
+
+        $jumlah = $this->service->hapusBanyak($request->validated('ids'));
+
+        return $this->success("{$jumlah} jabatan berhasil dihapus.", ['jumlah' => $jumlah]);
     }
 
     public function destroy(Jabatan $jabatan): JsonResponse

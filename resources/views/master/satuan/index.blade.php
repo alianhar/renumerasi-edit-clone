@@ -6,6 +6,7 @@
         data-satuan-page
         data-url-data="{{ route('master.satuan.data') }}"
         data-url-store="{{ route('master.satuan.store') }}"
+        data-url-hapus-banyak="{{ route('master.satuan.hapus-banyak') }}"
         data-url-item="{{ route('master.satuan.update', ['satuan' => '__ID__']) }}">
 
         <x-page-header title="Satuan"

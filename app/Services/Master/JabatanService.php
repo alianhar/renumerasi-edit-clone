@@ -79,19 +79,49 @@ class JabatanService
     public function hapus(Jabatan $jabatan): void
     {
         DB::transaction(function () use ($jabatan): void {
-            $jabatan = Jabatan::query()->whereKey($jabatan->getKey())->lockForUpdate()->firstOrFail();
+            $item = Jabatan::query()->whereKey($jabatan->getKey())->lockForUpdate()->firstOrFail();
+            $this->hapusItem($item);
+        });
+    }
 
-            $dipakai = $jabatan->iku()->count();
+    /**
+     * Hapus banyak (soft delete) dalam satu transaksi. Bila salah satu masih dipakai, semua dibatalkan.
+     *
+     * @param  array<int, string>  $ids
+     */
+    public function hapusBanyak(array $ids): int
+    {
+        $ids = array_values(array_unique($ids));
 
-            if ($dipakai > 0) {
+        return DB::transaction(function () use ($ids): int {
+            $daftar = Jabatan::query()->whereKey($ids)->lockForUpdate()->get();
+
+            if ($daftar->count() !== count($ids)) {
                 throw ValidationException::withMessages([
-                    'jabatan' => "Jabatan \"{$jabatan->nama_jabatan}\" masih dipakai oleh {$dipakai} data IKU, jadi tidak dapat dihapus.",
+                    'ids' => 'Sebagian data yang dipilih tidak ditemukan atau sudah dihapus. Muat ulang daftar lalu coba lagi.',
                 ]);
             }
 
-            $sebelum = $jabatan->only(self::AUDIT_KOLOM);
-            $jabatan->delete();
-            $this->audit->catat(AksiAudit::Delete, $jabatan, sebelum: $sebelum);
+            foreach ($daftar as $item) {
+                $this->hapusItem($item);
+            }
+
+            return $daftar->count();
         });
+    }
+
+    private function hapusItem(Jabatan $jabatan): void
+    {
+        $dipakai = $jabatan->iku()->count();
+
+        if ($dipakai > 0) {
+            throw ValidationException::withMessages([
+                'jabatan' => "Jabatan \"{$jabatan->nama_jabatan}\" masih dipakai oleh {$dipakai} data IKU, jadi tidak dapat dihapus.",
+            ]);
+        }
+
+        $sebelum = $jabatan->only(self::AUDIT_KOLOM);
+        $jabatan->delete();
+        $this->audit->catat(AksiAudit::Delete, $jabatan, sebelum: $sebelum);
     }
 }

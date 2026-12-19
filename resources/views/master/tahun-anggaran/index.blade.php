@@ -5,6 +5,7 @@
         data-tahun-anggaran-page
         data-url-data="{{ route('master.tahun-anggaran.data') }}"
         data-url-store="{{ route('master.tahun-anggaran.store') }}"
+        data-url-hapus-banyak="{{ route('master.tahun-anggaran.hapus-banyak') }}"
         data-url-item="{{ route('master.tahun-anggaran.update', ['tahunAnggaran' => '__ID__']) }}">
 
         <x-page-header title="Tahun Anggaran"

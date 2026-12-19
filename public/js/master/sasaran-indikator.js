@@ -21,6 +21,7 @@
 
     var list = App.table.create('#tabel-sasaran-indikator', {
       url: urls.urlData,
+      bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
         { data: 'kelompok_nama', responsivePriority: 2, render: App.table.text },
         { data: 'nama', responsivePriority: 1, render: App.table.text },

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\HapusBanyakRequest;
 use App\Http\Requests\Master\SimpanSatuanRequest;
 use App\Models\Satuan;
 use App\Services\Master\SatuanService;
@@ -54,6 +55,15 @@ class SatuanController extends Controller
         $satuan = $this->service->ubah($satuan, $request->validated());
 
         return $this->success("Perubahan satuan \"{$satuan->nama_satuan}\" berhasil disimpan.", ['id' => $satuan->id]);
+    }
+
+    public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
+    {
+        Gate::authorize('deleteAny', Satuan::class);
+
+        $jumlah = $this->service->hapusBanyak($request->validated('ids'));
+
+        return $this->success("{$jumlah} satuan berhasil dihapus.", ['jumlah' => $jumlah]);
     }
 
     public function destroy(Satuan $satuan): JsonResponse

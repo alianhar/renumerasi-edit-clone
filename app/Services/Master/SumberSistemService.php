@@ -79,19 +79,49 @@ class SumberSistemService
     public function hapus(SumberSistem $sumberSistem): void
     {
         DB::transaction(function () use ($sumberSistem): void {
-            $sumber = SumberSistem::query()->whereKey($sumberSistem->getKey())->lockForUpdate()->firstOrFail();
+            $item = SumberSistem::query()->whereKey($sumberSistem->getKey())->lockForUpdate()->firstOrFail();
+            $this->hapusItem($item);
+        });
+    }
 
-            $dipakai = $sumber->iku()->count() + $sumber->ikiSistemBukti()->count();
+    /**
+     * Hapus banyak (soft delete) dalam satu transaksi. Bila salah satu masih dipakai, semua dibatalkan.
+     *
+     * @param  array<int, string>  $ids
+     */
+    public function hapusBanyak(array $ids): int
+    {
+        $ids = array_values(array_unique($ids));
 
-            if ($dipakai > 0) {
+        return DB::transaction(function () use ($ids): int {
+            $daftar = SumberSistem::query()->whereKey($ids)->lockForUpdate()->get();
+
+            if ($daftar->count() !== count($ids)) {
                 throw ValidationException::withMessages([
-                    'sumber_sistem' => "Sumber sistem \"{$sumber->nama}\" masih dipakai oleh {$dipakai} data IKU atau IKI, jadi tidak dapat dihapus.",
+                    'ids' => 'Sebagian data yang dipilih tidak ditemukan atau sudah dihapus. Muat ulang daftar lalu coba lagi.',
                 ]);
             }
 
-            $sebelum = $sumber->only(self::AUDIT_KOLOM);
-            $sumber->delete();
-            $this->audit->catat(AksiAudit::Delete, $sumber, sebelum: $sebelum);
+            foreach ($daftar as $item) {
+                $this->hapusItem($item);
+            }
+
+            return $daftar->count();
         });
+    }
+
+    private function hapusItem(SumberSistem $sumber): void
+    {
+        $dipakai = $sumber->iku()->count() + $sumber->ikiSistemBukti()->count();
+
+        if ($dipakai > 0) {
+            throw ValidationException::withMessages([
+                'sumber_sistem' => "Sumber sistem \"{$sumber->nama}\" masih dipakai oleh {$dipakai} data IKU atau IKI, jadi tidak dapat dihapus.",
+            ]);
+        }
+
+        $sebelum = $sumber->only(self::AUDIT_KOLOM);
+        $sumber->delete();
+        $this->audit->catat(AksiAudit::Delete, $sumber, sebelum: $sebelum);
     }
 }

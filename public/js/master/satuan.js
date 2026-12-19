@@ -22,6 +22,7 @@
 
     var list = App.table.create('#tabel-satuan', {
       url: urls.urlData,
+      bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
         { data: 'nama_satuan', render: App.table.text },
         { data: 'keterangan', render: App.table.text, defaultContent: '' },

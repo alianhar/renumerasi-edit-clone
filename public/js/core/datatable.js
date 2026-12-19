@@ -75,6 +75,7 @@
    *  - params: objek/fungsi parameter query (filter tahun/unit, dsb.)
    *  - order: urutan awal, default [[0, 'asc']]
    *  - responsive: opsi Responsive (default true; mis. { details: false } agar tidak ada ikon segitiga/baris anak)
+   *  - bulkDelete: { url, label? } -> tambah kolom centang, tombol hapus banyak di atas tabel (tersembunyi bila kosong)
    * Return: { table, reload(), find(id) }.
    */
   function create(selector, options) {
@@ -87,11 +88,42 @@
     var rowsById = new Map();
     var hasLoaded = false;
     var recalcRafId = null;
+    var bulkDelete = options.bulkDelete || null;
+    var selected = new Set();
+    var bulkBar = null;
+    var bulkAll = null;
+    var bulkCount = null;
+
+    var columns = options.columns.slice();
+    if (bulkDelete) {
+      columns.unshift({
+        data: null,
+        orderable: false,
+        searchable: false,
+        responsivePriority: 1,
+        className: 'ds-bulk-cell',
+        render: function (data, type, row) {
+          if (type !== 'display') {
+            return '';
+          }
+          var id = row && row.id !== undefined ? String(row.id) : '';
+          return '<label class="ds-bulk-label"><input type="checkbox" class="ds-bulk-check" data-bulk-check data-id="' +
+            esc(id) + '" aria-label="Pilih baris ini"' + (selected.has(id) ? ' checked' : '') + '></label>';
+        }
+      });
+    }
+
+    var order = options.order || [[0, 'asc']];
+    if (bulkDelete) {
+      order = options.order
+        ? options.order.map(function (item) { return [item[0] + 1, item[1]]; })
+        : [[1, 'asc']];
+    }
 
     var table = new window.DataTable(el, {
       data: [],
-      columns: options.columns,
-      order: options.order || [[0, 'asc']],
+      columns: columns,
+      order: order,
       responsive: options.responsive !== undefined ? options.responsive : true,
       autoWidth: false,
       deferRender: true,
@@ -100,6 +132,141 @@
       lengthMenu: [10, 25, 50, 100],
       language: language
     });
+
+    function barisTersaring() {
+      return table.rows({ search: 'applied' }).data().toArray();
+    }
+
+    function refreshBulk() {
+      if (!bulkDelete) {
+        return;
+      }
+      var jumlah = selected.size;
+      if (bulkBar) {
+        bulkBar.hidden = jumlah === 0;
+      }
+      if (bulkCount) {
+        bulkCount.textContent = jumlah;
+      }
+      if (bulkAll) {
+        var baris = barisTersaring();
+        var terpilih = 0;
+        baris.forEach(function (row) {
+          if (selected.has(String(row.id))) {
+            terpilih++;
+          }
+        });
+        bulkAll.checked = baris.length > 0 && terpilih === baris.length;
+        bulkAll.indeterminate = terpilih > 0 && terpilih < baris.length;
+        bulkAll.disabled = baris.length === 0;
+      }
+    }
+
+    function hentikanKlikResponsifBulk() {
+      if (!tableWrap) {
+        return;
+      }
+      Array.prototype.forEach.call(tableWrap.querySelectorAll('tbody .ds-bulk-label'), function (label) {
+        if (label.getAttribute('data-bulk-stop') === '1') {
+          return;
+        }
+        label.setAttribute('data-bulk-stop', '1');
+        ['click', 'mousedown', 'mouseup'].forEach(function (type) {
+          label.addEventListener(type, function (event) {
+            event.stopPropagation();
+          });
+        });
+      });
+    }
+
+    function siapkanBulk() {
+      if (!bulkDelete) {
+        return;
+      }
+
+      bulkBar = document.createElement('div');
+      bulkBar.className = 'ds-bulk-bar';
+      bulkBar.setAttribute('data-bulk-bar', '');
+      bulkBar.hidden = true;
+      bulkBar.innerHTML = '<button type="button" class="ds-bulk-delete" data-bulk-delete>' +
+        svg('<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>') +
+        '<span>Hapus <span data-bulk-count>0</span> data terpilih</span></button>';
+
+      if (tableWrap && tableWrap.parentNode) {
+        tableWrap.parentNode.insertBefore(bulkBar, tableWrap);
+      } else {
+        shell.insertBefore(bulkBar, shell.firstChild);
+      }
+      bulkCount = bulkBar.querySelector('[data-bulk-count]');
+
+      var headerCell = table.column(0).header();
+      if (headerCell) {
+        headerCell.innerHTML = '<label class="ds-bulk-label"><input type="checkbox" class="ds-bulk-check" data-bulk-all aria-label="Pilih semua data yang tampil"></label>';
+        bulkAll = headerCell.querySelector('[data-bulk-all]');
+      }
+
+      var scope = $(tableWrap || shell);
+      scope.on('change', '[data-bulk-check]', function () {
+        var id = String(this.getAttribute('data-id'));
+        if (this.checked) {
+          selected.add(id);
+        } else {
+          selected.delete(id);
+        }
+        refreshBulk();
+      });
+
+      scope.on('change', '[data-bulk-all]', function () {
+        var centang = this.checked;
+        barisTersaring().forEach(function (row) {
+          var id = String(row.id);
+          if (centang) {
+            selected.add(id);
+          } else {
+            selected.delete(id);
+          }
+        });
+        table.draw(false);
+        refreshBulk();
+      });
+
+      table.on('draw', function () {
+        hentikanKlikResponsifBulk();
+        refreshBulk();
+      });
+
+      $(bulkBar).on('click', '[data-bulk-delete]', function () {
+        if (selected.size === 0) {
+          return;
+        }
+        var tombol = this;
+        var ids = Array.from(selected);
+        App.notify.confirmDelete(ids.length + ' data terpilih').then(function (ok) {
+          if (!ok) {
+            return;
+          }
+          tombol.disabled = true;
+          App.ajax.send(bulkDelete.url, 'DELETE', { ids: ids })
+            .done(function (response) {
+              selected.clear();
+              refreshBulk();
+              App.notify.success(response.message);
+              load(true);
+            })
+            .fail(function (xhr) {
+              if (xhr.status === 422 || xhr.status === 404) {
+                App.notify.error('Tidak dapat dihapus', App.ajax.messageFrom(xhr));
+                load(true);
+              }
+            })
+            .always(function () {
+              tombol.disabled = false;
+            });
+        });
+      });
+
+      refreshBulk();
+    }
 
     function recalcNow() {
       if (!table.responsive || !table.responsive.recalc) {
@@ -147,6 +314,9 @@
           var maxPage = pageLen > 0 ? Math.max(0, Math.ceil(rows.length / pageLen) - 1) : 0;
           var targetPage = keepPage ? Math.min(page, maxPage) : 0;
 
+          if (bulkDelete) {
+            selected.clear();
+          }
           table.clear().rows.add(rows);
           if (keepPage) {
             table.draw(false);
@@ -178,6 +348,8 @@
           if (response.meta && response.meta.terpotong) {
             App.notify.success('Data sangat banyak; hanya sebagian ditampilkan. Persempit filter.');
           }
+          hentikanKlikResponsifBulk();
+          refreshBulk();
         })
         .fail(function (xhr) {
           if (loadingBox) {
@@ -202,6 +374,7 @@
       });
     }
 
+    siapkanBulk();
     load(false);
 
     return {

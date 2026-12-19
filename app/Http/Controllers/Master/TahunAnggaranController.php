@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\HapusBanyakRequest;
 use App\Http\Requests\Master\SimpanTahunAnggaranRequest;
 use App\Models\TahunAnggaran;
 use App\Services\Master\TahunAnggaranService;
@@ -50,6 +51,15 @@ class TahunAnggaranController extends Controller
         $tahun = $this->service->ubah($tahunAnggaran, $request->validated());
 
         return $this->success("Perubahan tahun anggaran {$tahun->tahun} berhasil disimpan.", ['id' => $tahun->id]);
+    }
+
+    public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
+    {
+        Gate::authorize('deleteAny', TahunAnggaran::class);
+
+        $jumlah = $this->service->hapusBanyak($request->validated('ids'));
+
+        return $this->success("{$jumlah} tahun anggaran berhasil dihapus.", ['jumlah' => $jumlah]);
     }
 
     public function destroy(TahunAnggaran $tahunAnggaran): JsonResponse

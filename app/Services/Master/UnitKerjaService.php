@@ -79,19 +79,49 @@ class UnitKerjaService
     public function hapus(UnitKerja $unitKerja): void
     {
         DB::transaction(function () use ($unitKerja): void {
-            $unit = UnitKerja::query()->whereKey($unitKerja->getKey())->lockForUpdate()->firstOrFail();
+            $item = UnitKerja::query()->whereKey($unitKerja->getKey())->lockForUpdate()->firstOrFail();
+            $this->hapusItem($item);
+        });
+    }
 
-            $dipakai = $unit->ikuUnitKerja()->count() + $unit->ikuDiverifikasi()->count();
+    /**
+     * Hapus banyak (soft delete) dalam satu transaksi. Bila salah satu masih dipakai, semua dibatalkan.
+     *
+     * @param  array<int, string>  $ids
+     */
+    public function hapusBanyak(array $ids): int
+    {
+        $ids = array_values(array_unique($ids));
 
-            if ($dipakai > 0) {
+        return DB::transaction(function () use ($ids): int {
+            $daftar = UnitKerja::query()->whereKey($ids)->lockForUpdate()->get();
+
+            if ($daftar->count() !== count($ids)) {
                 throw ValidationException::withMessages([
-                    'unit_kerja' => "Unit kerja \"{$unit->nama_unit}\" masih dipakai oleh {$dipakai} data IKU, jadi tidak dapat dihapus.",
+                    'ids' => 'Sebagian data yang dipilih tidak ditemukan atau sudah dihapus. Muat ulang daftar lalu coba lagi.',
                 ]);
             }
 
-            $sebelum = $unit->only(self::AUDIT_KOLOM);
-            $unit->delete();
-            $this->audit->catat(AksiAudit::Delete, $unit, sebelum: $sebelum);
+            foreach ($daftar as $item) {
+                $this->hapusItem($item);
+            }
+
+            return $daftar->count();
         });
+    }
+
+    private function hapusItem(UnitKerja $unit): void
+    {
+        $dipakai = $unit->ikuUnitKerja()->count() + $unit->ikuDiverifikasi()->count();
+
+        if ($dipakai > 0) {
+            throw ValidationException::withMessages([
+                'unit_kerja' => "Unit kerja \"{$unit->nama_unit}\" masih dipakai oleh {$dipakai} data IKU, jadi tidak dapat dihapus.",
+            ]);
+        }
+
+        $sebelum = $unit->only(self::AUDIT_KOLOM);
+        $unit->delete();
+        $this->audit->catat(AksiAudit::Delete, $unit, sebelum: $sebelum);
     }
 }

@@ -9,13 +9,14 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Table('tahun_anggaran')]
 #[Fillable(['tahun', 'aktif', 'terkunci'])]
 class TahunAnggaran extends Model
 {
     /** @use HasFactory<TahunAnggaranFactory> */
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, SoftDeletes;
 
     protected function casts(): array
     {

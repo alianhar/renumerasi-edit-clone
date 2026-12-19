@@ -27,7 +27,7 @@ class SalinIkuRequest extends FormRequest
         return [
             'sumber_tahun_anggaran_id' => [
                 'required', 'uuid',
-                Rule::exists('tahun_anggaran', 'id'),
+                Rule::exists('tahun_anggaran', 'id')->whereNull('deleted_at'),
                 Rule::notIn([$tujuanId]),
             ],
         ];

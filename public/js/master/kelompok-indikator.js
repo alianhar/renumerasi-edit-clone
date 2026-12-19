@@ -21,6 +21,7 @@
 
     var list = App.table.create('#tabel-kelompok-indikator', {
       url: urls.urlData,
+      bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
         { data: 'nama', render: App.table.text },
         {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\HapusBanyakRequest;
 use App\Http\Requests\Master\SimpanSumberSistemRequest;
 use App\Models\SumberSistem;
 use App\Services\Master\SumberSistemService;
@@ -49,6 +50,15 @@ class SumberSistemController extends Controller
         $sumber = $this->service->ubah($sumberSistem, $request->validated());
 
         return $this->success("Perubahan sumber sistem \"{$sumber->nama}\" berhasil disimpan.", ['id' => $sumber->id]);
+    }
+
+    public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
+    {
+        Gate::authorize('deleteAny', SumberSistem::class);
+
+        $jumlah = $this->service->hapusBanyak($request->validated('ids'));
+
+        return $this->success("{$jumlah} sumber sistem berhasil dihapus.", ['jumlah' => $jumlah]);
     }
 
     public function destroy(SumberSistem $sumberSistem): JsonResponse

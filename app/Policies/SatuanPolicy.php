@@ -30,4 +30,9 @@ class SatuanPolicy
     {
         return $user->isSuperAdmin();
     }
+
+    public function deleteAny(User $user): bool
+    {
+        return $user->isSuperAdmin();
+    }
 }

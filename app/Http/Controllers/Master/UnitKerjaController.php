@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Master;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\HapusBanyakRequest;
 use App\Http\Requests\Master\SimpanUnitKerjaRequest;
 use App\Models\UnitKerja;
 use App\Services\Master\UnitKerjaService;
@@ -49,6 +50,15 @@ class UnitKerjaController extends Controller
         $unit = $this->service->ubah($unitKerja, $request->validated());
 
         return $this->success("Perubahan unit kerja \"{$unit->nama_unit}\" berhasil disimpan.", ['id' => $unit->id]);
+    }
+
+    public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
+    {
+        Gate::authorize('deleteAny', UnitKerja::class);
+
+        $jumlah = $this->service->hapusBanyak($request->validated('ids'));
+
+        return $this->success("{$jumlah} unit kerja berhasil dihapus.", ['jumlah' => $jumlah]);
     }
 
     public function destroy(UnitKerja $unitKerja): JsonResponse

@@ -73,25 +73,57 @@ class KelompokIndikatorService
     public function hapus(KelompokIndikator $kelompokIndikator): void
     {
         DB::transaction(function () use ($kelompokIndikator): void {
-            $dipakaiIku = $kelompokIndikator->iku()->count();
-
-            if ($dipakaiIku > 0) {
-                throw ValidationException::withMessages([
-                    'kelompokIndikator' => "Kelompok indikator \"{$kelompokIndikator->nama}\" masih dipakai oleh {$dipakaiIku} IKU, jadi tidak dapat dihapus.",
-                ]);
-            }
-
-            $dipakaiSasaran = $kelompokIndikator->sasaranIndikator()->count();
-
-            if ($dipakaiSasaran > 0) {
-                throw ValidationException::withMessages([
-                    'kelompokIndikator' => "Kelompok indikator \"{$kelompokIndikator->nama}\" masih dipakai oleh {$dipakaiSasaran} sasaran indikator, jadi tidak dapat dihapus.",
-                ]);
-            }
-
-            $sebelum = $kelompokIndikator->only(self::AUDIT_KOLOM);
-            $kelompokIndikator->delete();
-            $this->audit->catat(AksiAudit::Delete, $kelompokIndikator, sebelum: $sebelum);
+            $item = KelompokIndikator::query()->whereKey($kelompokIndikator->getKey())->lockForUpdate()->firstOrFail();
+            $this->hapusItem($item);
         });
+    }
+
+    /**
+     * Hapus banyak (soft delete) dalam satu transaksi. Bila salah satu masih dipakai, semua dibatalkan.
+     *
+     * @param  array<int, string>  $ids
+     */
+    public function hapusBanyak(array $ids): int
+    {
+        $ids = array_values(array_unique($ids));
+
+        return DB::transaction(function () use ($ids): int {
+            $daftar = KelompokIndikator::query()->whereKey($ids)->lockForUpdate()->get();
+
+            if ($daftar->count() !== count($ids)) {
+                throw ValidationException::withMessages([
+                    'ids' => 'Sebagian data yang dipilih tidak ditemukan atau sudah dihapus. Muat ulang daftar lalu coba lagi.',
+                ]);
+            }
+
+            foreach ($daftar as $item) {
+                $this->hapusItem($item);
+            }
+
+            return $daftar->count();
+        });
+    }
+
+    private function hapusItem(KelompokIndikator $item): void
+    {
+        $dipakaiIku = $item->iku()->count();
+
+        if ($dipakaiIku > 0) {
+            throw ValidationException::withMessages([
+                'kelompokIndikator' => "Kelompok indikator \"{$item->nama}\" masih dipakai oleh {$dipakaiIku} IKU, jadi tidak dapat dihapus.",
+            ]);
+        }
+
+        $dipakaiSasaran = $item->sasaranIndikator()->count();
+
+        if ($dipakaiSasaran > 0) {
+            throw ValidationException::withMessages([
+                'kelompokIndikator' => "Kelompok indikator \"{$item->nama}\" masih dipakai oleh {$dipakaiSasaran} sasaran indikator, jadi tidak dapat dihapus.",
+            ]);
+        }
+
+        $sebelum = $item->only(self::AUDIT_KOLOM);
+        $item->delete();
+        $this->audit->catat(AksiAudit::Delete, $item, sebelum: $sebelum);
     }
 }
