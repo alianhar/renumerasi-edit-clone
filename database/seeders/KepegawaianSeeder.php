@@ -27,16 +27,12 @@ class KepegawaianSeeder extends Seeder
         }
 
         DB::transaction(function (): void {
-            // 1. Pangkat & Golongan (PNS I/a - IV/e)
-            $pangkatList = [
-                ['I/a', 'Juru Muda'], ['I/b', 'Juru Muda Tk. I'], ['I/c', 'Juru'], ['I/d', 'Juru Tk. I'],
-                ['II/a', 'Pengatur Muda'], ['II/b', 'Pengatur Muda Tk. I'], ['II/c', 'Pengatur'], ['II/d', 'Pengatur Tk. I'],
-                ['III/a', 'Penata Muda'], ['III/b', 'Penata Muda Tk. I'], ['III/c', 'Penata'], ['III/d', 'Penata Tk. I'],
-                ['IV/a', 'Pembina'], ['IV/b', 'Pembina Tk. I'], ['IV/c', 'Pembina Utama Muda'], ['IV/d', 'Pembina Utama Madya'], ['IV/e', 'Pembina Utama'],
-            ];
-            $pangkatMap = [];
-            foreach ($pangkatList as [$kode, $nama]) {
-                $pangkatMap[$kode] = PangkatGolongan::query()->updateOrCreate(['kode' => $kode], ['nama_pangkat' => $nama]);
+            // 1. Pangkat & Golongan mengikuti master referensi dari Simpra (MasterSeeder).
+            $pangkatMap = PangkatGolongan::query()->get()->keyBy('kode');
+            foreach (['IV/c', 'III/d', 'III/b', 'III/a', 'III/c'] as $kode) {
+                if (! $pangkatMap->has($kode)) {
+                    throw new RuntimeException("Seeder: pangkat golongan '{$kode}' tidak ditemukan. Jalankan MasterSeeder terlebih dahulu.");
+                }
             }
 
             // 2. Jenis Kepegawaian

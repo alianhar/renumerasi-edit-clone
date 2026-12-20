@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Jabatan;
 use App\Models\KelompokIndikator;
+use App\Models\PangkatGolongan;
 use App\Models\SasaranIndikator;
 use App\Models\Satuan;
 use App\Models\SifatKomponen;
@@ -25,6 +26,7 @@ class MasterSeeder extends Seeder
     private const SOURCES = [
         'unit_kerja.json' => [UnitKerja::class, 'kode_unit'],
         'jabatan.json' => [Jabatan::class, 'kode_jabatan'],
+        'pangkat_golongan.json' => [PangkatGolongan::class, 'kode'],
         'satuan.json' => [Satuan::class, 'nama_satuan'],
         'sumber_sistem.json' => [SumberSistem::class, 'nama'],
         'kelompok_indikator.json' => [KelompokIndikator::class, 'nama'],

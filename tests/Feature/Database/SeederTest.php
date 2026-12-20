@@ -6,7 +6,6 @@ use App\Enums\AktorIki;
 use App\Enums\LevelPic;
 use App\Enums\Polaritas;
 use App\Models\AppSetting;
-use App\Models\GolonganPangkat;
 use App\Models\GradeRemunerasi;
 use App\Models\Iki;
 use App\Models\IkiIku;
@@ -15,6 +14,7 @@ use App\Models\IkuJabatan;
 use App\Models\IkuUnitKerja;
 use App\Models\Jabatan;
 use App\Models\KelompokIndikator;
+use App\Models\PangkatGolongan;
 use App\Models\SasaranIndikator;
 use App\Models\SifatKomponen;
 use App\Models\SubIki;
@@ -44,6 +44,7 @@ class SeederTest extends TestCase
     {
         $this->assertSame(4, TahunAnggaran::count());
         $this->assertSame(18, UnitKerja::count());
+        $this->assertSame(13, PangkatGolongan::count());
         $this->assertSame(3, KelompokIndikator::count());
         $this->assertSame(21, SasaranIndikator::count());
         $this->assertSame(6, SifatKomponen::count());
@@ -159,6 +160,14 @@ class SeederTest extends TestCase
         $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
     }
 
+    public function test_pangkat_golongan_reference_uses_simpra_pangkat_data(): void
+    {
+        $this->assertSame('Penata Muda', PangkatGolongan::where('kode', 'III/a')->value('nama_pangkat'));
+        $this->assertSame('Pembina Utama Muda', PangkatGolongan::where('kode', 'IV/c')->value('nama_pangkat'));
+        $this->assertSame(13, PangkatGolongan::count());
+        $this->assertSame(0, PangkatGolongan::where('kode', 'I/a')->count());
+    }
+
     public function test_rubrik_structure_endpoint_returns_seeded_iki_for_each_actor(): void
     {
         $tahun = TahunAnggaran::where('tahun', 2026)->firstOrFail();
@@ -223,7 +232,7 @@ class SeederTest extends TestCase
 
     public function test_primary_keys_are_uuid_v7(): void
     {
-        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first(), GradeRemunerasi::first(), AppSetting::first(), GolonganPangkat::factory()->create()] as $model) {
+        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first(), GradeRemunerasi::first(), AppSetting::first(), PangkatGolongan::first()] as $model) {
             $this->assertTrue(Str::isUuid($model->getKey(), 7), $model::class.' id bukan UUIDv7');
         }
     }
@@ -239,7 +248,7 @@ class SeederTest extends TestCase
     private function tableCounts(): array
     {
         $tables = [
-            'users', 'tahun_anggaran', 'unit_kerja', 'jabatan', 'satuan', 'sumber_sistem', 'kelompok_indikator',
+            'users', 'tahun_anggaran', 'unit_kerja', 'jabatan', 'pangkat_golongan', 'satuan', 'sumber_sistem', 'kelompok_indikator',
             'sasaran_indikator', 'iku', 'iku_unit_kerja', 'katalog_kegiatan', 'verifikator', 'iku_sumber_sistem',
             'dokumen_bukti', 'iku_jabatan', 'sifat_komponen', 'iki', 'sub_iki', 'iki_sistem_bukti', 'iki_iku',
             'kebijakan_remunerasi', 'jabatan_remunerasi', 'grade_remunerasi', 'rubrik_remunerasi',

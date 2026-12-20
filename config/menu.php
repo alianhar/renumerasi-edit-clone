@@ -25,7 +25,6 @@ return [
             ['label' => 'Unit Kerja', 'icon' => 'building-2', 'route' => 'master.unit-kerja.index'],
             ['label' => 'Grade', 'icon' => 'layers-3', 'route' => 'remunerasi.grade.index'],
             ['label' => 'Jabatan', 'icon' => 'briefcase', 'route' => 'master.jabatan.index'],
-            ['label' => 'Golongan Pangkat', 'icon' => 'layers-3', 'route' => 'master.golongan-pangkat.index'],
             ['label' => 'Satuan', 'icon' => 'ruler', 'route' => 'master.satuan.index'],
             ['label' => 'Sumber Sistem', 'icon' => 'server', 'route' => 'master.sumber-sistem.index'],
             ['label' => 'Kelompok Indikator', 'icon' => 'layers', 'route' => 'master.kelompok-indikator.index'],

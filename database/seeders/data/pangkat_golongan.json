@@ -1,0 +1,54 @@
+[
+  {
+    "kode": "II/a",
+    "nama_pangkat": "Pengatur Muda"
+  },
+  {
+    "kode": "II/b",
+    "nama_pangkat": "Pengatur Muda Tingkat I"
+  },
+  {
+    "kode": "II/c",
+    "nama_pangkat": "Pengatur"
+  },
+  {
+    "kode": "II/d",
+    "nama_pangkat": "Pengatur Tingkat I"
+  },
+  {
+    "kode": "III/a",
+    "nama_pangkat": "Penata Muda"
+  },
+  {
+    "kode": "III/b",
+    "nama_pangkat": "Penata Muda Tingkat I"
+  },
+  {
+    "kode": "III/c",
+    "nama_pangkat": "Penata"
+  },
+  {
+    "kode": "III/d",
+    "nama_pangkat": "Penata Tingkat I"
+  },
+  {
+    "kode": "IV/a",
+    "nama_pangkat": "Pembina"
+  },
+  {
+    "kode": "IV/b",
+    "nama_pangkat": "Pembina Tingkat I"
+  },
+  {
+    "kode": "IV/c",
+    "nama_pangkat": "Pembina Utama Muda"
+  },
+  {
+    "kode": "IV/d",
+    "nama_pangkat": "Pembina Utama Madya"
+  },
+  {
+    "kode": "IV/e",
+    "nama_pangkat": "Pembina Utama"
+  }
+]
