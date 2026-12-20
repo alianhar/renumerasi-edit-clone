@@ -59,22 +59,23 @@
                 <input type="hidden" name="updated_at">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <x-form.field name="nip" label="NIP" required>
-                        <input id="nip" name="nip" type="text" maxlength="30" required class="ds-input font-mono">
+                        <input id="nip" name="nip" type="text" maxlength="30" required placeholder="Contoh: 198403122009121004" class="ds-input font-mono">
                     </x-form.field>
                     <x-form.field name="nama" label="Nama Lengkap (tanpa gelar)" required>
-                        <input id="nama" name="nama" type="text" maxlength="150" required class="ds-input">
+                        <input id="nama" name="nama" type="text" maxlength="150" required placeholder="Contoh: Ahmad Fauzi Nasution" class="ds-input">
                     </x-form.field>
                     <x-form.field name="gelar_depan" label="Gelar Depan">
-                        <input id="gelar_depan" name="gelar_depan" type="text" maxlength="50" class="ds-input">
+                        <input id="gelar_depan" name="gelar_depan" type="text" maxlength="50" placeholder="Contoh: Dr. H." class="ds-input">
                     </x-form.field>
                     <x-form.field name="gelar_belakang" label="Gelar Belakang">
-                        <input id="gelar_belakang" name="gelar_belakang" type="text" maxlength="100" class="ds-input">
+                        <input id="gelar_belakang" name="gelar_belakang" type="text" maxlength="100" placeholder="Contoh: S.E., M.Si." class="ds-input">
                     </x-form.field>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <x-form.field name="jenis_kepegawaian_id" label="Jenis Kepegawaian" required>
                         <select id="jenis_kepegawaian_id" name="jenis_kepegawaian_id" class="ds-input" required>
+                            <option value="">Pilih jenis kepegawaian</option>
                             @foreach ($opsiJenis as $j)
                                 <option value="{{ $j->id }}">{{ $j->nama }}</option>
                             @endforeach
@@ -82,19 +83,21 @@
                     </x-form.field>
                     <x-form.field name="kategori_pegawai_id" label="Kategori Pegawai" required>
                         <select id="kategori_pegawai_id" name="kategori_pegawai_id" class="ds-input" required>
+                            <option value="">Pilih kategori pegawai</option>
                             @foreach ($opsiKategori as $k)
                                 <option value="{{ $k->id }}">{{ $k->nama }}</option>
                             @endforeach
                         </select>
                     </x-form.field>
                     <x-form.field name="instansi" label="Instansi" required>
-                        <input id="instansi" name="instansi" type="text" maxlength="150" required value="Kementerian Agama" class="ds-input">
+                        <input id="instansi" name="instansi" type="text" maxlength="150" required value="Kementerian Agama" placeholder="Contoh: Kementerian Agama" class="ds-input">
                     </x-form.field>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <x-form.field name="unor_id" label="UNOR" required>
                         <select id="unor_id" name="unor_id" class="ds-input" required>
+                            <option value="">Pilih UNOR</option>
                             @foreach ($opsiUnor as $u)
                                 <option value="{{ $u->id }}">{{ $u->kode }} — {{ $u->nama }}</option>
                             @endforeach
@@ -102,7 +105,7 @@
                     </x-form.field>
                     <x-form.field name="unit_kerja_id" label="Unit Kerja (IKU)">
                         <select id="unit_kerja_id" name="unit_kerja_id" class="ds-input">
-                            <option value="">— Pilih —</option>
+                            <option value="">Pilih unit kerja (opsional)</option>
                             @foreach ($opsiUnitKerja as $uk)
                                 <option value="{{ $uk->id }}">{{ $uk->kode_unit }} — {{ $uk->nama_unit }}</option>
                             @endforeach
@@ -110,7 +113,7 @@
                     </x-form.field>
                     <x-form.field name="jabatan_id" label="Jabatan Aktif">
                         <select id="jabatan_id" name="jabatan_id" class="ds-input">
-                            <option value="">— Pilih —</option>
+                            <option value="">Pilih jabatan (opsional)</option>
                             @foreach ($opsiJabatan as $jb)
                                 <option value="{{ $jb->id }}">{{ $jb->nama_jabatan }}</option>
                             @endforeach
@@ -118,7 +121,7 @@
                     </x-form.field>
                     <x-form.field name="pangkat_golongan_id" label="Pangkat / Golongan Aktif">
                         <select id="pangkat_golongan_id" name="pangkat_golongan_id" class="ds-input">
-                            <option value="">— Pilih —</option>
+                            <option value="">Pilih pangkat / golongan (opsional)</option>
                             @foreach ($opsiPangkat as $pg)
                                 <option value="{{ $pg->id }}">{{ $pg->kode }} — {{ $pg->nama_pangkat }}</option>
                             @endforeach
@@ -126,7 +129,7 @@
                     </x-form.field>
                     <x-form.field name="atasan_id" label="Atasan Langsung">
                         <select id="atasan_id" name="atasan_id" class="ds-input">
-                            <option value="">— Tidak ada —</option>
+                            <option value="">Pilih atasan langsung (opsional)</option>
                             @foreach ($opsiAtasan as $at)
                                 <option value="{{ $at->id }}">{{ $at->nip }} — {{ $at->namaBergelar() }}</option>
                             @endforeach
@@ -134,7 +137,7 @@
                     </x-form.field>
                     <x-form.field name="user_id" label="Akun Login (Opsional)">
                         <select id="user_id" name="user_id" class="ds-input">
-                            <option value="">— Belum terhubung —</option>
+                            <option value="">Pilih akun login (opsional)</option>
                             @foreach ($opsiUser as $us)
                                 <option value="{{ $us->id }}">{{ $us->name }} ({{ $us->username ?? '-' }})</option>
                             @endforeach
@@ -145,22 +148,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <x-form.field name="jenis_kelamin" label="Jenis Kelamin">
                         <select id="jenis_kelamin" name="jenis_kelamin" class="ds-input">
-                            <option value="">— Pilih —</option>
+                            <option value="">Pilih jenis kelamin</option>
                             <option value="L">Laki-laki</option>
                             <option value="P">Perempuan</option>
                         </select>
                     </x-form.field>
                     <x-form.field name="tempat_lahir" label="Tempat Lahir">
-                        <input id="tempat_lahir" name="tempat_lahir" type="text" maxlength="100" class="ds-input">
+                        <input id="tempat_lahir" name="tempat_lahir" type="text" maxlength="100" placeholder="Contoh: Medan" class="ds-input">
                     </x-form.field>
                     <x-form.field name="tanggal_lahir" label="Tanggal Lahir">
-                        <input id="tanggal_lahir" name="tanggal_lahir" type="date" class="ds-input">
+                        <input id="tanggal_lahir" name="tanggal_lahir" type="date" placeholder="Contoh: 1984-03-12" class="ds-input">
                     </x-form.field>
                     <x-form.field name="tmt_cpns" label="TMT CPNS">
-                        <input id="tmt_cpns" name="tmt_cpns" type="date" class="ds-input">
+                        <input id="tmt_cpns" name="tmt_cpns" type="date" placeholder="Contoh: 2009-12-01" class="ds-input">
                     </x-form.field>
                     <x-form.field name="tmt_pns" label="TMT PNS">
-                        <input id="tmt_pns" name="tmt_pns" type="date" class="ds-input">
+                        <input id="tmt_pns" name="tmt_pns" type="date" placeholder="Contoh: 2011-02-01" class="ds-input">
                     </x-form.field>
                 </div>
             </div>
