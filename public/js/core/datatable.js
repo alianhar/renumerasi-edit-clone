@@ -116,6 +116,16 @@
       });
     }
 
+    if (bulkDelete) {
+      var headerRow = el.querySelector('thead tr');
+      if (headerRow) {
+        var bulkHeader = document.createElement('th');
+        bulkHeader.className = 'ds-bulk-cell';
+        bulkHeader.scope = 'col';
+        headerRow.insertBefore(bulkHeader, headerRow.firstChild);
+      }
+    }
+
     var order = options.order || [[0, 'asc']];
     if (bulkDelete) {
       order = options.order
