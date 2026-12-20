@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Jabatan;
+use App\Models\JenisKepegawaian;
+use App\Models\KategoriPegawai;
 use App\Models\KelompokIndikator;
 use App\Models\PangkatGolongan;
 use App\Models\SasaranIndikator;
@@ -27,6 +29,8 @@ class MasterSeeder extends Seeder
         'unit_kerja.json' => [UnitKerja::class, 'kode_unit'],
         'jabatan.json' => [Jabatan::class, 'kode_jabatan'],
         'pangkat_golongan.json' => [PangkatGolongan::class, 'kode'],
+        'jenis_kepegawaian.json' => [JenisKepegawaian::class, 'nama'],
+        'kategori_pegawai.json' => [KategoriPegawai::class, 'nama'],
         'satuan.json' => [Satuan::class, 'nama_satuan'],
         'sumber_sistem.json' => [SumberSistem::class, 'nama'],
         'kelompok_indikator.json' => [KelompokIndikator::class, 'nama'],

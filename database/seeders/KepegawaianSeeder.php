@@ -35,14 +35,16 @@ class KepegawaianSeeder extends Seeder
                 }
             }
 
-            // 2. Jenis Kepegawaian
-            $pns = JenisKepegawaian::query()->updateOrCreate(['nama' => 'PNS']);
-            JenisKepegawaian::query()->updateOrCreate(['nama' => 'P3K']);
-            JenisKepegawaian::query()->updateOrCreate(['nama' => 'Non-PNS']);
+            // 2. Jenis Kepegawaian & Kategori Pegawai dari master referensi (MasterSeeder).
+            $pns = JenisKepegawaian::query()->where('nama', 'PNS')->first();
+            if (! $pns) {
+                throw new RuntimeException("Seeder: jenis kepegawaian 'PNS' tidak ditemukan. Jalankan MasterSeeder terlebih dahulu.");
+            }
 
-            // 3. Kategori Pegawai
-            KategoriPegawai::query()->updateOrCreate(['nama' => 'Dosen']);
-            $tendik = KategoriPegawai::query()->updateOrCreate(['nama' => 'Tendik']);
+            $tendik = KategoriPegawai::query()->where('nama', 'Tendik')->first();
+            if (! $tendik) {
+                throw new RuntimeException("Seeder: kategori pegawai 'Tendik' tidak ditemukan. Jalankan MasterSeeder terlebih dahulu.");
+            }
 
             // 4. UNOR (pohon 4 level bercabang via parent_id)
             $kemenag = Unor::query()->updateOrCreate(

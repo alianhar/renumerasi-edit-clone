@@ -19,11 +19,31 @@
     var modal = document.getElementById('modal-sasaran-indikator');
     var form = modal.querySelector('[data-form-sasaran-indikator]');
 
+    function renderKelompok(nilai, type) {
+      if (type !== 'display') {
+        return nilai || '';
+      }
+      if (!nilai) {
+        return '<span class="font-body text-body-sm text-on-surface-variant">–</span>';
+      }
+      var teks = String(nilai).toLowerCase();
+      var tone = 'neutral';
+      if (teks.indexOf('institusional') !== -1 || teks.indexOf('uinsu') !== -1) {
+        tone = 'warning';
+      } else if (teks.indexOf('perkin') !== -1 || teks.indexOf('perjanjian') !== -1) {
+        tone = 'primary';
+      } else if (teks.indexOf('kontrak') !== -1 || teks.indexOf('kemenkeu') !== -1) {
+        tone = 'success';
+      }
+
+      return App.table.badge(nilai, tone);
+    }
+
     var list = App.table.create('#tabel-sasaran-indikator', {
       url: urls.urlData,
       bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
-        { data: 'kelompok_nama', responsivePriority: 2, className: 'dt-body-center', render: App.table.text },
+        { data: 'kelompok_nama', responsivePriority: 2, className: 'dt-body-center', render: renderKelompok },
         { data: 'nama', responsivePriority: 1, render: App.table.text },
         {
           data: 'id',

@@ -13,6 +13,8 @@ use App\Models\Iku;
 use App\Models\IkuJabatan;
 use App\Models\IkuUnitKerja;
 use App\Models\Jabatan;
+use App\Models\JenisKepegawaian;
+use App\Models\KategoriPegawai;
 use App\Models\KelompokIndikator;
 use App\Models\PangkatGolongan;
 use App\Models\SasaranIndikator;
@@ -47,6 +49,8 @@ class SeederTest extends TestCase
         $this->assertSame(18, UnitKerja::count());
         $this->assertSame(13, PangkatGolongan::count());
         $this->assertSame(79, Satuan::count());
+        $this->assertSame(3, JenisKepegawaian::count());
+        $this->assertSame(2, KategoriPegawai::count());
         $this->assertSame(3, KelompokIndikator::count());
         $this->assertSame(21, SasaranIndikator::count());
         $this->assertSame(6, SifatKomponen::count());
@@ -162,6 +166,12 @@ class SeederTest extends TestCase
         $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
     }
 
+    public function test_jenis_dan_kategori_pegawai_are_seeded(): void
+    {
+        $this->assertEqualsCanonicalizing(['PNS', 'P3K', 'Non-PNS'], JenisKepegawaian::pluck('nama')->all());
+        $this->assertEqualsCanonicalizing(['Dosen', 'Tendik'], KategoriPegawai::pluck('nama')->all());
+    }
+
     public function test_satuan_reference_uses_standard_units_and_keeps_iku_units(): void
     {
         $this->assertSame('Satuan massa 1.000 gram.', Satuan::where('nama_satuan', 'Kilogram (kg)')->value('keterangan'));
@@ -262,7 +272,7 @@ class SeederTest extends TestCase
     private function tableCounts(): array
     {
         $tables = [
-            'users', 'tahun_anggaran', 'unit_kerja', 'jabatan', 'pangkat_golongan', 'satuan', 'sumber_sistem', 'kelompok_indikator',
+            'users', 'tahun_anggaran', 'unit_kerja', 'jabatan', 'pangkat_golongan', 'jenis_kepegawaian', 'kategori_pegawai', 'satuan', 'sumber_sistem', 'kelompok_indikator',
             'sasaran_indikator', 'iku', 'iku_unit_kerja', 'katalog_kegiatan', 'verifikator', 'iku_sumber_sistem',
             'dokumen_bukti', 'iku_jabatan', 'sifat_komponen', 'iki', 'sub_iki', 'iki_sistem_bukti', 'iki_iku',
             'kebijakan_remunerasi', 'jabatan_remunerasi', 'grade_remunerasi', 'rubrik_remunerasi',
