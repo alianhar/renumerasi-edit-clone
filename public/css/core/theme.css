@@ -1,3 +1,8 @@
+/* Label kolom semua tabel (termasuk tabel biasa di luar DataTables) rata tengah. */
+table thead th {
+    text-align: center;
+}
+
 /*
  * Mode gelap: menimpa token warna dari resources/css/app.css saat <html class="dark">.
  * Warna merek tetap hijau tua (#1B4332) dan mint (#D8F3DF); permukaan dibuat gelap hijau.

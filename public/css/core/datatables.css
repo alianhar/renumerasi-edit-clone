@@ -42,6 +42,17 @@ table.dataTable thead th {
     border-bottom: 1px solid var(--color-outline-variant);
 }
 
+/* Label kolom selalu rata tengah, termasuk kolom numerik/tanggal yang oleh DataTables diberi kelas dt-type-*. */
+table.dataTable thead th,
+table.dataTable thead th.dt-type-numeric,
+table.dataTable thead th.dt-type-date,
+table.dataTable thead th.dt-head-left,
+table.dataTable thead th.dt-head-center,
+table.dataTable thead th.dt-head-right,
+table.dataTable thead th.dt-head-justify {
+    text-align: center;
+}
+
 table.dataTable tbody {
     background-color: var(--color-surface-container-lowest);
 }
