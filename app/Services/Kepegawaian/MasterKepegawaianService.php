@@ -59,16 +59,48 @@ class MasterKepegawaianService
 
     public function hapusPangkat(PangkatGolongan $item): void
     {
+        DB::transaction(function () use ($item): void {
+            $terkunci = PangkatGolongan::query()->whereKey($item->getKey())->lockForUpdate()->firstOrFail();
+            $this->hapusItemPangkat($terkunci);
+        });
+    }
+
+    /**
+     * Hapus banyak (soft delete) dalam satu transaksi. Bila salah satu masih dipakai pegawai/riwayat, semua dibatalkan.
+     *
+     * @param  array<int, string>  $ids
+     */
+    public function hapusBanyakPangkat(array $ids): int
+    {
+        $ids = array_values(array_unique($ids));
+
+        return DB::transaction(function () use ($ids): int {
+            $daftar = PangkatGolongan::query()->whereKey($ids)->lockForUpdate()->get();
+
+            if ($daftar->count() !== count($ids)) {
+                throw ValidationException::withMessages([
+                    'ids' => 'Sebagian data yang dipilih tidak ditemukan atau sudah dihapus. Muat ulang daftar lalu coba lagi.',
+                ]);
+            }
+
+            foreach ($daftar as $item) {
+                $this->hapusItemPangkat($item);
+            }
+
+            return $daftar->count();
+        });
+    }
+
+    private function hapusItemPangkat(PangkatGolongan $item): void
+    {
         $terpakai = $item->pegawai()->count() + $item->riwayatPangkat()->count();
         if ($terpakai > 0) {
             throw ValidationException::withMessages(['pangkat' => "Pangkat/golongan ini masih dipakai oleh {$terpakai} data pegawai/riwayat."]);
         }
 
-        DB::transaction(function () use ($item): void {
-            $sebelum = $item->only(['kode', 'nama_pangkat']);
-            $item->delete();
-            $this->audit->catat(AksiAudit::Delete, $item, $sebelum, []);
-        });
+        $sebelum = $item->only(['kode', 'nama_pangkat']);
+        $item->delete();
+        $this->audit->catat(AksiAudit::Delete, $item, $sebelum, []);
     }
 
     // --- UNOR (SELF-REFERENCING TREE) ---

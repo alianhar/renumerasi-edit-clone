@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Kepegawaian;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Kepegawaian\SimpanPangkatGolonganRequest;
+use App\Http\Requests\Master\HapusBanyakRequest;
 use App\Models\PangkatGolongan;
 use App\Services\Kepegawaian\MasterKepegawaianService;
 use Illuminate\Http\JsonResponse;
@@ -50,6 +51,15 @@ class PangkatGolonganController extends Controller
         $item = $this->service->ubahPangkat($pangkatGolongan, $request->validated());
 
         return $this->success("Perubahan \"{$item->label()}\" berhasil disimpan.", ['id' => $item->id]);
+    }
+
+    public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
+    {
+        Gate::authorize('admin');
+
+        $jumlah = $this->service->hapusBanyakPangkat($request->validated('ids'));
+
+        return $this->success("{$jumlah} pangkat berhasil dihapus.", ['jumlah' => $jumlah]);
     }
 
     public function destroy(PangkatGolongan $pangkatGolongan): JsonResponse

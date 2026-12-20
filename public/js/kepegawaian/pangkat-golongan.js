@@ -15,6 +15,7 @@
 
     var list = App.table.create('#tabel-pangkat', {
       url: urls.urlData,
+      bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
         { data: 'kode', type: 'string', className: 'font-mono dt-body-center whitespace-nowrap', render: App.table.text, responsivePriority: 1 },
         { data: 'nama_pangkat', type: 'string', render: App.table.text, responsivePriority: 1 },

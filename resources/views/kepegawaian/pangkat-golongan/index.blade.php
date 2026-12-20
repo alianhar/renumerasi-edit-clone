@@ -5,6 +5,7 @@
         data-pangkat-page
         data-url-data="{{ route('kepegawaian.pangkat.data') }}"
         data-url-store="{{ route('kepegawaian.pangkat.store') }}"
+        data-url-hapus-banyak="{{ route('kepegawaian.pangkat.hapus-banyak') }}"
         data-url-item="{{ route('kepegawaian.pangkat.update', ['pangkatGolongan' => '__ID__']) }}">
 
         <x-page-header title="Pangkat & Golongan"
