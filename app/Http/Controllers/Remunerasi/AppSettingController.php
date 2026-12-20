@@ -29,8 +29,17 @@ class AppSettingController extends Controller
         $setting = $this->service->ubah($appSetting, $request->validated());
 
         return $this->success('Pengaturan remunerasi berhasil disimpan.', [
-            'pir' => $setting->pir,
-            'p2_plafon_persen' => $setting->p2_plafon_persen,
+            ...$setting->only([
+                'pir',
+                'p2_plafon_persen',
+                'bkd_min_total_sks',
+                'bkd_max_total_sks',
+                'bkd_min_pendidikan_sks',
+                'bkd_min_penelitian_sks',
+                'bkd_min_pkm_sks',
+                'bkd_min_penunjang_sks',
+                'bkd_dm_min_dik_lit_sks',
+            ]),
             'updated_at' => $setting->updated_at?->toJSON(),
         ]);
     }

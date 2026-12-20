@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Remunerasi\GradeRemunerasiController;
 use App\Http\Controllers\Remunerasi\AppSettingController;
+use App\Http\Controllers\Remunerasi\BkdController;
 use App\Http\Controllers\Remunerasi\RemunerasiController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,16 @@ Route::prefix('remunerasi/pengaturan')->name('remunerasi.pengaturan.')
     ->group(function (): void {
         Route::get('/', 'index')->name('index');
         Route::put('/{appSetting}', 'update')->whereUuid('appSetting')->name('update');
+    });
+
+Route::prefix('remunerasi/bkd')->name('remunerasi.bkd.')
+    ->controller(BkdController::class)
+    ->group(function (): void {
+        Route::get('/', 'index')->name('index');
+        Route::get('/data', 'data')->name('data');
+        Route::get('/pegawai', 'pegawai')->name('pegawai');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{bkdSemester}', 'update')->whereUuid('bkdSemester')->name('update');
     });
 
 Route::prefix('remunerasi/grade')->name('remunerasi.grade.')

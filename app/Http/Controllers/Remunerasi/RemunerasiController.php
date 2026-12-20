@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Remunerasi;
 
 use App\Enums\AktorIki;
-use App\Enums\StatusBkd;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Remunerasi\SimulasiRemunerasiRequest;
 use App\Models\RubrikRemunerasi;
@@ -45,7 +44,6 @@ class RemunerasiController extends Controller
         return view('remunerasi.simulator', [
             'pageTitle' => 'Simulator Remunerasi',
             'aktorList' => AktorIki::cases(),
-            'statusBkdList' => StatusBkd::cases(),
             ...$this->service->informasiPeriode(),
         ]);
     }
@@ -84,7 +82,7 @@ class RemunerasiController extends Controller
         $hasil = $this->service->simulasi(
             AktorIki::from($data['aktor']),
             $data['jabatan_id'],
-            StatusBkd::from($data['status_bkd']),
+            $request->isianBkd(),
             ['klaster' => $data['klaster'] ?? [], 'sub' => $data['sub'] ?? []],
         );
 
@@ -110,7 +108,7 @@ class RemunerasiController extends Controller
             $data['nama_skenario'] ?? null,
             AktorIki::from($data['aktor']),
             $data['jabatan_id'],
-            StatusBkd::from($data['status_bkd']),
+            $request->isianBkd(),
             ['klaster' => $data['klaster'] ?? [], 'sub' => $data['sub'] ?? []],
         );
 

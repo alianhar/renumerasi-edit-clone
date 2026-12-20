@@ -11,7 +11,17 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class AppSettingService
 {
-    private const AUDIT_KOLOM = ['pir', 'p2_plafon_persen'];
+    private const AUDIT_KOLOM = [
+        'pir',
+        'p2_plafon_persen',
+        'bkd_min_total_sks',
+        'bkd_max_total_sks',
+        'bkd_min_pendidikan_sks',
+        'bkd_min_penelitian_sks',
+        'bkd_min_pkm_sks',
+        'bkd_min_penunjang_sks',
+        'bkd_dm_min_dik_lit_sks',
+    ];
 
     public function __construct(private readonly AuditLogger $audit) {}
 
@@ -20,7 +30,7 @@ class AppSettingService
         return AppSetting::query()->where('setting_key', AppSetting::GLOBAL_KEY)->firstOrFail();
     }
 
-    /** @param array{pir: string, p2_plafon_persen: string, updated_at: string} $data */
+    /** @param array<string, string> $data */
     public function ubah(AppSetting $setting, array $data): AppSetting
     {
         return DB::transaction(function () use ($setting, $data): AppSetting {
@@ -31,10 +41,9 @@ class AppSettingService
             }
 
             $sebelum = $item->only(self::AUDIT_KOLOM);
-            $item->update([
-                'pir' => $data['pir'],
-                'p2_plafon_persen' => $data['p2_plafon_persen'],
-            ]);
+            $item->update(collect(self::AUDIT_KOLOM)->mapWithKeys(
+                fn (string $key): array => [$key => $data[$key]],
+            )->all());
             $this->audit->catat(AksiAudit::Update, $item, $sebelum, $item->only(self::AUDIT_KOLOM));
 
             return $item;

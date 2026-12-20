@@ -65,6 +65,7 @@ return [
         'ability' => 'admin',
         'items' => [
             ['label' => 'Pengaturan Remunerasi', 'icon' => 'settings-2', 'route' => 'remunerasi.pengaturan.index'],
+            ['label' => 'Ketentuan BKD', 'icon' => 'clipboard-check', 'route' => 'remunerasi.bkd.index'],
             ['label' => 'Grade', 'icon' => 'layers-3', 'route' => 'remunerasi.grade.index'],
             ['label' => 'Rubrik Remunerasi', 'icon' => 'table-properties', 'route' => 'remunerasi.rubrik.index'],
             ['label' => 'Simulator Remunerasi', 'icon' => 'calculator', 'route' => 'remunerasi.simulator.index'],

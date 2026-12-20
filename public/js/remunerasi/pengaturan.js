@@ -26,8 +26,15 @@
       App.form.submit(form, { url: root.dataset.urlItem, method: 'PUT' })
         .then(function (response) {
           return App.modal.close(modal, { force: true }).then(function () {
-            root.querySelector('[data-current-pir]').textContent = App.format.angka(response.data.pir, 4);
-            root.querySelector('[data-current-plafon]').textContent = App.format.persen(response.data.p2_plafon_persen);
+            root.querySelectorAll('[data-current-setting]').forEach(function (item) {
+              var field = item.dataset.currentSetting;
+              var value = response.data[field];
+              item.textContent = field === 'pir'
+                ? (value === null ? 'Belum diatur' : App.format.angka(value, 4))
+                : field === 'p2_plafon_persen'
+                  ? App.format.persen(value)
+                  : App.format.angka(value, 2) + ' SKS';
+            });
             form.querySelector('[name="updated_at"]').value = response.data.updated_at;
             root.dataset.updatedAt = response.data.updated_at;
             App.notify.success(response.message);

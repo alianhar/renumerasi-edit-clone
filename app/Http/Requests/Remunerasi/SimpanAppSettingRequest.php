@@ -20,6 +20,13 @@ class SimpanAppSettingRequest extends FormRequest
         return [
             'pir' => ['required', 'numeric', 'gt:0', 'max:100000'],
             'p2_plafon_persen' => ['required', 'numeric', 'gt:0', 'max:200'],
+            'bkd_min_total_sks' => ['required', 'numeric', 'min:0', 'lt:bkd_max_total_sks'],
+            'bkd_max_total_sks' => ['required', 'numeric', 'gt:bkd_min_total_sks', 'max:30'],
+            'bkd_min_pendidikan_sks' => ['required', 'numeric', 'min:0', 'max:30'],
+            'bkd_min_penelitian_sks' => ['required', 'numeric', 'min:0', 'max:30'],
+            'bkd_min_pkm_sks' => ['required', 'numeric', 'min:0', 'max:30'],
+            'bkd_min_penunjang_sks' => ['required', 'numeric', 'min:0', 'max:30'],
+            'bkd_dm_min_dik_lit_sks' => ['required', 'numeric', 'min:0', 'max:30'],
             'updated_at' => ['required', 'date'],
         ];
     }
@@ -34,13 +41,25 @@ class SimpanAppSettingRequest extends FormRequest
             'pir.max' => 'PIR maksimal 100.000.',
             'p2_plafon_persen.required' => 'Plafon P2 wajib diisi.',
             'p2_plafon_persen.max' => 'Plafon P2 tidak boleh lebih dari 200%.',
+            'bkd_min_total_sks.lt' => 'Batas minimum total SKS harus lebih kecil daripada batas maksimum.',
+            'bkd_max_total_sks.gt' => 'Batas maksimum total SKS harus lebih besar daripada batas minimum.',
             'updated_at.required' => 'Data pengaturan perlu dimuat ulang sebelum disimpan.',
         ];
     }
 
     protected function prepareForValidation(): void
     {
-        foreach (['pir', 'p2_plafon_persen'] as $field) {
+        foreach ([
+            'pir',
+            'p2_plafon_persen',
+            'bkd_min_total_sks',
+            'bkd_max_total_sks',
+            'bkd_min_pendidikan_sks',
+            'bkd_min_penelitian_sks',
+            'bkd_min_pkm_sks',
+            'bkd_min_penunjang_sks',
+            'bkd_dm_min_dik_lit_sks',
+        ] as $field) {
             if (is_string($this->input($field))) {
                 $this->merge([$field => trim($this->input($field))]);
             }

@@ -2,9 +2,11 @@
 
 namespace App\Services\Remunerasi;
 
+use App\Actions\Bkd\HitungStatusBkd;
 use App\Actions\Iki\SkorIki;
 use App\Enums\AksiAudit;
 use App\Enums\AktorIki;
+use App\Enums\KlasifikasiDosen;
 use App\Enums\StatusBkd;
 use App\Models\AppSetting;
 use App\Models\Iki;
@@ -24,19 +26,34 @@ class RemunerasiService
         private readonly TahunAnggaranAktif $tahunAktif,
         private readonly SkorIki $skorIki,
         private readonly AuditLogger $audit,
+        private readonly HitungStatusBkd $hitungBkd,
     ) {}
 
-    /** @return array{tahun: ?int, pir: ?string, plafon: ?string, konfigurasi_lengkap: bool} */
+    /** Ambang predikat skor IKI (batas bawah, inklusif). Disamakan dengan rubrik.js. */
+    public const PREDIKAT = [
+        ['label' => 'Istimewa', 'min' => 130],
+        ['label' => 'Sangat Baik', 'min' => 110],
+        ['label' => 'Baik', 'min' => 90],
+        ['label' => 'Cukup', 'min' => 70],
+        ['label' => 'Kurang', 'min' => 0],
+    ];
+
+    /**
+     * @return array{tahun: ?int, pir: ?string, plafon: ?string, konfigurasi_lengkap: bool, ambang_bkd: array<string, string>|null, pesan_bkd_tm: ?string}
+     */
     public function informasiPeriode(): array
     {
         $tahun = $this->tahunAktif->terpilih();
         $setting = $this->pengaturan();
+        $ambang = $setting ? HitungStatusBkd::ambang($setting) : null;
 
         return [
             'tahun' => $tahun?->tahun,
             'pir' => $setting?->pir,
             'plafon' => $setting?->p2_plafon_persen,
             'konfigurasi_lengkap' => $setting !== null && $setting->pir !== null,
+            'ambang_bkd' => $ambang,
+            'pesan_bkd_tm' => $ambang ? $this->hitungBkd->pesanTidakMemenuhi($ambang) : null,
         ];
     }
 
@@ -54,7 +71,7 @@ class RemunerasiService
                 ->whereNotNull('jv')
                 ->whereNotNull('grade_remunerasi_id')
                 ->with('gradeRemunerasi:id,nama')
-                ->select(['id', 'namajab', 'grade_remunerasi_id', 'jv'])
+                ->select(['id', 'namajab', 'klasifikasi', 'grade_remunerasi_id', 'jv'])
                 ->orderBy('namajab')
                 ->limit(self::BATAS_BARIS)
                 ->get()
@@ -64,6 +81,7 @@ class RemunerasiService
                     return [
                         'id' => $jabatan->id,
                         'nama_jabatan' => $jabatan->namajab,
+                        'klasifikasi' => $jabatan->klasifikasi,
                         'grade' => $jabatan->gradeRemunerasi->nama,
                         'nilai_jv' => $jabatan->jv,
                         'pir' => $setting->pir,
@@ -95,15 +113,15 @@ class RemunerasiService
     }
 
     /**
+     * Simulasi per JABATAN. Untuk dosen, status BKD dihitung dari isian SKS (bukan dari catatan BKD tersimpan),
+     * dengan aturan yang sama persis dengan halaman Ketentuan BKD.
+     *
+     * @param  array{klasifikasi: KlasifikasiDosen, sks: array<string, string>}|null  $bkd  wajib untuk dosen, null untuk tendik
      * @param  array{klaster?: array<string, mixed>, sub?: array<string, mixed>}  $isian
      * @return array<string, mixed>
      */
-    public function simulasi(
-        AktorIki $aktor,
-        string $jabatanId,
-        StatusBkd $statusBkd,
-        array $isian,
-    ): array {
+    public function simulasi(AktorIki $aktor, string $jabatanId, ?array $bkd, array $isian): array
+    {
         $setting = $this->pengaturanLengkap();
         $jabatan = $this->jabatanUntukSimulasi($jabatanId);
         $skema = Iki::query()->skemaSimulasi($aktor)->get();
@@ -114,34 +132,55 @@ class RemunerasiService
             ]);
         }
 
+        $ringkasBkd = null;
+        $statusBkd = StatusBkd::TidakBerlaku;
+
+        if ($aktor === AktorIki::Dosen) {
+            if ($bkd === null) {
+                throw ValidationException::withMessages([
+                    'klasifikasi_dosen' => 'Isi panel Simulasi BKD untuk menghitung status M/TM.',
+                ]);
+            }
+
+            $ambang = HitungStatusBkd::ambang($setting);
+            $hasilBkd = $this->hitungBkd->hitung($bkd['klasifikasi'], $bkd['sks'], $ambang);
+            $statusBkd = $hasilBkd['status'];
+            $ringkasBkd = [
+                'klasifikasi' => $bkd['klasifikasi']->value,
+                'klasifikasi_label' => $bkd['klasifikasi']->label(),
+                ...$bkd['sks'],
+                'total_sks' => $hasilBkd['total_sks'],
+                'cek' => $hasilBkd['cek'],
+            ];
+        }
+
         $plafon = (float) $setting->p2_plafon_persen;
         $hasilIki = $this->skorIki->hitungSkema($skema, $isian, $plafon);
-        $skorBasisPoin = min((int) round($plafon * 100), (int) round($hasilIki['total_skor'] * 100));
         $plafonBasisPoin = (int) round($plafon * 100);
-        $faktorP2 = $this->faktorP2($skorBasisPoin);
-        $faktorPlafonP2 = $this->faktorP2($plafonBasisPoin);
+        $skorBasisPoin = min($plafonBasisPoin, (int) round($hasilIki['total_skor'] * 100));
 
+        // P1 = 30% × dasar; P2 = 70% × dasar × skor/100 (skor dibatasi plafon).
         $dasar = $this->jumlahRemun($jabatan->jv, $setting->pir);
         $p1 = $this->terapkanFaktor($dasar, 3000);
         $p2Dasar = $this->terapkanFaktor($dasar, 7000);
-        $p2Plafon = $this->terapkanFaktor($dasar, $faktorPlafonP2);
-        $p2 = $this->terapkanFaktor($dasar, $faktorP2);
+        $p2Plafon = $this->terapkanFaktor($dasar, $this->faktorP2($plafonBasisPoin));
+        $p2 = $this->terapkanFaktor($dasar, $this->faktorP2($skorBasisPoin));
 
-        if ($statusBkd === StatusBkd::BelumDiketahui) {
-            $statusPencairan = 'Estimasi P2 ditahan sampai status BKD diketahui.';
-            $p2Dibayar = null;
-            $total = null;
-        } elseif ($statusBkd === StatusBkd::TidakMemenuhi) {
-            $statusPencairan = 'P2 tidak dibayarkan karena status BKD Tidak Memenuhi (TM).';
+        if ($statusBkd === StatusBkd::TidakMemenuhi) {
+            $statusPencairan = $this->hitungBkd->pesanTidakMemenuhi(HitungStatusBkd::ambang($setting));
             $p2Dibayar = 0;
-            $total = $p1;
         } else {
-            $statusPencairan = 'P2 dihitung proporsional sesuai skor IKI dan plafon yang ditetapkan.';
+            $statusPencairan = $statusBkd === StatusBkd::TidakBerlaku
+                ? 'Ketentuan BKD tidak berlaku untuk Tendik; P2 dihitung sesuai skor IKI dan plafon.'
+                : 'Status BKD Memenuhi (M). P2 dihitung proporsional sesuai skor IKI dan plafon.';
             $p2Dibayar = $p2;
-            $total = $p1 + $p2;
         }
+        $total = $p1 + $p2Dibayar;
+        $bobotMaksSkema = round($hasilIki['plafon_skp'] + $hasilIki['plafon_insentif'], 2);
 
         return [
+            'aktor' => $aktor->value,
+            'jabatan_id' => $jabatan->id,
             'nama_jabatan' => $jabatan->namajab,
             'grade' => $jabatan->gradeRemunerasi->nama,
             'nilai_jv' => $jabatan->jv,
@@ -149,19 +188,30 @@ class RemunerasiService
             'skor_skp' => $hasilIki['skor_skp'],
             'skor_insentif' => $hasilIki['skor_insentif'],
             'total_skor' => $hasilIki['total_skor'],
+            'plafon_skp' => $hasilIki['plafon_skp'],
+            'plafon_insentif' => $hasilIki['plafon_insentif'],
+            'bobot_maks_skema' => $bobotMaksSkema,
             'plafon_skor' => $plafon,
+            'plafon_tak_terjangkau' => $bobotMaksSkema < $plafon,
+            'predikat' => $this->predikat((float) $hasilIki['total_skor']),
+            'predikat_berikutnya' => $this->predikatBerikutnya((float) $hasilIki['total_skor']),
+            'rincian_klaster' => $hasilIki['klaster'],
             'persentase_p2' => round(($skorBasisPoin / $plafonBasisPoin) * 100, 2),
             'faktor_pengali' => round($skorBasisPoin / 10000, 4),
             'jumlah_remun_100' => $this->formatTerskala($dasar),
             'p1_tetap_bulanan' => $this->formatTerskala($p1),
             'p2_dasar' => $this->formatTerskala($p2Dasar),
             'p2_plafon' => $this->formatTerskala($p2Plafon),
-            'p2_dibayar' => $p2Dibayar === null ? null : $this->formatTerskala($p2Dibayar),
-            'total_estimasi' => $total === null ? $this->formatTerskala($p1 + $p2) : $this->formatTerskala($total),
-            'total_dibayar' => $total === null ? null : $this->formatTerskala($total),
+            'p2_sesuai_skor' => $this->formatTerskala($p2),
+            'p2_dibayar' => $this->formatTerskala($p2Dibayar),
+            'p2_hilang' => $statusBkd === StatusBkd::TidakMemenuhi ? $this->formatTerskala($p2) : null,
+            'total_estimasi' => $this->formatTerskala($total),
+            'total_dibayar' => $this->formatTerskala($total),
             'status_bkd' => $statusBkd->value,
+            'status_bkd_label' => $statusBkd->label(),
             'status_pencairan' => $statusPencairan,
-            'bkd_menahan_p2' => $statusBkd !== StatusBkd::Memenuhi,
+            'bkd' => $ringkasBkd,
+            'bkd_menahan_p2' => $statusBkd === StatusBkd::TidakMemenuhi,
         ];
     }
 
@@ -174,7 +224,7 @@ class RemunerasiService
         ?string $namaSkenario,
         AktorIki $aktor,
         string $jabatanId,
-        StatusBkd $statusBkd,
+        ?array $bkd,
         array $isian,
     ): array {
         $tahun = $this->tahunAktif->terpilih();
@@ -184,9 +234,13 @@ class RemunerasiService
             ]);
         }
 
-        $jabatan = $this->jabatanUntukSimulasi($jabatanId);
-        $hasil = $this->simulasi($aktor, $jabatanId, $statusBkd, $isian);
-        $namaSkenario = trim((string) $namaSkenario) ?: 'Simulasi '.$aktor->label().' - '.$jabatan->namajab;
+        $hasil = $this->simulasi($aktor, $jabatanId, $bkd, $isian);
+        $jabatan = $this->jabatanUntukSimulasi($hasil['jabatan_id']);
+        if ($bkd !== null) {
+            $isian['bkd'] = ['klasifikasi' => $bkd['klasifikasi']->value, ...$bkd['sks']];
+        }
+        $namaSkenario = trim((string) $namaSkenario)
+            ?: 'Simulasi '.$aktor->label().' - '.$jabatan->namajab;
 
         $perbandingan = DB::transaction(function () use (
             $userId,
@@ -294,6 +348,31 @@ class RemunerasiService
         return $jabatan;
     }
 
+    /** @return array{label: string, min: int} */
+    private function predikat(float $skor): array
+    {
+        foreach (self::PREDIKAT as $predikat) {
+            if ($skor >= $predikat['min']) {
+                return $predikat;
+            }
+        }
+
+        return self::PREDIKAT[array_key_last(self::PREDIKAT)];
+    }
+
+    /** @return array{label: string, min: int, selisih: float}|null */
+    private function predikatBerikutnya(float $skor): ?array
+    {
+        $berikutnya = null;
+        foreach (self::PREDIKAT as $predikat) {
+            if ($predikat['min'] > $skor) {
+                $berikutnya = $predikat;
+            }
+        }
+
+        return $berikutnya ? [...$berikutnya, 'selisih' => round($berikutnya['min'] - $skor, 2)] : null;
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -309,7 +388,7 @@ class RemunerasiService
             'nama_jabatan' => $perbandingan->nama_jabatan,
             'grade' => $perbandingan->grade,
             'total_skor' => $hasil['total_skor'] ?? null,
-            'predikat' => $hasil['predikat'] ?? null,
+            'predikat' => $hasil['predikat']['label'] ?? null,
             'status_bkd' => $hasil['status_bkd'] ?? null,
             'p1_tetap_bulanan' => $hasil['p1_tetap_bulanan'] ?? null,
             'p2_dibayar' => $hasil['p2_dibayar'] ?? null,
