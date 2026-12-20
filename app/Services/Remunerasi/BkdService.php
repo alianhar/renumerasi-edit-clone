@@ -94,7 +94,7 @@ class BkdService
         return ProfilePegawai::query()
             ->whereHas('kategoriPegawai', fn ($query) => $query->where('nama', 'Dosen'))
             ->with([
-                'jabatan:id,namajab,grade_remunerasi_id,jv',
+                'jabatan:id,nama_jabatan,grade_remunerasi_id,jv',
                 'jabatan.gradeRemunerasi:id,nama',
             ])
             ->select(['id', 'nama', 'nip', 'jabatan_id'])
@@ -106,7 +106,7 @@ class BkdService
                 'nama' => $pegawai->namaBergelar(),
                 'nip' => $pegawai->nip,
                 'jabatan_id' => $pegawai->jabatan?->id,
-                'nama_jabatan' => $pegawai->jabatan?->namajab,
+                'nama_jabatan' => $pegawai->jabatan?->nama_jabatan,
                 'grade' => $pegawai->jabatan?->gradeRemunerasi?->nama,
                 'nilai_jv' => $pegawai->jabatan?->jv,
             ]);

@@ -71,8 +71,8 @@ class RemunerasiService
                 ->whereNotNull('jv')
                 ->whereNotNull('grade_remunerasi_id')
                 ->with('gradeRemunerasi:id,nama')
-                ->select(['id', 'namajab', 'klasifikasi', 'grade_remunerasi_id', 'jv'])
-                ->orderBy('namajab')
+                ->select(['id', 'nama_jabatan', 'klasifikasi', 'grade_remunerasi_id', 'jv'])
+                ->orderBy('nama_jabatan')
                 ->limit(self::BATAS_BARIS)
                 ->get()
                 ->map(function (Jabatan $jabatan) use ($setting): array {
@@ -80,7 +80,7 @@ class RemunerasiService
 
                     return [
                         'id' => $jabatan->id,
-                        'nama_jabatan' => $jabatan->namajab,
+                        'nama_jabatan' => $jabatan->nama_jabatan,
                         'klasifikasi' => $jabatan->klasifikasi,
                         'grade' => $jabatan->gradeRemunerasi->nama,
                         'nilai_jv' => $jabatan->jv,
@@ -181,7 +181,7 @@ class RemunerasiService
         return [
             'aktor' => $aktor->value,
             'jabatan_id' => $jabatan->id,
-            'nama_jabatan' => $jabatan->namajab,
+            'nama_jabatan' => $jabatan->nama_jabatan,
             'grade' => $jabatan->gradeRemunerasi->nama,
             'nilai_jv' => $jabatan->jv,
             'pir' => $setting->pir,
@@ -240,7 +240,7 @@ class RemunerasiService
             $isian['bkd'] = ['klasifikasi' => $bkd['klasifikasi']->value, ...$bkd['sks']];
         }
         $namaSkenario = trim((string) $namaSkenario)
-            ?: 'Simulasi '.$aktor->label().' - '.$jabatan->namajab;
+            ?: 'Simulasi '.$aktor->label().' - '.$jabatan->nama_jabatan;
 
         $perbandingan = DB::transaction(function () use (
             $userId,
