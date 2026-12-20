@@ -46,7 +46,7 @@ class SeederTest extends TestCase
         $this->assertSame(4, TahunAnggaran::count());
         $this->assertSame(18, UnitKerja::count());
         $this->assertSame(13, PangkatGolongan::count());
-        $this->assertSame(87, Satuan::count());
+        $this->assertSame(79, Satuan::count());
         $this->assertSame(3, KelompokIndikator::count());
         $this->assertSame(21, SasaranIndikator::count());
         $this->assertSame(6, SifatKomponen::count());
@@ -162,13 +162,15 @@ class SeederTest extends TestCase
         $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
     }
 
-    public function test_satuan_reference_uses_simpra_mstsatuan_and_keeps_iku_units(): void
+    public function test_satuan_reference_uses_standard_units_and_keeps_iku_units(): void
     {
-        $this->assertSame('Satuan Kredit Semester', Satuan::where('nama_satuan', 'SKS')->value('keterangan'));
-        $this->assertSame('Kegiatan', Satuan::where('nama_satuan', 'Keg')->value('keterangan'));
+        $this->assertSame('Satuan massa 1.000 gram.', Satuan::where('nama_satuan', 'Kilogram (kg)')->value('keterangan'));
+        $this->assertSame('Satuan per gulung.', Satuan::where('nama_satuan', 'Roll')->value('keterangan'));
+        $this->assertSame(79, Satuan::count());
         $this->assertSame(1, Satuan::where('nama_satuan', 'Set')->count());
-        $this->assertSame(1, Satuan::where('nama_satuan', 'Bks')->count());
-        $this->assertSame('Persen (%)', Satuan::where('nama_satuan', 'Persen (%)')->value('nama_satuan'));
+        $this->assertSame(0, Satuan::where('nama_satuan', 'Bks')->count());
+        $this->assertNotNull(Satuan::where('nama_satuan', 'Persen (%)')->first());
+        $this->assertNotNull(Satuan::where('nama_satuan', 'Satuan Kredit Semester (SKS)')->first());
         $this->assertSame(0, Iku::whereNull('satuan_id')->count());
     }
 
@@ -177,7 +179,6 @@ class SeederTest extends TestCase
         $this->assertSame('Penata Muda', PangkatGolongan::where('kode', 'III/a')->value('nama_pangkat'));
         $this->assertSame('Pembina Utama Muda', PangkatGolongan::where('kode', 'IV/c')->value('nama_pangkat'));
         $this->assertSame(13, PangkatGolongan::count());
-        $this->assertSame(87, Satuan::count());
         $this->assertSame(0, PangkatGolongan::where('kode', 'I/a')->count());
     }
 
