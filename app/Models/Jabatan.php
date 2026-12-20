@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Table('jabatan')]
-#[Fillable(['kode_jabatan', 'nama_jabatan', 'grade_remunerasi_id', 'jv'])]
+#[Fillable(['kodejab', 'namajab', 'klasifikasi', 'grade_remunerasi_id', 'jv'])]
 class Jabatan extends Model
 {
     /** @use HasFactory<JabatanFactory> */

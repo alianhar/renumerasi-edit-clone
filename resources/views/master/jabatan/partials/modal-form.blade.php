@@ -6,16 +6,22 @@
 
             <input type="hidden" name="updated_at">
 
-            <x-form.field name="kode_jabatan" label="Kode jabatan" required
-                helper="Kode singkat jabatan, maksimal 30 karakter. Contoh: JBT-001.">
-                <input id="kode_jabatan" name="kode_jabatan" type="text" maxlength="30" required autocomplete="off"
-                    placeholder="Contoh: JBT-001" class="ds-input" aria-describedby="kode_jabatan-helper kode_jabatan-error">
+            <x-form.field name="kodejab" label="Kode jabatan"
+                helper="Opsional, kode jabatan maksimal 5 karakter. Contoh: J001.">
+                <input id="kodejab" name="kodejab" type="text" maxlength="5" autocomplete="off"
+                    placeholder="Contoh: J001" class="ds-input font-mono" aria-describedby="kodejab-helper kodejab-error">
             </x-form.field>
 
-            <x-form.field name="nama_jabatan" label="Nama jabatan" required
-                helper="Nama lengkap jabatan, maksimal 150 karakter. Contoh: Wakil Rektor Bidang AUPK.">
-                <input id="nama_jabatan" name="nama_jabatan" type="text" maxlength="150" required autocomplete="off"
-                    placeholder="Contoh: Wakil Rektor Bidang AUPK" class="ds-input" aria-describedby="nama_jabatan-helper nama_jabatan-error">
+            <x-form.field name="namajab" label="Nama jabatan" required
+                helper="Nama lengkap jabatan, maksimal 100 karakter. Contoh: Wakil Rektor Bidang AUPK.">
+                <input id="namajab" name="namajab" type="text" maxlength="100" required autocomplete="off"
+                    placeholder="Contoh: Wakil Rektor Bidang AUPK" class="ds-input" aria-describedby="namajab-helper namajab-error">
+            </x-form.field>
+
+            <x-form.field name="klasifikasi" label="Klasifikasi"
+                helper="Opsional, klasifikasi jabatan maksimal 50 karakter. Contoh: Struktural.">
+                <input id="klasifikasi" name="klasifikasi" type="text" maxlength="50" autocomplete="off"
+                    placeholder="Contoh: Struktural" class="ds-input" aria-describedby="klasifikasi-helper klasifikasi-error">
             </x-form.field>
 
             <x-form.field name="grade_remunerasi_id" label="Grade">

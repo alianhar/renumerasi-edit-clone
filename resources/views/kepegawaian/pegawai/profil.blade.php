@@ -58,7 +58,7 @@
                         @endif
                     </div>
                     <p class="text-body-md text-on-surface-variant break-words">
-                        {{ $pegawai->jabatan?->nama_jabatan ?? '-' }}
+                        {{ $pegawai->jabatan?->namajab ?? '-' }}
                         @if ($pegawai->pangkatGolongan)
                             • {{ $pegawai->pangkatGolongan->label() }}
                         @endif
@@ -143,7 +143,7 @@
                     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-body-md">
                         <div>
                             <dt class="text-body-sm font-semibold text-on-surface-variant uppercase">Jabatan</dt>
-                            <dd class="font-medium text-on-surface mt-0.5">{{ $pegawai->jabatan?->nama_jabatan ?? '-' }}</dd>
+                            <dd class="font-medium text-on-surface mt-0.5">{{ $pegawai->jabatan?->namajab ?? '-' }}</dd>
                         </div>
                         <div>
                             <dt class="text-body-sm font-semibold text-on-surface-variant uppercase">Pangkat / Golongan Ruang</dt>
@@ -185,7 +185,7 @@
                             <div class="p-3.5 rounded-lg border border-outline-variant bg-surface flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <div class="flex items-center gap-2">
-                                        <span class="font-medium text-on-surface">{{ $rj->jabatan?->nama_jabatan ?? '-' }}</span>
+                                        <span class="font-medium text-on-surface">{{ $rj->jabatan?->namajab ?? '-' }}</span>
                                         @if ($rj->is_active)
                                             <span class="px-2 py-0.5 rounded bg-success-container text-on-success-container text-body-sm font-semibold">Aktif</span>
                                         @endif
@@ -254,7 +254,7 @@
                         </div>
                         <div class="sm:col-span-2">
                             <dt class="text-body-sm font-semibold text-on-surface-variant uppercase">Jabatan</dt>
-                            <dd class="font-medium text-on-surface mt-0.5">{{ $pegawai->atasan->jabatan?->nama_jabatan ?? '-' }}</dd>
+                            <dd class="font-medium text-on-surface mt-0.5">{{ $pegawai->atasan->jabatan?->namajab ?? '-' }}</dd>
                         </div>
                         <div>
                             <dt class="text-body-sm font-semibold text-on-surface-variant uppercase">UNOR</dt>
@@ -334,7 +334,7 @@
                             <tr class="border-b border-outline-variant/60">
                                 <td class="py-3 pr-4 font-mono text-body-sm">{{ $r->nip }}</td>
                                 <td class="py-3 pr-4 font-medium">{{ $r->namaBergelar() }}</td>
-                                <td class="py-3 pr-4">{{ $r->jabatan?->nama_jabatan ?? '-' }}</td>
+                                <td class="py-3 pr-4">{{ $r->jabatan?->namajab ?? '-' }}</td>
                                 <td class="py-3 pr-4 font-mono">{{ $r->pangkatGolongan?->kode ?? '-' }}</td>
                                 <td class="py-3">
                                     <x-button variant="secondary" icon="eye" href="{{ route('kepegawaian.pegawai.profil', ['profilePegawai' => $r->id]) }}">Profil</x-button>
@@ -361,7 +361,7 @@
                             </span>
                         </div>
                         <span class="font-mono text-body-sm text-on-surface-variant">NIP. {{ $b->nip }}</span>
-                        <span class="text-body-sm text-on-surface-variant">{{ $b->jabatan?->nama_jabatan ?? '-' }}</span>
+                        <span class="text-body-sm text-on-surface-variant">{{ $b->jabatan?->namajab ?? '-' }}</span>
                     </div>
                 @empty
                     <p class="text-body-md text-on-surface-variant">Belum ada pegawai bawahan langsung.</p>
@@ -393,7 +393,7 @@
                 <x-form.field name="jabatan_id" label="Jabatan" required>
                     <select id="jabatan_id" name="jabatan_id" class="ds-input" required>
                         @foreach ($opsiJabatan as $jb)
-                            <option value="{{ $jb->id }}">{{ $jb->nama_jabatan }}</option>
+                            <option value="{{ $jb->id }}">{{ $jb->namajab }}</option>
                         @endforeach
                     </select>
                 </x-form.field>

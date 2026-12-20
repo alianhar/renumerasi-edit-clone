@@ -112,7 +112,7 @@
                         <select id="jabatan_id" name="jabatan_id" class="ds-input">
                             <option value="">— Pilih —</option>
                             @foreach ($opsiJabatan as $jb)
-                                <option value="{{ $jb->id }}">{{ $jb->nama_jabatan }}</option>
+                                <option value="{{ $jb->id }}">{{ $jb->namajab }}</option>
                             @endforeach
                         </select>
                     </x-form.field>
@@ -185,7 +185,7 @@
                         <label for="rj_jabatan_id" class="block text-body-sm font-medium mb-1">Jabatan</label>
                         <select id="rj_jabatan_id" name="jabatan_id" class="ds-input" required>
                             @foreach ($opsiJabatan as $jb)
-                                <option value="{{ $jb->id }}">{{ $jb->nama_jabatan }}</option>
+                                <option value="{{ $jb->id }}">{{ $jb->namajab }}</option>
                             @endforeach
                         </select>
                     </div>

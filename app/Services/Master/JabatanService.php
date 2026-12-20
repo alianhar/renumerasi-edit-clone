@@ -22,7 +22,7 @@ class JabatanService
     public const BATAS_BARIS = 2000;
 
     /** Kolom yang boleh masuk audit_log. */
-    private const AUDIT_KOLOM = ['kode_jabatan', 'nama_jabatan', 'grade_remunerasi_id', 'jv'];
+    private const AUDIT_KOLOM = ['kodejab', 'namajab', 'klasifikasi', 'grade_remunerasi_id', 'jv'];
 
     public function __construct(private readonly AuditLogger $audit) {}
 
@@ -32,9 +32,9 @@ class JabatanService
     public function daftar(): Collection
     {
         return Jabatan::query()
-            ->select(['id', 'kode_jabatan', 'nama_jabatan', 'grade_remunerasi_id', 'jv', 'updated_at'])
+            ->select(['id', 'kodejab', 'namajab', 'klasifikasi', 'grade_remunerasi_id', 'jv', 'updated_at'])
             ->with('gradeRemunerasi:id,nama')
-            ->orderBy('kode_jabatan')
+            ->orderBy('kodejab')
             ->limit(self::BATAS_BARIS)
             ->get();
     }
@@ -50,14 +50,15 @@ class JabatanService
     }
 
     /**
-     * @param  array{kode_jabatan: string, nama_jabatan: string}  $data
+     * @param  array{kodejab?: ?string, namajab: string, klasifikasi?: ?string, grade_remunerasi_id?: ?string, jv?: mixed}  $data
      */
     public function simpan(array $data): Jabatan
     {
         return DB::transaction(function () use ($data): Jabatan {
             $jabatan = Jabatan::create([
-                'kode_jabatan' => $data['kode_jabatan'],
-                'nama_jabatan' => $data['nama_jabatan'],
+                'kodejab' => $data['kodejab'] ?? null,
+                'namajab' => $data['namajab'],
+                'klasifikasi' => $data['klasifikasi'] ?? null,
                 'grade_remunerasi_id' => $data['grade_remunerasi_id'] ?? null,
                 'jv' => $data['jv'] ?? null,
             ]);
@@ -68,7 +69,7 @@ class JabatanService
     }
 
     /**
-     * @param  array{kode_jabatan: string, nama_jabatan: string, updated_at: string}  $data
+     * @param  array{kodejab?: ?string, namajab: string, klasifikasi?: ?string, grade_remunerasi_id?: ?string, jv?: mixed, updated_at: string}  $data
      */
     public function ubah(Jabatan $jabatan, array $data): Jabatan
     {
@@ -81,8 +82,9 @@ class JabatanService
 
             $sebelum = $jabatan->only(self::AUDIT_KOLOM);
             $jabatan->update([
-                'kode_jabatan' => $data['kode_jabatan'],
-                'nama_jabatan' => $data['nama_jabatan'],
+                'kodejab' => $data['kodejab'] ?? null,
+                'namajab' => $data['namajab'],
+                'klasifikasi' => $data['klasifikasi'] ?? null,
                 'grade_remunerasi_id' => $data['grade_remunerasi_id'] ?? null,
                 'jv' => $data['jv'] ?? null,
             ]);
@@ -132,7 +134,7 @@ class JabatanService
 
         if ($dipakai > 0) {
             throw ValidationException::withMessages([
-                'jabatan' => "Jabatan \"{$jabatan->nama_jabatan}\" masih dipakai oleh {$dipakai} data IKU, jadi tidak dapat dihapus.",
+                'jabatan' => "Jabatan \"{$jabatan->namajab}\" masih dipakai oleh {$dipakai} data IKU, jadi tidak dapat dihapus.",
             ]);
         }
 

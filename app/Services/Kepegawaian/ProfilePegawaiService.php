@@ -35,7 +35,7 @@ class ProfilePegawaiService
             ])
             ->with([
                 'unor:id,kode,nama',
-                'jabatan:id,nama_jabatan',
+                'jabatan:id,namajab',
                 'pangkatGolongan:id,kode,nama_pangkat',
                 'jenisKepegawaian:id,nama',
                 'kategoriPegawai:id,nama',

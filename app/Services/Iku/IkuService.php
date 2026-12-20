@@ -110,15 +110,15 @@ class IkuService
             'sasaranIndikator:id,nama,kelompok_indikator_id',
             'sasaranIndikator.kelompokIndikator:id,nama',
             'satuan:id,nama_satuan',
-            'jabatanPic:id,nama_jabatan',
+            'jabatanPic:id,namajab',
             'sumberSistem:id,nama',
             'verifikator:id,nama_unit',
             'dokumenBukti:id,iku_id,nama_dokumen',
         ])->loadCount(['katalogKegiatan', 'ikuUnitKerja']);
 
         $pic = [1 => [], 2 => [], 3 => []];
-        foreach ($iku->jabatanPic->sortBy('nama_jabatan') as $jabatan) {
-            $pic[$jabatan->pivot->level_pic->value][] = $jabatan->nama_jabatan;
+        foreach ($iku->jabatanPic->sortBy('namajab') as $jabatan) {
+            $pic[$jabatan->pivot->level_pic->value][] = $jabatan->namajab;
         }
 
         // Satu query untuk trajektori semua tahun dengan kode IKU yang sama (hindari N+1).
@@ -232,7 +232,7 @@ class IkuService
                 ->orderBy('nama')
                 ->get(['id', 'nama']),
             'satuan' => Satuan::query()->orderBy('nama_satuan')->get(['id', 'nama_satuan']),
-            'jabatan' => Jabatan::query()->orderBy('nama_jabatan')->get(['id', 'nama_jabatan']),
+            'jabatan' => Jabatan::query()->orderBy('namajab')->get(['id', 'namajab']),
             'sumber' => SumberSistem::query()->orderBy('nama')->get(['id', 'nama']),
             'unit' => UnitKerja::query()->orderBy('nama_unit')->get(['id', 'nama_unit']),
         ];

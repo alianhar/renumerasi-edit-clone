@@ -54,8 +54,8 @@ class RemunerasiService
                 ->whereNotNull('jv')
                 ->whereNotNull('grade_remunerasi_id')
                 ->with('gradeRemunerasi:id,nama')
-                ->select(['id', 'nama_jabatan', 'grade_remunerasi_id', 'jv'])
-                ->orderBy('nama_jabatan')
+                ->select(['id', 'namajab', 'grade_remunerasi_id', 'jv'])
+                ->orderBy('namajab')
                 ->limit(self::BATAS_BARIS)
                 ->get()
                 ->map(function (Jabatan $jabatan) use ($setting): array {
@@ -63,7 +63,7 @@ class RemunerasiService
 
                     return [
                         'id' => $jabatan->id,
-                        'nama_jabatan' => $jabatan->nama_jabatan,
+                        'nama_jabatan' => $jabatan->namajab,
                         'grade' => $jabatan->gradeRemunerasi->nama,
                         'nilai_jv' => $jabatan->jv,
                         'pir' => $setting->pir,
@@ -142,7 +142,7 @@ class RemunerasiService
         }
 
         return [
-            'nama_jabatan' => $jabatan->nama_jabatan,
+            'nama_jabatan' => $jabatan->namajab,
             'grade' => $jabatan->gradeRemunerasi->nama,
             'nilai_jv' => $jabatan->jv,
             'pir' => $setting->pir,
@@ -186,7 +186,7 @@ class RemunerasiService
 
         $jabatan = $this->jabatanUntukSimulasi($jabatanId);
         $hasil = $this->simulasi($aktor, $jabatanId, $statusBkd, $isian);
-        $namaSkenario = trim((string) $namaSkenario) ?: 'Simulasi '.$aktor->label().' - '.$jabatan->nama_jabatan;
+        $namaSkenario = trim((string) $namaSkenario) ?: 'Simulasi '.$aktor->label().' - '.$jabatan->namajab;
 
         $perbandingan = DB::transaction(function () use (
             $userId,
@@ -204,7 +204,7 @@ class RemunerasiService
                 'rubrik_remunerasi_id' => null,
                 'nama_skenario' => $namaSkenario,
                 'aktor' => $aktor->value,
-                'nama_jabatan' => $jabatan->nama_jabatan,
+                'nama_jabatan' => $jabatan->namajab,
                 'grade' => $jabatan->gradeRemunerasi->nama,
                 'isian_iki' => $isian,
                 'hasil' => $hasil,
@@ -214,7 +214,7 @@ class RemunerasiService
                 'nama_skenario' => $namaSkenario,
                 'tahun' => $tahun->tahun,
                 'aktor' => $aktor->value,
-                'nama_jabatan' => $jabatan->nama_jabatan,
+                'nama_jabatan' => $jabatan->namajab,
             ]);
 
             $perbandingan->setRelation('tahunAnggaran', $tahun);

@@ -87,7 +87,7 @@ class KepegawaianSeeder extends Seeder
             );
 
             $unitAupk = UnitKerja::query()->where('sub_komponen', 'AUPK')->first();
-            $jabatanKabiro = Jabatan::query()->where('nama_jabatan', 'like', '%Kepala Biro%')->first() ?? Jabatan::query()->first();
+            $jabatanKabiro = Jabatan::query()->where('namajab', 'like', '%Kepala Biro%')->first() ?? Jabatan::query()->first();
             $jabatanPelaksana = Jabatan::query()->where('id', '!=', $jabatanKabiro?->id)->first() ?? $jabatanKabiro;
 
             // 5. Profile Pegawai

@@ -23,9 +23,10 @@
       url: urls.urlData,
       bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
-        { data: 'kode_jabatan', render: App.table.text },
-        { data: 'nama_jabatan', render: App.table.text },
-        { data: 'grade', render: App.table.text },
+        { data: 'kodejab', responsivePriority: 2, className: 'font-mono whitespace-nowrap', defaultContent: '', render: App.table.text },
+        { data: 'namajab', responsivePriority: 1, render: App.table.text },
+        { data: 'klasifikasi', responsivePriority: 3, defaultContent: '', render: App.table.text },
+        { data: 'grade', responsivePriority: 4, defaultContent: '', render: App.table.text },
         {
           data: 'jv',
           className: 'ds-num dt-body-left',
@@ -62,7 +63,7 @@
       App.form.fill(form, row);
       form.dataset.mode = 'edit';
       form.dataset.id = row.id;
-      App.modal.open(modal, { title: 'Ubah Jabatan: ' + row.nama_jabatan, trigger: this });
+      App.modal.open(modal, { title: 'Ubah Jabatan: ' + row.namajab, trigger: this });
     });
 
     $(root).on('click', '[data-action="delete"]', function () {
@@ -70,7 +71,7 @@
       if (!row) {
         return;
       }
-      App.notify.confirmDelete('jabatan "' + row.nama_jabatan + '"').then(function (ok) {
+      App.notify.confirmDelete('jabatan "' + row.namajab + '"').then(function (ok) {
         if (!ok) {
           return;
         }

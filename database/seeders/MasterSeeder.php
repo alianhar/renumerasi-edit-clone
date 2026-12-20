@@ -24,7 +24,7 @@ class MasterSeeder extends Seeder
     /** file JSON => [model, kolom kunci alami] */
     private const SOURCES = [
         'unit_kerja.json' => [UnitKerja::class, 'sub_komponen'],
-        'jabatan.json' => [Jabatan::class, 'kode_jabatan'],
+        'jabatan.json' => [Jabatan::class, 'kodejab'],
         'satuan.json' => [Satuan::class, 'nama_satuan'],
         'sumber_sistem.json' => [SumberSistem::class, 'nama'],
         'kelompok_indikator.json' => [KelompokIndikator::class, 'nama'],
