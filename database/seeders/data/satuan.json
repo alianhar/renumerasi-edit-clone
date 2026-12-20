@@ -1,5 +1,297 @@
 [
   {
+    "nama_satuan": "Tahun",
+    "keterangan": "Tahun"
+  },
+  {
+    "nama_satuan": "Bulan",
+    "keterangan": "Bulan"
+  },
+  {
+    "nama_satuan": "Hari",
+    "keterangan": "Hari"
+  },
+  {
+    "nama_satuan": "Keg",
+    "keterangan": "Kegiatan"
+  },
+  {
+    "nama_satuan": "Set",
+    "keterangan": "Set"
+  },
+  {
+    "nama_satuan": "Kali",
+    "keterangan": "Kali"
+  },
+  {
+    "nama_satuan": "Org",
+    "keterangan": "Orang"
+  },
+  {
+    "nama_satuan": "Eks",
+    "keterangan": "Eksemplar"
+  },
+  {
+    "nama_satuan": "Unit",
+    "keterangan": "Unit"
+  },
+  {
+    "nama_satuan": "Smt",
+    "keterangan": "Semester"
+  },
+  {
+    "nama_satuan": "Jpl",
+    "keterangan": "Jam Pelajaran"
+  },
+  {
+    "nama_satuan": "Paket",
+    "keterangan": "Paket"
+  },
+  {
+    "nama_satuan": "Pcs",
+    "keterangan": "Pcs"
+  },
+  {
+    "nama_satuan": "Lbr",
+    "keterangan": "Lembar"
+  },
+  {
+    "nama_satuan": "Kotak",
+    "keterangan": "Kotak"
+  },
+  {
+    "nama_satuan": "m2",
+    "keterangan": "Meter Persegi"
+  },
+  {
+    "nama_satuan": "Kg",
+    "keterangan": "Kilogram"
+  },
+  {
+    "nama_satuan": "Ltr",
+    "keterangan": "Liter"
+  },
+  {
+    "nama_satuan": "Ons",
+    "keterangan": "ons"
+  },
+  {
+    "nama_satuan": "Buah",
+    "keterangan": "Buah"
+  },
+  {
+    "nama_satuan": "OK",
+    "keterangan": "Orang/Kali"
+  },
+  {
+    "nama_satuan": "OH",
+    "keterangan": "Orang/Hari"
+  },
+  {
+    "nama_satuan": "Prt",
+    "keterangan": "Pertemuan"
+  },
+  {
+    "nama_satuan": "SKS",
+    "keterangan": "Satuan Kredit Semester"
+  },
+  {
+    "nama_satuan": "Botol",
+    "keterangan": "Botol"
+  },
+  {
+    "nama_satuan": "Bks",
+    "keterangan": "Bungkus"
+  },
+  {
+    "nama_satuan": "Krtn",
+    "keterangan": "Karton"
+  },
+  {
+    "nama_satuan": "Kls",
+    "keterangan": "Kelas"
+  },
+  {
+    "nama_satuan": "Ruang",
+    "keterangan": "Ruang"
+  },
+  {
+    "nama_satuan": "PP",
+    "keterangan": "Pulang Pergi"
+  },
+  {
+    "nama_satuan": "Ter",
+    "keterangan": "Terbit"
+  },
+  {
+    "nama_satuan": "Prod",
+    "keterangan": "Prodi"
+  },
+  {
+    "nama_satuan": "UT",
+    "keterangan": "Unit/Tahun"
+  },
+  {
+    "nama_satuan": "Mlm",
+    "keterangan": "Malam"
+  },
+  {
+    "nama_satuan": "OM",
+    "keterangan": "Orang/Malam"
+  },
+  {
+    "nama_satuan": "Rim",
+    "keterangan": "RIM"
+  },
+  {
+    "nama_satuan": "Pac",
+    "keterangan": "Pac"
+  },
+  {
+    "nama_satuan": "Mhs",
+    "keterangan": "Mahasiswa"
+  },
+  {
+    "nama_satuan": "Sesi",
+    "keterangan": "Sesi"
+  },
+  {
+    "nama_satuan": "Hal",
+    "keterangan": "Halaman"
+  },
+  {
+    "nama_satuan": "Watt",
+    "keterangan": "Watt"
+  },
+  {
+    "nama_satuan": "Kasus",
+    "keterangan": "Kasus"
+  },
+  {
+    "nama_satuan": "OJ",
+    "keterangan": "Orang/JPL"
+  },
+  {
+    "nama_satuan": "Jdl",
+    "keterangan": "Judul"
+  },
+  {
+    "nama_satuan": "Oter",
+    "keterangan": "Orang/Terbitan"
+  },
+  {
+    "nama_satuan": "OP",
+    "keterangan": "Orang/Paket"
+  },
+  {
+    "nama_satuan": "OT",
+    "keterangan": "Orang/Tahun"
+  },
+  {
+    "nama_satuan": "OB",
+    "keterangan": "Orang/Bulan"
+  },
+  {
+    "nama_satuan": "OU",
+    "keterangan": "Orang/Unit"
+  },
+  {
+    "nama_satuan": "Kalng",
+    "keterangan": "Kaleng"
+  },
+  {
+    "nama_satuan": "Buku",
+    "keterangan": "Buku"
+  },
+  {
+    "nama_satuan": "Edisi",
+    "keterangan": "Edisi"
+  },
+  {
+    "nama_satuan": "OJL",
+    "keterangan": "Orang/Judul"
+  },
+  {
+    "nama_satuan": "Tayang",
+    "keterangan": "Tayang"
+  },
+  {
+    "nama_satuan": "Cab",
+    "keterangan": "Cabang"
+  },
+  {
+    "nama_satuan": "Soal",
+    "keterangan": "Soal"
+  },
+  {
+    "nama_satuan": "lapor",
+    "keterangan": "laporan"
+  },
+  {
+    "nama_satuan": "ml",
+    "keterangan": "Mili Liter"
+  },
+  {
+    "nama_satuan": "gr",
+    "keterangan": "Gram"
+  },
+  {
+    "nama_satuan": "Nas",
+    "keterangan": "Naskah"
+  },
+  {
+    "nama_satuan": "Lokasi",
+    "keterangan": "Lokasi"
+  },
+  {
+    "nama_satuan": "Galon",
+    "keterangan": "Galon"
+  },
+  {
+    "nama_satuan": "Lusin",
+    "keterangan": "Lusin"
+  },
+  {
+    "nama_satuan": "Box",
+    "keterangan": "Box"
+  },
+  {
+    "nama_satuan": "Jld",
+    "keterangan": "Jilit"
+  },
+  {
+    "nama_satuan": "UB",
+    "keterangan": "Unit / Bulan"
+  },
+  {
+    "nama_satuan": "Mobil",
+    "keterangan": "Mobil"
+  },
+  {
+    "nama_satuan": "BH",
+    "keterangan": "Buah"
+  },
+  {
+    "nama_satuan": "Kelas",
+    "keterangan": "Kelas"
+  },
+  {
+    "nama_satuan": "Lulus",
+    "keterangan": "Lulus"
+  },
+  {
+    "nama_satuan": "Kmr",
+    "keterangan": "Kamar"
+  },
+  {
+    "nama_satuan": "AKT",
+    "keterangan": "ANGKATAN"
+  },
+  {
+    "nama_satuan": "Jam",
+    "keterangan": "Jam"
+  },
+  {
     "nama_satuan": "Persen (%)",
     "keterangan": "Persentase. Juga dipakai untuk persentase capaian target peringkat."
   },
@@ -50,10 +342,6 @@
   {
     "nama_satuan": "Kontribusi/Lulusan",
     "keterangan": "Jumlah kontribusi atau lulusan."
-  },
-  {
-    "nama_satuan": "Bulan",
-    "keterangan": "Lama waktu dalam bulan. Semakin kecil semakin baik (mis. masa tunggu lulusan)."
   },
   {
     "nama_satuan": "Peringkat",

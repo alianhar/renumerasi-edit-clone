@@ -16,6 +16,7 @@ use App\Models\Jabatan;
 use App\Models\KelompokIndikator;
 use App\Models\PangkatGolongan;
 use App\Models\SasaranIndikator;
+use App\Models\Satuan;
 use App\Models\SifatKomponen;
 use App\Models\SubIki;
 use App\Models\TahunAnggaran;
@@ -45,6 +46,7 @@ class SeederTest extends TestCase
         $this->assertSame(4, TahunAnggaran::count());
         $this->assertSame(18, UnitKerja::count());
         $this->assertSame(13, PangkatGolongan::count());
+        $this->assertSame(87, Satuan::count());
         $this->assertSame(3, KelompokIndikator::count());
         $this->assertSame(21, SasaranIndikator::count());
         $this->assertSame(6, SifatKomponen::count());
@@ -160,11 +162,22 @@ class SeederTest extends TestCase
         $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
     }
 
+    public function test_satuan_reference_uses_simpra_mstsatuan_and_keeps_iku_units(): void
+    {
+        $this->assertSame('Satuan Kredit Semester', Satuan::where('nama_satuan', 'SKS')->value('keterangan'));
+        $this->assertSame('Kegiatan', Satuan::where('nama_satuan', 'Keg')->value('keterangan'));
+        $this->assertSame(1, Satuan::where('nama_satuan', 'Set')->count());
+        $this->assertSame(1, Satuan::where('nama_satuan', 'Bks')->count());
+        $this->assertSame('Persen (%)', Satuan::where('nama_satuan', 'Persen (%)')->value('nama_satuan'));
+        $this->assertSame(0, Iku::whereNull('satuan_id')->count());
+    }
+
     public function test_pangkat_golongan_reference_uses_simpra_pangkat_data(): void
     {
         $this->assertSame('Penata Muda', PangkatGolongan::where('kode', 'III/a')->value('nama_pangkat'));
         $this->assertSame('Pembina Utama Muda', PangkatGolongan::where('kode', 'IV/c')->value('nama_pangkat'));
         $this->assertSame(13, PangkatGolongan::count());
+        $this->assertSame(87, Satuan::count());
         $this->assertSame(0, PangkatGolongan::where('kode', 'I/a')->count());
     }
 
