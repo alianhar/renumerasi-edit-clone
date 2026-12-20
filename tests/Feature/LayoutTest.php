@@ -97,6 +97,8 @@ class LayoutTest extends TestCase
             $this->assertContains($rute, $ruteMaster);
         }
 
+        $this->assertNotContains('master.golongan-pangkat.index', $ruteMaster, 'Menu Golongan Pangkat duplikat sudah dihapus');
+
         $this->assertNull($menu->firstWhere('label', 'Pengguna'), 'Grup Pengguna dipindah ke menu profil di header');
     }
 

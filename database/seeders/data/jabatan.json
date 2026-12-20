@@ -1,294 +1,132 @@
 [
   {
-    "kodejab": "J001",
-    "namajab": "Wakil Rektor Bidang AUPK"
+    "kode_jabatan": "JB1",
+    "nama_jabatan": "Rektor",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J002",
-    "namajab": "Kepala Biro AUPK"
+    "kode_jabatan": "JB2",
+    "nama_jabatan": "Wakil Rektor I Bidang Akademik Dan Kerjasama",
+    "klasifikasi": "STRUKTURAL"
   },
   {
-    "kodejab": "J003",
-    "namajab": "Dekan Fakultas"
+    "kode_jabatan": "JB3",
+    "nama_jabatan": "Wakil Rektor II Bidang Perencanaan Keuangan Dan Umum",
+    "klasifikasi": "STRUKTURAL"
   },
   {
-    "kodejab": "J004",
-    "namajab": "Direktur Pascasarjana"
+    "kode_jabatan": "JB4",
+    "nama_jabatan": "Wakil Rektor III Bidang Kemahasiswaan",
+    "klasifikasi": "STRUKTURAL"
   },
   {
-    "kodejab": "J005",
-    "namajab": "Ketua Tim Keuangan & Akuntansi"
+    "kode_jabatan": "JB5",
+    "nama_jabatan": "Kepala Biro Administrasi Umum Perencanaan Keuangan",
+    "klasifikasi": "STRUKTURAL"
   },
   {
-    "kodejab": "J006",
-    "namajab": "Ketua Tim Perencanaan"
+    "kode_jabatan": "JB6",
+    "nama_jabatan": "Kepala Biro AAKK",
+    "klasifikasi": "STRUKTURAL"
   },
   {
-    "kodejab": "J007",
-    "namajab": "Wakil Dekan II"
+    "kode_jabatan": "JB7",
+    "nama_jabatan": "Dekan",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J008",
-    "namajab": "Wakil Direktur II Pascasarjana"
+    "kode_jabatan": "JB8",
+    "nama_jabatan": "Wakil Dekan I Bidang Akademik Dan Kerjasama",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J009",
-    "namajab": "Bendahara Penerimaan"
+    "kode_jabatan": "JB9",
+    "nama_jabatan": "Wakil Dekan II Bidang Perencanaan Keuangan Dan Umum",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J010",
-    "namajab": "Ketua UPZ / Lembaga Wakaf UINSU"
+    "kode_jabatan": "JB11",
+    "nama_jabatan": "Kepala Pusat",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J011",
-    "namajab": "Pengelola UPZ UINSU"
+    "kode_jabatan": "JB12",
+    "nama_jabatan": "Ketua Lembaga",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J012",
-    "namajab": "Pengelola Nazhir Wakaf"
+    "kode_jabatan": "JB13",
+    "nama_jabatan": "Kepala Bagian",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J013",
-    "namajab": "Kepala UPT Pusat Pengembangan Bisnis (Pusbangnis)"
+    "kode_jabatan": "JB14",
+    "nama_jabatan": "Pejabat Pembuat Komitmen",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J014",
-    "namajab": "Sekretaris Pusbangnis"
+    "kode_jabatan": "JB15",
+    "nama_jabatan": "Koordinator",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J015",
-    "namajab": "Ketua Tim BMN & Rumah Tangga"
+    "kode_jabatan": "JB16",
+    "nama_jabatan": "Sub Koordinator",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J016",
-    "namajab": "Manajer Unit Usaha BLU"
+    "kode_jabatan": "JB17",
+    "nama_jabatan": "Sekretaris",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J017",
-    "namajab": "Bendahara Pengeluaran/Penerimaan BLU"
+    "kode_jabatan": "JB18",
+    "nama_jabatan": "Direktur",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J018",
-    "namajab": "Ketua SPI"
+    "kode_jabatan": "JB19",
+    "nama_jabatan": "Ketua Prodi",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J019",
-    "namajab": "Bendahara BLU"
+    "kode_jabatan": "JB20",
+    "nama_jabatan": "Sekretaris Prodi",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J020",
-    "namajab": "Ketua LPM"
+    "kode_jabatan": "JB21",
+    "nama_jabatan": "Kepala Bagian Tata Usaha",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J021",
-    "namajab": "Ketua Tim OKH"
+    "kode_jabatan": "JB22",
+    "nama_jabatan": "Bendahara Penerimaan",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J022",
-    "namajab": "Sekretaris LPM"
+    "kode_jabatan": "JB23",
+    "nama_jabatan": "Bendahara Pengeluaran",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J023",
-    "namajab": "Kepala Bagian TU"
+    "kode_jabatan": "JB24",
+    "nama_jabatan": "Bendahara Pengeluaran Pembantu",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J024",
-    "namajab": "Kepala Biro AAKK"
+    "kode_jabatan": "JB25",
+    "nama_jabatan": "Kuasa Penggunaan Anggaran",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J025",
-    "namajab": "Kepala Bagian Akademik"
+    "kode_jabatan": "JB26",
+    "nama_jabatan": "Ppspm",
+    "klasifikasi": null
   },
   {
-    "kodejab": "J026",
-    "namajab": "Kepala UPT PTIPD"
-  },
-  {
-    "kodejab": "J027",
-    "namajab": "Sekretaris UPT PTIPD"
-  },
-  {
-    "kodejab": "J028",
-    "namajab": "Koordinator Infrastruktur Jaringan & Keamanan Siber"
-  },
-  {
-    "kodejab": "J029",
-    "namajab": "Wakil Rektor Bidang Akademik"
-  },
-  {
-    "kodejab": "J030",
-    "namajab": "Wakil Rektor Bidang Kemahasiswaan"
-  },
-  {
-    "kodejab": "J031",
-    "namajab": "Ketua Tim Admisi"
-  },
-  {
-    "kodejab": "J032",
-    "namajab": "Wakil Dekan I"
-  },
-  {
-    "kodejab": "J033",
-    "namajab": "Wakil Dekan III"
-  },
-  {
-    "kodejab": "J034",
-    "namajab": "Ketua Program Studi"
-  },
-  {
-    "kodejab": "J035",
-    "namajab": "Tim Taskforce Pembukaan Prodi"
-  },
-  {
-    "kodejab": "J036",
-    "namajab": "Wakil Rektor Bidang Kerja Sama dan Pengembangan Lembaga"
-  },
-  {
-    "kodejab": "J037",
-    "namajab": "Kepala Pusat Layanan Internasional"
-  },
-  {
-    "kodejab": "J038",
-    "namajab": "Koordinator International Office"
-  },
-  {
-    "kodejab": "J039",
-    "namajab": "Kepala Pusat Kemahasiswaan"
-  },
-  {
-    "kodejab": "J040",
-    "namajab": "Koordinator Kemahasiswaan & MBKM"
-  },
-  {
-    "kodejab": "J041",
-    "namajab": "Kepala Bagian Akademik & Kemahasiswaan"
-  },
-  {
-    "kodejab": "J042",
-    "namajab": "Pengelola Beasiswa"
-  },
-  {
-    "kodejab": "J043",
-    "namajab": "Kepala Pusat Audit & Pengendalian Mutu"
-  },
-  {
-    "kodejab": "J044",
-    "namajab": "Kepala Pusat Pengembangan Standar Mutu"
-  },
-  {
-    "kodejab": "J045",
-    "namajab": "Kepala Lab"
-  },
-  {
-    "kodejab": "J046",
-    "namajab": "Ketua UPM Fakultas"
-  },
-  {
-    "kodejab": "J047",
-    "namajab": "Ketua GKM Prodi"
-  },
-  {
-    "kodejab": "J048",
-    "namajab": "Ketua LP2M"
-  },
-  {
-    "kodejab": "J049",
-    "namajab": "Kepala Pusat Pengembangan Kurikulum LPM"
-  },
-  {
-    "kodejab": "J050",
-    "namajab": "Sekretaris LP2M"
-  },
-  {
-    "kodejab": "J051",
-    "namajab": "Kepala Pusat Penelitian & Publikasi Ilmiah"
-  },
-  {
-    "kodejab": "J052",
-    "namajab": "Kepala UPT Perpustakaan"
-  },
-  {
-    "kodejab": "J053",
-    "namajab": "Kepala Pusat Publikasi Ilmiah & HAKI"
-  },
-  {
-    "kodejab": "J054",
-    "namajab": "Pengelola Rumah Jurnal UINSU"
-  },
-  {
-    "kodejab": "J055",
-    "namajab": "Kepala Pusat Pengabdian kepada Masyarakat"
-  },
-  {
-    "kodejab": "J056",
-    "namajab": "Koordinator Layanan Perpustakaan & Repository"
-  },
-  {
-    "kodejab": "J057",
-    "namajab": "Pustakawan Madya/Muda"
-  },
-  {
-    "kodejab": "J058",
-    "namajab": "Kepala Pusat Karier & Alumni (CDCC)"
-  },
-  {
-    "kodejab": "J059",
-    "namajab": "Ketua LSP UINSU"
-  },
-  {
-    "kodejab": "J060",
-    "namajab": "Kepala UPT Pusat Bahasa"
-  },
-  {
-    "kodejab": "J061",
-    "namajab": "Pengurus LSP UINSU"
-  },
-  {
-    "kodejab": "J062",
-    "namajab": "Sekretaris UPT Pusat Bahasa"
-  },
-  {
-    "kodejab": "J063",
-    "namajab": "Pengurus IKA UINSU"
-  },
-  {
-    "kodejab": "J064",
-    "namajab": "Ketua Tim Kerja Sama & Kelembagaan"
-  },
-  {
-    "kodejab": "J065",
-    "namajab": "Kepala UPT Ma'had Al-Jami'ah"
-  },
-  {
-    "kodejab": "J066",
-    "namajab": "Kepala Rumah Moderasi Beragama"
-  },
-  {
-    "kodejab": "J067",
-    "namajab": "Sekretaris UPT Ma'had"
-  },
-  {
-    "kodejab": "J068",
-    "namajab": "Koordinator Tahfidz & Ibadah Ma'had"
-  },
-  {
-    "kodejab": "J069",
-    "namajab": "Sekretaris SPI"
-  },
-  {
-    "kodejab": "J070",
-    "namajab": "Pengelola LBH UINSU"
-  },
-  {
-    "kodejab": "J071",
-    "namajab": "Kepala Pusat Pemeringkatan & Reputasi LPM"
-  },
-  {
-    "kodejab": "J072",
-    "namajab": "Wakil Direktur I Pascasarjana"
-  },
-  {
-    "kodejab": "J073",
-    "namajab": "Ketua Tim Admisi & Kerja Sama"
+    "kode_jabatan": "JB.27",
+    "nama_jabatan": "Perencana",
+    "klasifikasi": "STRUKTURAL"
   }
 ]

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Remunerasi;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Master\HapusBanyakRequest;
 use App\Http\Requests\Remunerasi\SimpanGradeRemunerasiRequest;
 use App\Models\GradeRemunerasi;
 use App\Services\Remunerasi\GradeRemunerasiService;
@@ -48,6 +49,15 @@ class GradeRemunerasiController extends Controller
         $grade = $this->service->ubah($gradeRemunerasi, $request->validated());
 
         return $this->success("Perubahan grade \"{$grade->nama}\" berhasil disimpan.", ['id' => $grade->id]);
+    }
+
+    public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
+    {
+        Gate::authorize('deleteAny', GradeRemunerasi::class);
+
+        $jumlah = $this->service->hapusBanyak($request->validated('ids'));
+
+        return $this->success("{$jumlah} grade berhasil dihapus.", ['jumlah' => $jumlah]);
     }
 
     public function destroy(GradeRemunerasi $gradeRemunerasi): JsonResponse

@@ -21,11 +21,11 @@
     var list = App.table.create('#tabel-sifat-komponen', {
       url: urls.urlData,
       columns: [
-        { data: 'nama_komponen', responsivePriority: 1, render: App.table.text },
+        { data: 'nama_komponen', responsivePriority: 1, className: 'dt-body-center', render: App.table.text },
         {
           data: 'jumlah_dipakai',
           responsivePriority: 2,
-          className: 'ds-num whitespace-nowrap',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           render: function (n, type) {
             return type === 'display' ? App.table.esc(n) + ' IKI/Sub' : Number(n);
           }
@@ -35,6 +35,7 @@
           responsivePriority: 1,
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);
           }

@@ -6,7 +6,6 @@ use App\Enums\AktorIki;
 use App\Enums\LevelPic;
 use App\Enums\Polaritas;
 use App\Models\AppSetting;
-use App\Models\GolonganPangkat;
 use App\Models\GradeRemunerasi;
 use App\Models\Iki;
 use App\Models\IkiIku;
@@ -14,8 +13,12 @@ use App\Models\Iku;
 use App\Models\IkuJabatan;
 use App\Models\IkuUnitKerja;
 use App\Models\Jabatan;
+use App\Models\JenisKepegawaian;
+use App\Models\KategoriPegawai;
 use App\Models\KelompokIndikator;
+use App\Models\PangkatGolongan;
 use App\Models\SasaranIndikator;
+use App\Models\Satuan;
 use App\Models\SifatKomponen;
 use App\Models\SubIki;
 use App\Models\TahunAnggaran;
@@ -44,6 +47,10 @@ class SeederTest extends TestCase
     {
         $this->assertSame(4, TahunAnggaran::count());
         $this->assertSame(18, UnitKerja::count());
+        $this->assertSame(13, PangkatGolongan::count());
+        $this->assertSame(79, Satuan::count());
+        $this->assertSame(3, JenisKepegawaian::count());
+        $this->assertSame(2, KategoriPegawai::count());
         $this->assertSame(3, KelompokIndikator::count());
         $this->assertSame(21, SasaranIndikator::count());
         $this->assertSame(6, SifatKomponen::count());
@@ -82,9 +89,9 @@ class SeederTest extends TestCase
     public function test_iku_has_pic_on_three_levels(): void
     {
         $iku = $this->iku('IKU.UINSU.01', 2026);
-        $pic1 = $iku->jabatanPic()->wherePivot('level_pic', LevelPic::Pic1->value)->pluck('namajab');
+        $pic1 = $iku->jabatanPic()->wherePivot('level_pic', LevelPic::Pic1->value)->pluck('nama_jabatan');
 
-        $this->assertSame(['Wakil Rektor Bidang AUPK'], $pic1->all());
+        $this->assertSame(['Wakil Rektor I Bidang Akademik Dan Kerjasama'], $pic1->all());
         $this->assertSame(
             [1, 2, 3],
             IkuJabatan::where('iku_id', $iku->id)->distinct()->orderBy('level_pic')->pluck('level_pic')
@@ -152,9 +159,37 @@ class SeederTest extends TestCase
         $this->assertSame('200.00', $setting->p2_plafon_persen);
         $this->assertSame(7, GradeRemunerasi::count());
         $this->assertSame(4, Jabatan::whereNotNull('jv')->count());
-        $this->assertSame('3000.0000', Jabatan::where('namajab', 'Rektor')->value('jv'));
-        $this->assertSame('Grade 17', Jabatan::where('namajab', 'Rektor')->firstOrFail()->gradeRemunerasi->nama);
+        $this->assertSame('3000.0000', Jabatan::where('nama_jabatan', 'Rektor')->value('jv'));
+        $this->assertSame('Grade 17', Jabatan::where('nama_jabatan', 'Rektor')->firstOrFail()->gradeRemunerasi->nama);
+        $this->assertSame(6, Jabatan::where('klasifikasi', 'STRUKTURAL')->count());
+        $this->assertSame(0, Jabatan::whereNotNull('klasifikasi')->whereNotIn('klasifikasi', ['STRUKTURAL', 'FUNGSIONAL'])->count());
         $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
+    }
+
+    public function test_jenis_dan_kategori_pegawai_are_seeded(): void
+    {
+        $this->assertEqualsCanonicalizing(['PNS', 'P3K', 'Non-PNS'], JenisKepegawaian::pluck('nama')->all());
+        $this->assertEqualsCanonicalizing(['Dosen', 'Tendik'], KategoriPegawai::pluck('nama')->all());
+    }
+
+    public function test_satuan_reference_uses_standard_units_and_keeps_iku_units(): void
+    {
+        $this->assertSame('Satuan massa 1.000 gram.', Satuan::where('nama_satuan', 'Kilogram (kg)')->value('keterangan'));
+        $this->assertSame('Satuan per gulung.', Satuan::where('nama_satuan', 'Roll')->value('keterangan'));
+        $this->assertSame(79, Satuan::count());
+        $this->assertSame(1, Satuan::where('nama_satuan', 'Set')->count());
+        $this->assertSame(0, Satuan::where('nama_satuan', 'Bks')->count());
+        $this->assertNotNull(Satuan::where('nama_satuan', 'Persen (%)')->first());
+        $this->assertNotNull(Satuan::where('nama_satuan', 'Satuan Kredit Semester (SKS)')->first());
+        $this->assertSame(0, Iku::whereNull('satuan_id')->count());
+    }
+
+    public function test_pangkat_golongan_reference_uses_simpra_pangkat_data(): void
+    {
+        $this->assertSame('Penata Muda', PangkatGolongan::where('kode', 'III/a')->value('nama_pangkat'));
+        $this->assertSame('Pembina Utama Muda', PangkatGolongan::where('kode', 'IV/c')->value('nama_pangkat'));
+        $this->assertSame(13, PangkatGolongan::count());
+        $this->assertSame(0, PangkatGolongan::where('kode', 'I/a')->count());
     }
 
     public function test_rubrik_structure_endpoint_returns_seeded_iki_for_each_actor(): void
@@ -221,7 +256,7 @@ class SeederTest extends TestCase
 
     public function test_primary_keys_are_uuid_v7(): void
     {
-        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first(), GradeRemunerasi::first(), AppSetting::first(), GolonganPangkat::factory()->create()] as $model) {
+        foreach ([User::first(), UnitKerja::first(), Iku::first(), Iki::first(), IkuJabatan::first(), Jabatan::first(), GradeRemunerasi::first(), AppSetting::first(), PangkatGolongan::first()] as $model) {
             $this->assertTrue(Str::isUuid($model->getKey(), 7), $model::class.' id bukan UUIDv7');
         }
     }
@@ -237,7 +272,7 @@ class SeederTest extends TestCase
     private function tableCounts(): array
     {
         $tables = [
-            'users', 'tahun_anggaran', 'unit_kerja', 'jabatan', 'satuan', 'sumber_sistem', 'kelompok_indikator',
+            'users', 'tahun_anggaran', 'unit_kerja', 'jabatan', 'pangkat_golongan', 'jenis_kepegawaian', 'kategori_pegawai', 'satuan', 'sumber_sistem', 'kelompok_indikator',
             'sasaran_indikator', 'iku', 'iku_unit_kerja', 'katalog_kegiatan', 'verifikator', 'iku_sumber_sistem',
             'dokumen_bukti', 'iku_jabatan', 'sifat_komponen', 'iki', 'sub_iki', 'iki_sistem_bukti', 'iki_iku',
             'kebijakan_remunerasi', 'jabatan_remunerasi', 'grade_remunerasi', 'rubrik_remunerasi',

@@ -51,6 +51,20 @@
     return type === 'display' ? esc(data) : data;
   }
 
+  var BADGE_TONES = {
+    primary: 'ds-badge-primary',
+    success: 'ds-badge-success',
+    warning: 'ds-badge-warning',
+    error: 'ds-badge-error',
+    neutral: 'ds-badge-neutral'
+  };
+
+  /** Badge status pendek berwarna; label selalu di-escape. extraClass opsional untuk kelas tambahan. */
+  function badge(label, tone, extraClass) {
+    return '<span class="ds-badge ' + (BADGE_TONES[tone] || BADGE_TONES.neutral) +
+      (extraClass ? ' ' + extraClass : '') + '">' + esc(label) + '</span>';
+  }
+
   /**
    * Tombol aksi baris berlabel teks + ikon. names: ['view', 'edit', 'delete'].
    * hrefs (opsional): { edit: '/iku/1/ubah' } -> aksi itu dirender sebagai tautan <a> ke halaman lain.
@@ -114,6 +128,16 @@
             esc(id) + '" aria-label="Pilih baris ini"' + (selected.has(id) ? ' checked' : '') + '></label>';
         }
       });
+    }
+
+    if (bulkDelete) {
+      var headerRow = el.querySelector('thead tr');
+      if (headerRow) {
+        var bulkHeader = document.createElement('th');
+        bulkHeader.className = 'ds-bulk-cell';
+        bulkHeader.scope = 'col';
+        headerRow.insertBefore(bulkHeader, headerRow.firstChild);
+      }
     }
 
     var order = options.order || [[0, 'asc']];
@@ -450,5 +474,5 @@
     };
   }
 
-  App.table = { create: create, esc: esc, text: text, actions: actions };
+  App.table = { create: create, esc: esc, text: text, badge: badge, actions: actions };
 })(window.jQuery);

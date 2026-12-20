@@ -27,26 +27,24 @@ class KepegawaianSeeder extends Seeder
         }
 
         DB::transaction(function (): void {
-            // 1. Pangkat & Golongan (PNS I/a - IV/e)
-            $pangkatList = [
-                ['I/a', 'Juru Muda'], ['I/b', 'Juru Muda Tk. I'], ['I/c', 'Juru'], ['I/d', 'Juru Tk. I'],
-                ['II/a', 'Pengatur Muda'], ['II/b', 'Pengatur Muda Tk. I'], ['II/c', 'Pengatur'], ['II/d', 'Pengatur Tk. I'],
-                ['III/a', 'Penata Muda'], ['III/b', 'Penata Muda Tk. I'], ['III/c', 'Penata'], ['III/d', 'Penata Tk. I'],
-                ['IV/a', 'Pembina'], ['IV/b', 'Pembina Tk. I'], ['IV/c', 'Pembina Utama Muda'], ['IV/d', 'Pembina Utama Madya'], ['IV/e', 'Pembina Utama'],
-            ];
-            $pangkatMap = [];
-            foreach ($pangkatList as [$kode, $nama]) {
-                $pangkatMap[$kode] = PangkatGolongan::query()->updateOrCreate(['kode' => $kode], ['nama_pangkat' => $nama]);
+            // 1. Pangkat & Golongan mengikuti master referensi dari Simpra (MasterSeeder).
+            $pangkatMap = PangkatGolongan::query()->get()->keyBy('kode');
+            foreach (['IV/c', 'III/d', 'III/b', 'III/a', 'III/c'] as $kode) {
+                if (! $pangkatMap->has($kode)) {
+                    throw new RuntimeException("Seeder: pangkat golongan '{$kode}' tidak ditemukan. Jalankan MasterSeeder terlebih dahulu.");
+                }
             }
 
-            // 2. Jenis Kepegawaian
-            $pns = JenisKepegawaian::query()->updateOrCreate(['nama' => 'PNS']);
-            JenisKepegawaian::query()->updateOrCreate(['nama' => 'P3K']);
-            JenisKepegawaian::query()->updateOrCreate(['nama' => 'Non-PNS']);
+            // 2. Jenis Kepegawaian & Kategori Pegawai dari master referensi (MasterSeeder).
+            $pns = JenisKepegawaian::query()->where('nama', 'PNS')->first();
+            if (! $pns) {
+                throw new RuntimeException("Seeder: jenis kepegawaian 'PNS' tidak ditemukan. Jalankan MasterSeeder terlebih dahulu.");
+            }
 
-            // 3. Kategori Pegawai
-            KategoriPegawai::query()->updateOrCreate(['nama' => 'Dosen']);
-            $tendik = KategoriPegawai::query()->updateOrCreate(['nama' => 'Tendik']);
+            $tendik = KategoriPegawai::query()->where('nama', 'Tendik')->first();
+            if (! $tendik) {
+                throw new RuntimeException("Seeder: kategori pegawai 'Tendik' tidak ditemukan. Jalankan MasterSeeder terlebih dahulu.");
+            }
 
             // 4. UNOR (pohon 4 level bercabang via parent_id)
             $kemenag = Unor::query()->updateOrCreate(
@@ -86,8 +84,8 @@ class KepegawaianSeeder extends Seeder
                 ['nama' => 'Fakultas Sains dan Teknologi (FST)', 'jenis_unor' => 'Eselon II', 'level' => 3, 'parent_id' => $uinsu->id],
             );
 
-            $unitAupk = UnitKerja::query()->where('sub_komponen', 'AUPK')->first();
-            $jabatanKabiro = Jabatan::query()->where('namajab', 'like', '%Kepala Biro%')->first() ?? Jabatan::query()->first();
+            $unitAupk = UnitKerja::query()->orderBy('kode_unit')->first();
+            $jabatanKabiro = Jabatan::query()->where('nama_jabatan', 'like', '%Kepala Biro%')->first() ?? Jabatan::query()->first();
             $jabatanPelaksana = Jabatan::query()->where('id', '!=', $jabatanKabiro?->id)->first() ?? $jabatanKabiro;
 
             // 5. Profile Pegawai

@@ -1,74 +1,74 @@
 [
   {
-    "sub_komponen": "FPSC",
-    "nama_unit": "Fakultas & Pascasarjana"
+    "kode_unit": "A",
+    "nama_unit": "FAKULTAS DAKWAH DAN KOMUNIKASI"
   },
   {
-    "sub_komponen": "AUPK",
-    "nama_unit": "Biro Administrasi Umum, Perencanaan & Keuangan (AUPK)"
+    "kode_unit": "B",
+    "nama_unit": "FAKULTAS EKONOMI DAN BISNIS ISLAM"
   },
   {
-    "sub_komponen": "TKEU",
-    "nama_unit": "Tim Keuangan dan Pelaporan"
+    "kode_unit": "C",
+    "nama_unit": "FAKULTAS ILMU SOSIAL"
   },
   {
-    "sub_komponen": "AAKK",
-    "nama_unit": "Biro Administrasi Akademik, Kemahasiswaan & Kerja Sama (AAKK)"
+    "kode_unit": "D",
+    "nama_unit": "FAKULTAS ILMU TARBIYAH DAN KEGURUAN"
   },
   {
-    "sub_komponen": "LP2M",
-    "nama_unit": "Lembaga Penelitian & Pengabdian kepada Masyarakat (LP2M)"
+    "kode_unit": "E",
+    "nama_unit": "FAKULTAS KESEHATAN MASYARAKAT"
   },
   {
-    "sub_komponen": "BAKD",
-    "nama_unit": "Bagian Akademik"
+    "kode_unit": "F",
+    "nama_unit": "FAKULTAS SAINS DAN TEKNOLOGI"
   },
   {
-    "sub_komponen": "PERP",
-    "nama_unit": "Pusat Perpustakaan"
+    "kode_unit": "G",
+    "nama_unit": "FAKULTAS SYARIAH DAN HUKUM"
   },
   {
-    "sub_komponen": "HUMS",
-    "nama_unit": "Humas"
+    "kode_unit": "H",
+    "nama_unit": "FAKULTAS USHULUDDIN DAN STUDI ISLAM"
   },
   {
-    "sub_komponen": "PUST",
-    "nama_unit": "Pustipada"
+    "kode_unit": "I",
+    "nama_unit": "PASCASARJANA"
   },
   {
-    "sub_komponen": "BMN",
-    "nama_unit": "Barang Milik Negara (BMN)"
+    "kode_unit": "J",
+    "nama_unit": "BIRO/PUSAT/LEMBAGA"
   },
   {
-    "sub_komponen": "PLI",
-    "nama_unit": "Pusat Layanan Internasional"
+    "kode_unit": "K",
+    "nama_unit": "BIDANG AKADEMIK DAN KEMAHASISWAAN"
   },
   {
-    "sub_komponen": "TSDM",
-    "nama_unit": "Tim SDM"
+    "kode_unit": "L",
+    "nama_unit": "INSTITUTIONAL"
   },
   {
-    "sub_komponen": "PSBG",
-    "nama_unit": "Pusat Pengembangan Bisnis"
+    "kode_unit": "M",
+    "nama_unit": "PASCASARJANA SYARIAH DAN HUKUM"
   },
   {
-    "sub_komponen": "TORL",
-    "nama_unit": "Tim Ortala"
+    "kode_unit": "N",
+    "nama_unit": "PASCASARJANA USHULUDDIN DAN STUDI ISLAM"
   },
   {
-    "sub_komponen": "PSBA",
-    "nama_unit": "Pusat Bahasa"
+    "kode_unit": "O",
+    "nama_unit": "PASCASARJANA DAKWAH DAN KOMUNIKASI"
   },
   {
-    "sub_komponen": "TREN",
-    "nama_unit": "Tim Perencanaan"
+    "kode_unit": "P",
+    "nama_unit": "PENELITIAN BOPTN TAHUN 2020"
   },
   {
-    "sub_komponen": "SPI",
-    "nama_unit": "Satuan Pengawasan Internal (SPI)"
+    "kode_unit": "Q",
+    "nama_unit": "PENELITIAN BOPTN TAHUN 2021"
   },
   {
-    "sub_komponen": "TU",
-    "nama_unit": "Tata Usaha"
+    "kode_unit": "R",
+    "nama_unit": "UNIVERSITAS"
   }
 ]

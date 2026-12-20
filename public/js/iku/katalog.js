@@ -22,8 +22,8 @@
       url: urls.urlData,
       order: [[0, 'asc'], [1, 'asc']],
       columns: [
-        { data: 'kode_iku', responsivePriority: 2, className: 'font-mono whitespace-nowrap', render: App.table.text },
-        { data: 'kode_kegiatan', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
+        { data: 'kode_iku', responsivePriority: 2, className: 'font-mono whitespace-nowrap dt-body-center', render: App.table.text },
+        { data: 'kode_kegiatan', responsivePriority: 1, className: 'font-mono whitespace-nowrap dt-body-center', render: App.table.text },
         { data: 'nama_kegiatan', responsivePriority: 3, className: 'min-w-[18rem]', render: App.table.text },
         { data: 'output', responsivePriority: 5, defaultContent: '', render: App.table.text },
         {
@@ -31,6 +31,7 @@
           responsivePriority: 1,
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return terkunci ? '' : App.table.actions(id, ['edit', 'delete']);
           }

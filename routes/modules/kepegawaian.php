@@ -13,6 +13,7 @@ Route::prefix('kepegawaian')->name('kepegawaian.')->group(function () {
     Route::get('/pangkat-golongan/data', [PangkatGolonganController::class, 'data'])->name('pangkat.data');
     Route::post('/pangkat-golongan', [PangkatGolonganController::class, 'store'])->name('pangkat.store');
     Route::put('/pangkat-golongan/{pangkatGolongan}', [PangkatGolonganController::class, 'update'])->name('pangkat.update')->whereUuid('pangkatGolongan');
+    Route::delete('/pangkat-golongan/hapus-banyak', [PangkatGolonganController::class, 'hapusBanyak'])->name('pangkat.hapus-banyak');
     Route::delete('/pangkat-golongan/{pangkatGolongan}', [PangkatGolonganController::class, 'destroy'])->name('pangkat.destroy')->whereUuid('pangkatGolongan');
 
     // Master UNOR (CRUD + Org Chart Tree)

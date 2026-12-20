@@ -18,8 +18,8 @@
       url: urls.urlData,
       columns: [
         { data: 'nama', render: App.table.text, responsivePriority: 1 },
-        { data: 'jumlah_pegawai', className: 'font-mono', responsivePriority: 3, render: function (n) { return n + ' Pegawai'; } },
-        { data: 'id', orderable: false, searchable: false, responsivePriority: 2, render: function (id) { return App.table.actions(id, ['edit', 'delete']); } }
+        { data: 'jumlah_pegawai', className: 'font-mono dt-body-center whitespace-nowrap', responsivePriority: 3, render: function (n) { return n + ' Pegawai'; } },
+        { data: 'id', orderable: false, searchable: false, className: 'dt-body-center whitespace-nowrap', responsivePriority: 2, render: function (id) { return App.table.actions(id, ['edit', 'delete']); } }
       ]
     });
 

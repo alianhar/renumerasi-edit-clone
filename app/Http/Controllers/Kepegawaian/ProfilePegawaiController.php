@@ -33,11 +33,11 @@ class ProfilePegawaiController extends Controller
         return view('kepegawaian.pegawai.index', [
             'pageTitle' => 'Data Pegawai',
             'opsiUnor' => Unor::query()->orderBy('level')->orderBy('kode')->get(['id', 'kode', 'nama']),
-            'opsiJabatan' => Jabatan::query()->orderBy('namajab')->get(['id', 'namajab']),
+            'opsiJabatan' => Jabatan::query()->orderBy('nama_jabatan')->get(['id', 'nama_jabatan']),
             'opsiPangkat' => PangkatGolongan::query()->orderBy('kode')->get(['id', 'kode', 'nama_pangkat']),
             'opsiJenis' => JenisKepegawaian::query()->orderBy('nama')->get(['id', 'nama']),
             'opsiKategori' => KategoriPegawai::query()->orderBy('nama')->get(['id', 'nama']),
-            'opsiUnitKerja' => UnitKerja::query()->orderBy('nama_unit')->get(['id', 'sub_komponen', 'nama_unit']),
+            'opsiUnitKerja' => UnitKerja::query()->orderBy('nama_unit')->get(['id', 'kode_unit', 'nama_unit']),
             'opsiAtasan' => ProfilePegawai::query()->orderBy('nama')->get(['id', 'nip', 'nama', 'gelar_depan', 'gelar_belakang']),
             'opsiUser' => User::query()->orderBy('name')->get(['id', 'name', 'username']),
         ]);
@@ -65,7 +65,7 @@ class ProfilePegawaiController extends Controller
                 'unor_id' => $p->unor_id,
                 'unor_nama' => $p->unor?->nama ?? '-',
                 'jabatan_id' => $p->jabatan_id ?? '',
-                'jabatan_nama' => $p->jabatan?->namajab ?? '-',
+                'jabatan_nama' => $p->jabatan?->nama_jabatan ?? '-',
                 'pangkat_golongan_id' => $p->pangkat_golongan_id ?? '',
                 'pangkat_label' => $p->pangkatGolongan?->label() ?? '-',
                 'jenis_kepegawaian_id' => $p->jenis_kepegawaian_id,
@@ -92,19 +92,19 @@ class ProfilePegawaiController extends Controller
             'user:id,name,username,email',
             'unor:id,kode,nama,jenis_unor,level,parent_id',
             'unor.parent:id,kode,nama,jenis_unor,level,parent_id',
-            'jabatan:id,namajab',
+            'jabatan:id,nama_jabatan',
             'pangkatGolongan:id,kode,nama_pangkat',
             'jenisKepegawaian:id,nama',
             'kategoriPegawai:id,nama',
-            'unitKerja:id,sub_komponen,nama_unit',
-            'atasan.jabatan:id,namajab',
+            'unitKerja:id,kode_unit,nama_unit',
+            'atasan.jabatan:id,nama_jabatan',
             'atasan.pangkatGolongan:id,kode,nama_pangkat',
             'atasan.unor:id,kode,nama',
-            'atasan.unitKerja:id,sub_komponen,nama_unit',
-            'bawahan.jabatan:id,namajab',
+            'atasan.unitKerja:id,kode_unit,nama_unit',
+            'bawahan.jabatan:id,nama_jabatan',
             'bawahan.pangkatGolongan:id,kode,nama_pangkat',
             'bawahan.unor:id,kode,nama',
-            'riwayatJabatan.jabatan:id,namajab',
+            'riwayatJabatan.jabatan:id,nama_jabatan',
             'riwayatPangkatGolongan.pangkatGolongan:id,kode,nama_pangkat',
         ]);
 
@@ -122,7 +122,7 @@ class ProfilePegawaiController extends Controller
         $rantaiUnor = array_reverse($rantaiUnor);
 
         $rekanUnit = ProfilePegawai::query()
-            ->with(['jabatan:id,namajab', 'pangkatGolongan:id,kode,nama_pangkat', 'kategoriPegawai:id,nama', 'unor:id,kode,nama'])
+            ->with(['jabatan:id,nama_jabatan', 'pangkatGolongan:id,kode,nama_pangkat', 'kategoriPegawai:id,nama', 'unor:id,kode,nama'])
             ->where('unor_id', $profilePegawai->unor_id)
             ->orderBy('nama')
             ->limit(200)
@@ -135,7 +135,7 @@ class ProfilePegawaiController extends Controller
             'rekanUnit' => $rekanUnit,
             'riwayatJabatanAktif' => $profilePegawai->riwayatJabatan->firstWhere('is_active', true),
             'riwayatPangkatAktif' => $profilePegawai->riwayatPangkatGolongan->firstWhere('is_active', true),
-            'opsiJabatan' => Jabatan::query()->orderBy('namajab')->get(['id', 'namajab']),
+            'opsiJabatan' => Jabatan::query()->orderBy('nama_jabatan')->get(['id', 'nama_jabatan']),
             'opsiPangkat' => PangkatGolongan::query()->orderBy('kode')->get(['id', 'kode', 'nama_pangkat']),
         ]);
     }
@@ -146,13 +146,13 @@ class ProfilePegawaiController extends Controller
 
         $profilePegawai->load([
             'unor:id,kode,nama,jenis_unor',
-            'jabatan:id,namajab',
+            'jabatan:id,nama_jabatan',
             'pangkatGolongan:id,kode,nama_pangkat',
             'jenisKepegawaian:id,nama',
             'kategoriPegawai:id,nama',
-            'unitKerja:id,sub_komponen,nama_unit',
+            'unitKerja:id,kode_unit,nama_unit',
             'atasan:id,nip,nama,gelar_depan,gelar_belakang',
-            'riwayatJabatan.jabatan:id,namajab',
+            'riwayatJabatan.jabatan:id,nama_jabatan',
             'riwayatPangkatGolongan.pangkatGolongan:id,kode,nama_pangkat',
         ]);
 
@@ -166,7 +166,7 @@ class ProfilePegawaiController extends Controller
             'tmt_cpns' => $profilePegawai->tmt_cpns?->format('d-m-Y') ?? '-',
             'tmt_pns' => $profilePegawai->tmt_pns?->format('d-m-Y') ?? '-',
             'unor' => $profilePegawai->unor ? $profilePegawai->unor->kode.' — '.$profilePegawai->unor->nama : '-',
-            'jabatan' => $profilePegawai->jabatan?->namajab ?? '-',
+            'jabatan' => $profilePegawai->jabatan?->nama_jabatan ?? '-',
             'pangkat' => $profilePegawai->pangkatGolongan?->label() ?? '-',
             'jenis' => $profilePegawai->jenisKepegawaian?->nama ?? '-',
             'kategori' => $profilePegawai->kategoriPegawai?->nama ?? '-',
@@ -174,7 +174,7 @@ class ProfilePegawaiController extends Controller
             'atasan' => $profilePegawai->atasan?->namaBergelar() ?? '-',
             'riwayat_jabatan' => $profilePegawai->riwayatJabatan->map(fn (RiwayatJabatan $r) => [
                 'id' => $r->id,
-                'jabatan' => $r->jabatan?->namajab ?? '-',
+                'jabatan' => $r->jabatan?->nama_jabatan ?? '-',
                 'tmt_mulai' => $r->tmt_mulai?->format('d-m-Y') ?? '-',
                 'tmt_selesai' => $r->tmt_selesai?->format('d-m-Y') ?? 'Sekarang',
                 'is_active' => $r->is_active,

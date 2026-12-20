@@ -19,17 +19,28 @@
     var modal = document.getElementById('modal-jabatan');
     var form = modal.querySelector('[data-form-jabatan]');
 
+    function renderKlasifikasi(nilai, type) {
+      if (type !== 'display') {
+        return nilai || '';
+      }
+      if (!nilai) {
+        return '<span class="font-body text-body-sm text-on-surface-variant">–</span>';
+      }
+      var tone = nilai === 'STRUKTURAL' ? 'primary' : (nilai === 'FUNGSIONAL' ? 'success' : 'neutral');
+      return App.table.badge(nilai, tone);
+    }
+
     var list = App.table.create('#tabel-jabatan', {
       url: urls.urlData,
       bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
-        { data: 'kodejab', responsivePriority: 2, className: 'font-mono whitespace-nowrap', defaultContent: '', render: App.table.text },
-        { data: 'namajab', responsivePriority: 1, render: App.table.text },
-        { data: 'klasifikasi', responsivePriority: 3, defaultContent: '', render: App.table.text },
-        { data: 'grade', responsivePriority: 4, defaultContent: '', render: App.table.text },
+        { data: 'kode_jabatan', className: 'font-mono dt-body-center whitespace-nowrap', render: App.table.text },
+        { data: 'nama_jabatan', render: App.table.text },
+        { data: 'klasifikasi', className: 'dt-body-center whitespace-nowrap', defaultContent: '', render: renderKlasifikasi },
+        { data: 'grade', className: 'dt-body-center whitespace-nowrap', defaultContent: '–', render: App.table.text },
         {
           data: 'jv',
-          className: 'ds-num dt-body-left',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           render: function (nilai, type) {
             return type === 'display' && nilai !== null
               ? App.table.esc(App.format.angka(nilai, 4))
@@ -40,6 +51,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);
           }
@@ -63,7 +75,7 @@
       App.form.fill(form, row);
       form.dataset.mode = 'edit';
       form.dataset.id = row.id;
-      App.modal.open(modal, { title: 'Ubah Jabatan: ' + row.namajab, trigger: this });
+      App.modal.open(modal, { title: 'Ubah Jabatan: ' + row.nama_jabatan, trigger: this });
     });
 
     $(root).on('click', '[data-action="delete"]', function () {
@@ -71,7 +83,7 @@
       if (!row) {
         return;
       }
-      App.notify.confirmDelete('jabatan "' + row.namajab + '"').then(function (ok) {
+      App.notify.confirmDelete('jabatan "' + row.nama_jabatan + '"').then(function (ok) {
         if (!ok) {
           return;
         }

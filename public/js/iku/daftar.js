@@ -20,7 +20,7 @@
     };
 
     function badgeKelompok(nama) {
-      return '<span class="ds-badge ds-badge-primary ds-badge-kelompok">' + esc(nama || '-') + '</span>';
+      return App.table.badge(nama || '-', 'primary', 'ds-badge-kelompok');
     }
 
     function ikonSvg(paths) {
@@ -43,7 +43,7 @@
           orderable: false,
           searchable: false,
           responsivePriority: 1,
-          className: 'ds-num whitespace-nowrap',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           render: function (data, type, row, meta) {
             if (type !== 'display') {
               return '';
@@ -52,17 +52,18 @@
             return mulai + meta.row + 1;
           }
         },
-        { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
+        { data: 'kode_iku', responsivePriority: 1, className: 'font-mono whitespace-nowrap dt-body-center', render: App.table.text },
         {
           data: 'kelompok',
           responsivePriority: 4,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (nilai, type) {
             return type === 'display' ? badgeKelompok(nilai) : (nilai || '');
           }
         },
         { data: 'sasaran', responsivePriority: 3, render: App.table.text },
         { data: 'deskripsi', responsivePriority: 2, render: App.table.text },
-        { data: 'satuan', responsivePriority: 5, render: App.table.text },
+        { data: 'satuan', responsivePriority: 5, className: 'dt-body-center', render: App.table.text },
         // Kolom status disembunyikan agar filter status tetap berfungsi.
         { data: 'status', visible: false }
       ]

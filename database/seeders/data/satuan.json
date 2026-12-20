@@ -1,5 +1,261 @@
 [
   {
+    "nama_satuan": "Detik",
+    "keterangan": "Satuan waktu 1 detik."
+  },
+  {
+    "nama_satuan": "Menit",
+    "keterangan": "Satuan waktu 60 detik."
+  },
+  {
+    "nama_satuan": "Jam",
+    "keterangan": "Satuan waktu 60 menit."
+  },
+  {
+    "nama_satuan": "Hari",
+    "keterangan": "Satuan waktu 24 jam."
+  },
+  {
+    "nama_satuan": "Minggu",
+    "keterangan": "Satuan waktu 7 hari."
+  },
+  {
+    "nama_satuan": "Bulan",
+    "keterangan": "Satuan waktu dalam kalender."
+  },
+  {
+    "nama_satuan": "Semester",
+    "keterangan": "Satuan waktu 6 bulan."
+  },
+  {
+    "nama_satuan": "Triwulan",
+    "keterangan": "Satuan waktu 3 bulan."
+  },
+  {
+    "nama_satuan": "Tahun",
+    "keterangan": "Satuan waktu 12 bulan."
+  },
+  {
+    "nama_satuan": "Unit",
+    "keterangan": "Satu unit barang atau layanan."
+  },
+  {
+    "nama_satuan": "Buah",
+    "keterangan": "Satuan untuk menghitung benda."
+  },
+  {
+    "nama_satuan": "Piece",
+    "keterangan": "Satuan per potong barang."
+  },
+  {
+    "nama_satuan": "Set",
+    "keterangan": "Satu set lengkap."
+  },
+  {
+    "nama_satuan": "Lusin",
+    "keterangan": "Satuan 12 buah."
+  },
+  {
+    "nama_satuan": "Kodi",
+    "keterangan": "Satuan 20 lembar atau potong."
+  },
+  {
+    "nama_satuan": "Gros",
+    "keterangan": "Satuan 144 buah (12 lusin)."
+  },
+  {
+    "nama_satuan": "Rim",
+    "keterangan": "Satuan 500 lembar kertas."
+  },
+  {
+    "nama_satuan": "Lembar",
+    "keterangan": "Satuan per lembar."
+  },
+  {
+    "nama_satuan": "Eksemplar",
+    "keterangan": "Satuan per eksemplar buku atau naskah."
+  },
+  {
+    "nama_satuan": "Buku",
+    "keterangan": "Satuan per buku."
+  },
+  {
+    "nama_satuan": "Halaman",
+    "keterangan": "Satuan per halaman."
+  },
+  {
+    "nama_satuan": "Dokumen",
+    "keterangan": "Satuan per dokumen."
+  },
+  {
+    "nama_satuan": "Boks",
+    "keterangan": "Satuan per kotak kecil."
+  },
+  {
+    "nama_satuan": "Kotak",
+    "keterangan": "Satuan per kotak."
+  },
+  {
+    "nama_satuan": "Dus",
+    "keterangan": "Satuan per dus atau kemasan."
+  },
+  {
+    "nama_satuan": "Karton",
+    "keterangan": "Satuan per karton."
+  },
+  {
+    "nama_satuan": "Paket",
+    "keterangan": "Satuan per paket."
+  },
+  {
+    "nama_satuan": "Bungkus",
+    "keterangan": "Satuan per bungkus."
+  },
+  {
+    "nama_satuan": "Roll",
+    "keterangan": "Satuan per gulung."
+  },
+  {
+    "nama_satuan": "Botol",
+    "keterangan": "Satuan per botol."
+  },
+  {
+    "nama_satuan": "Kaleng",
+    "keterangan": "Satuan per kaleng."
+  },
+  {
+    "nama_satuan": "Kilogram (kg)",
+    "keterangan": "Satuan massa 1.000 gram."
+  },
+  {
+    "nama_satuan": "Gram (g)",
+    "keterangan": "Satuan massa."
+  },
+  {
+    "nama_satuan": "Miligram (mg)",
+    "keterangan": "Satuan massa 0,001 gram."
+  },
+  {
+    "nama_satuan": "Ons",
+    "keterangan": "Satuan massa 100 gram."
+  },
+  {
+    "nama_satuan": "Metrik Ton",
+    "keterangan": "Satuan massa 1.000 kilogram."
+  },
+  {
+    "nama_satuan": "Karat",
+    "keterangan": "Satuan kemurnian logam mulia atau massa permata."
+  },
+  {
+    "nama_satuan": "Kilometer (km)",
+    "keterangan": "Satuan panjang 1.000 meter."
+  },
+  {
+    "nama_satuan": "Meter (m)",
+    "keterangan": "Satuan panjang."
+  },
+  {
+    "nama_satuan": "Sentimeter (cm)",
+    "keterangan": "Satuan panjang 0,01 meter."
+  },
+  {
+    "nama_satuan": "Milimeter (mm)",
+    "keterangan": "Satuan panjang 0,001 meter."
+  },
+  {
+    "nama_satuan": "Inci",
+    "keterangan": "Satuan panjang 2,54 sentimeter."
+  },
+  {
+    "nama_satuan": "Yard",
+    "keterangan": "Satuan panjang 0,9144 meter."
+  },
+  {
+    "nama_satuan": "Hektar (ha)",
+    "keterangan": "Satuan luas 10.000 meter persegi."
+  },
+  {
+    "nama_satuan": "Meter Persegi (m²)",
+    "keterangan": "Satuan luas."
+  },
+  {
+    "nama_satuan": "Sentimeter Persegi (cm²)",
+    "keterangan": "Satuan luas."
+  },
+  {
+    "nama_satuan": "Meter Kubik (m³)",
+    "keterangan": "Satuan volume."
+  },
+  {
+    "nama_satuan": "Sentimeter Kubik (cm³)",
+    "keterangan": "Satuan volume."
+  },
+  {
+    "nama_satuan": "Liter (L)",
+    "keterangan": "Satuan volume 1 desimeter kubik."
+  },
+  {
+    "nama_satuan": "Mililiter (mL)",
+    "keterangan": "Satuan volume 0,001 liter."
+  },
+  {
+    "nama_satuan": "Kiloliter (kL)",
+    "keterangan": "Satuan volume 1.000 liter."
+  },
+  {
+    "nama_satuan": "Barrel",
+    "keterangan": "Satuan volume 158,987 liter."
+  },
+  {
+    "nama_satuan": "Drum",
+    "keterangan": "Satuan volume per drum."
+  },
+  {
+    "nama_satuan": "Ampere (A)",
+    "keterangan": "Satuan kuat arus listrik."
+  },
+  {
+    "nama_satuan": "Volt (V)",
+    "keterangan": "Satuan tegangan listrik."
+  },
+  {
+    "nama_satuan": "Watt (W)",
+    "keterangan": "Satuan daya."
+  },
+  {
+    "nama_satuan": "Kilowatt-jam (kWh)",
+    "keterangan": "Satuan energi listrik."
+  },
+  {
+    "nama_satuan": "Derajat Celsius (°C)",
+    "keterangan": "Satuan suhu."
+  },
+  {
+    "nama_satuan": "Kegiatan",
+    "keterangan": "Satuan per kegiatan."
+  },
+  {
+    "nama_satuan": "Laporan",
+    "keterangan": "Satuan per laporan."
+  },
+  {
+    "nama_satuan": "Bahan",
+    "keterangan": "Satuan per bahan."
+  },
+  {
+    "nama_satuan": "Kali",
+    "keterangan": "Satuan per kali."
+  },
+  {
+    "nama_satuan": "Pertemuan",
+    "keterangan": "Satuan per pertemuan."
+  },
+  {
+    "nama_satuan": "Sesi",
+    "keterangan": "Satuan per sesi."
+  },
+  {
     "nama_satuan": "Persen (%)",
     "keterangan": "Persentase. Juga dipakai untuk persentase capaian target peringkat."
   },
@@ -52,11 +308,11 @@
     "keterangan": "Jumlah kontribusi atau lulusan."
   },
   {
-    "nama_satuan": "Bulan",
-    "keterangan": "Lama waktu dalam bulan. Semakin kecil semakin baik (mis. masa tunggu lulusan)."
-  },
-  {
     "nama_satuan": "Peringkat",
     "keterangan": "Posisi peringkat nasional. Semakin kecil angkanya semakin baik."
+  },
+  {
+    "nama_satuan": "Satuan Kredit Semester (SKS)",
+    "keterangan": "Beban studi atau satuan kredit semester."
   }
 ]

@@ -37,27 +37,40 @@
     var list = App.table.create('#tabel-sub-iki', {
       url: urls.urlData,
       columns: [
-        { data: 'kode', responsivePriority: 1, className: 'font-mono whitespace-nowrap', render: App.table.text },
+        { data: 'kode', responsivePriority: 1, className: 'font-mono dt-body-center whitespace-nowrap', render: App.table.text },
         { data: 'klaster', responsivePriority: 2, className: 'min-w-[14rem]', render: App.table.text },
         {
           data: 'bobot',
           responsivePriority: 3,
-          className: 'ds-num whitespace-nowrap',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           render: function (v, type) {
             return type === 'display' ? esc(App.format.persen(v)) : Number(v || 0);
           }
         },
-        { data: 'sifat_komponen', responsivePriority: 5, defaultContent: '–', render: App.table.text },
+        {
+          data: 'sifat_komponen',
+          responsivePriority: 5,
+          className: 'dt-body-center whitespace-nowrap',
+          render: function (val, type) {
+            if (type !== 'display') {
+              return val || '';
+            }
+            return val
+              ? App.table.badge(val, 'primary')
+              : '<span class="font-body text-body-sm text-on-surface-variant">–</span>';
+          }
+        },
         {
           data: 'jumlah_tier',
           responsivePriority: 4,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (n, type) {
             if (type !== 'display') {
               return Number(n || 0);
             }
             return Number(n) > 0
-              ? '<span class="ds-badge ds-badge-primary">' + esc(n) + ' Tingkat</span>'
-              : '<span class="ds-badge ds-badge-neutral">Langsung</span>';
+              ? App.table.badge(n + ' Tingkat', 'primary')
+              : App.table.badge('Langsung', 'neutral');
           }
         },
         {
@@ -65,6 +78,7 @@
           responsivePriority: 1,
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);
           }

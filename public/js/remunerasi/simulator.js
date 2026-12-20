@@ -133,7 +133,7 @@
         },
         {
           data: 'total_skor',
-          className: 'ds-num dt-body-left',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           responsivePriority: 3,
           render: function (nilai, type) {
             return type === 'display' ? App.table.esc(App.format.persen(nilai)) : Number(nilai);
@@ -158,6 +158,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           responsivePriority: 1,
           render: function (id) {
             return App.table.actions(id, ['delete']);

@@ -26,14 +26,14 @@ class JabatanTest extends TestCase
         return User::factory()->create(['role' => User::ROLE_PEGAWAI]);
     }
 
-    public function test_schema_matches_mstjabatan_with_laravel_conventions(): void
+    public function test_schema_has_original_columns_and_klasifikasi(): void
     {
         $this->assertTrue(Schema::hasColumns('jabatan', [
-            'id', 'kodejab', 'namajab', 'klasifikasi', 'grade_remunerasi_id', 'jv',
+            'id', 'kode_jabatan', 'nama_jabatan', 'klasifikasi', 'grade_remunerasi_id', 'jv',
             'created_at', 'updated_at', 'deleted_at',
         ]));
-        $this->assertFalse(Schema::hasColumn('jabatan', 'kode_jabatan'));
-        $this->assertFalse(Schema::hasColumn('jabatan', 'nama_jabatan'));
+        $this->assertFalse(Schema::hasColumn('jabatan', 'kodejab'));
+        $this->assertFalse(Schema::hasColumn('jabatan', 'namajab'));
     }
 
     public function test_guest_is_redirected_to_login(): void
@@ -51,10 +51,10 @@ class JabatanTest extends TestCase
         $this->actingAs($user)->getJson(route('master.jabatan.data'))->assertForbidden()
             ->assertJson(['success' => false, 'message' => 'Anda tidak memiliki akses untuk tindakan ini.']);
         $this->actingAs($user)->postJson(route('master.jabatan.store'), [
-            'kodejab' => 'J999', 'namajab' => 'Jabatan X',
+            'kode_jabatan' => 'JBT-X', 'nama_jabatan' => 'Jabatan X',
         ])->assertForbidden();
         $this->actingAs($user)->putJson(route('master.jabatan.update', $jabatan), [
-            'kodejab' => 'J998', 'namajab' => 'Jabatan Y', 'updated_at' => $jabatan->updated_at->toJSON(),
+            'kode_jabatan' => 'JBT-Y', 'nama_jabatan' => 'Jabatan Y', 'updated_at' => $jabatan->updated_at->toJSON(),
         ])->assertForbidden();
         $this->actingAs($user)->deleteJson(route('master.jabatan.destroy', $jabatan))->assertForbidden();
 
@@ -66,15 +66,17 @@ class JabatanTest extends TestCase
         $this->actingAs($this->admin())->get(route('master.jabatan.index'))
             ->assertOk()
             ->assertViewIs('master.jabatan.index')
-            ->assertSee('Tambah Jabatan');
+            ->assertSee('Tambah Jabatan')
+            ->assertSee('value="STRUKTURAL"', false)
+            ->assertSee('value="FUNGSIONAL"', false);
     }
 
     public function test_data_endpoint_follows_the_json_contract(): void
     {
         Jabatan::factory()->create([
-            'kodejab' => 'J001',
-            'namajab' => 'Wakil Rektor Bidang AUPK',
-            'klasifikasi' => 'Struktural',
+            'kode_jabatan' => 'JBT-001',
+            'nama_jabatan' => 'Wakil Rektor Bidang AUPK',
+            'klasifikasi' => 'STRUKTURAL',
         ]);
 
         $this->actingAs($this->admin())->getJson(route('master.jabatan.data'))
@@ -82,12 +84,12 @@ class JabatanTest extends TestCase
             ->assertJsonPath('success', true)
             ->assertJsonPath('meta.terpotong', false)
             ->assertJsonFragment([
-                'kodejab' => 'J001',
-                'namajab' => 'Wakil Rektor Bidang AUPK',
-                'klasifikasi' => 'Struktural',
+                'kode_jabatan' => 'JBT-001',
+                'nama_jabatan' => 'Wakil Rektor Bidang AUPK',
+                'klasifikasi' => 'STRUKTURAL',
             ])
             ->assertJsonStructure(['success', 'message', 'data' => [[
-                'id', 'kodejab', 'namajab', 'klasifikasi', 'grade_remunerasi_id', 'grade', 'jv', 'updated_at',
+                'id', 'kode_jabatan', 'nama_jabatan', 'klasifikasi', 'grade_remunerasi_id', 'grade', 'jv', 'updated_at',
             ]], 'errors']);
     }
 
@@ -108,82 +110,88 @@ class JabatanTest extends TestCase
         $admin = $this->admin();
 
         $this->actingAs($admin)->postJson(route('master.jabatan.store'), [
-            'kodejab' => ' J001 ',
-            'namajab' => '  Wakil Rektor Bidang AUPK  ',
-            'klasifikasi' => ' Struktural ',
+            'kode_jabatan' => '  JBT-001  ',
+            'nama_jabatan' => '  Wakil Rektor Bidang AUPK  ',
+            'klasifikasi' => ' STRUKTURAL ',
         ])->assertCreated()
             ->assertJsonPath('success', true)
             ->assertJsonPath('message', 'Jabatan "Wakil Rektor Bidang AUPK" berhasil ditambahkan.');
 
-        $jabatan = Jabatan::where('kodejab', 'J001')->firstOrFail();
+        $jabatan = Jabatan::where('kode_jabatan', 'JBT-001')->firstOrFail();
         $log = AuditLog::where('entitas_id', $jabatan->id)->where('aksi', 'CREATE')->firstOrFail();
 
-        $this->assertSame('Wakil Rektor Bidang AUPK', $jabatan->namajab);
-        $this->assertSame('Struktural', $jabatan->klasifikasi);
+        $this->assertSame('Wakil Rektor Bidang AUPK', $jabatan->nama_jabatan);
+        $this->assertSame('STRUKTURAL', $jabatan->klasifikasi);
         $this->assertSame($admin->id, $log->user_id);
         $this->assertSame([
             'sebelum' => [],
             'sesudah' => [
-                'kodejab' => 'J001',
-                'namajab' => 'Wakil Rektor Bidang AUPK',
-                'klasifikasi' => 'Struktural',
+                'kode_jabatan' => 'JBT-001',
+                'nama_jabatan' => 'Wakil Rektor Bidang AUPK',
+                'klasifikasi' => 'STRUKTURAL',
             ],
         ], $log->payload_diff);
     }
 
     public function test_validation_errors_are_returned_per_field_in_indonesian(): void
     {
+        Jabatan::factory()->create(['kode_jabatan' => 'JBT-001']);
         $admin = $this->admin();
 
         $this->actingAs($admin)->postJson(route('master.jabatan.store'), [
-            'namajab' => '',
+            'kode_jabatan' => '', 'nama_jabatan' => '',
         ])->assertUnprocessable()
             ->assertJsonPath('success', false)
-            ->assertJsonPath('errors.namajab.0', 'Nama jabatan wajib diisi.');
+            ->assertJsonPath('errors.kode_jabatan.0', 'Kode jabatan wajib diisi.')
+            ->assertJsonPath('errors.nama_jabatan.0', 'Nama jabatan wajib diisi.');
 
         $this->actingAs($admin)->postJson(route('master.jabatan.store'), [
-            'kodejab' => str_repeat('A', 6),
-            'namajab' => str_repeat('B', 101),
-            'klasifikasi' => str_repeat('C', 51),
+            'kode_jabatan' => 'JBT-001', 'nama_jabatan' => 'Jabatan Baru',
         ])->assertUnprocessable()
-            ->assertJsonPath('errors.kodejab.0', 'Kode jabatan maksimal 5 karakter.')
-            ->assertJsonPath('errors.namajab.0', 'Nama jabatan maksimal 100 karakter.')
-            ->assertJsonPath('errors.klasifikasi.0', 'Klasifikasi maksimal 50 karakter.');
+            ->assertJsonPath('errors.kode_jabatan.0', 'Kode jabatan ini sudah ada (mungkin pada data yang pernah dihapus).');
+
+        $this->actingAs($admin)->postJson(route('master.jabatan.store'), [
+            'kode_jabatan' => str_repeat('A', 31),
+            'nama_jabatan' => str_repeat('B', 151),
+            'klasifikasi' => 'Pelaksana',
+        ])->assertUnprocessable()
+            ->assertJsonPath('errors.kode_jabatan.0', 'Kode jabatan maksimal 30 karakter.')
+            ->assertJsonPath('errors.nama_jabatan.0', 'Nama jabatan maksimal 150 karakter.')
+            ->assertJsonPath('errors.klasifikasi.0', 'Klasifikasi harus STRUKTURAL atau FUNGSIONAL.');
     }
 
     public function test_admin_can_update(): void
     {
-        $jabatan = Jabatan::factory()->create(['kodejab' => 'J001', 'namajab' => 'Jabatan Lama']);
+        $jabatan = Jabatan::factory()->create(['kode_jabatan' => 'JBT-001', 'nama_jabatan' => 'Jabatan Lama']);
 
         $this->actingAs($this->admin())->putJson(route('master.jabatan.update', $jabatan), [
-            'kodejab' => 'J002',
-            'namajab' => 'Jabatan Baru',
-            'klasifikasi' => 'Fungsional',
+            'kode_jabatan' => 'JBT-002',
+            'nama_jabatan' => 'Jabatan Baru',
+            'klasifikasi' => 'FUNGSIONAL',
             'updated_at' => $jabatan->updated_at->toJSON(),
         ])->assertOk()->assertJsonPath('success', true);
 
-        $jabatan->refresh();
-        $this->assertSame('J002', $jabatan->kodejab);
-        $this->assertSame('Jabatan Baru', $jabatan->namajab);
-        $this->assertSame('Fungsional', $jabatan->klasifikasi);
+        $this->assertSame('JBT-002', $jabatan->fresh()->kode_jabatan);
+        $this->assertSame('Jabatan Baru', $jabatan->fresh()->nama_jabatan);
+        $this->assertSame('FUNGSIONAL', $jabatan->fresh()->klasifikasi);
         $this->assertDatabaseHas('audit_log', ['entitas_id' => $jabatan->id, 'aksi' => 'UPDATE']);
     }
 
     public function test_update_with_stale_updated_at_is_rejected_with_409(): void
     {
-        $jabatan = Jabatan::factory()->create(['kodejab' => 'J001', 'namajab' => 'Jabatan Lama']);
+        $jabatan = Jabatan::factory()->create(['kode_jabatan' => 'JBT-001', 'nama_jabatan' => 'Jabatan Lama']);
         $dilihat = $jabatan->updated_at->toJSON();
 
         $this->travel(5)->seconds();
-        $jabatan->update(['namajab' => 'Jabatan Diubah Orang Lain']);
+        $jabatan->update(['nama_jabatan' => 'Jabatan Diubah Orang Lain']);
 
         $this->actingAs($this->admin())->putJson(route('master.jabatan.update', $jabatan), [
-            'kodejab' => 'J001',
-            'namajab' => 'Jabatan Baru',
+            'kode_jabatan' => 'JBT-001',
+            'nama_jabatan' => 'Jabatan Baru',
             'updated_at' => $dilihat,
         ])->assertConflict()->assertJsonPath('success', false);
 
-        $this->assertSame('Jabatan Diubah Orang Lain', $jabatan->fresh()->namajab);
+        $this->assertSame('Jabatan Diubah Orang Lain', $jabatan->fresh()->nama_jabatan);
     }
 
     public function test_unused_jabatan_is_soft_deleted_and_audited(): void
@@ -199,7 +207,7 @@ class JabatanTest extends TestCase
 
     public function test_jabatan_in_use_cannot_be_deleted(): void
     {
-        $jabatan = Jabatan::factory()->create(['namajab' => 'Dekan Fakultas']);
+        $jabatan = Jabatan::factory()->create(['nama_jabatan' => 'Dekan Fakultas']);
         $iku = Iku::factory()->create();
         $iku->jabatanPic()->attach($jabatan->id, ['level_pic' => LevelPic::Pic2->value]);
 

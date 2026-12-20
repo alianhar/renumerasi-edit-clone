@@ -258,7 +258,7 @@ class RemunerasiService
                 'rubrik_remunerasi_id' => null,
                 'nama_skenario' => $namaSkenario,
                 'aktor' => $aktor->value,
-                'nama_jabatan' => $jabatan->namajab,
+                'nama_jabatan' => $jabatan->nama_jabatan,
                 'grade' => $jabatan->gradeRemunerasi->nama,
                 'isian_iki' => $isian,
                 'hasil' => $hasil,
@@ -268,7 +268,7 @@ class RemunerasiService
                 'nama_skenario' => $namaSkenario,
                 'tahun' => $tahun->tahun,
                 'aktor' => $aktor->value,
-                'nama_jabatan' => $jabatan->namajab,
+                'nama_jabatan' => $jabatan->nama_jabatan,
             ]);
 
             $perbandingan->setRelation('tahunAnggaran', $tahun);

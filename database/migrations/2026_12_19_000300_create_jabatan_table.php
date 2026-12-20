@@ -12,6 +12,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->string('kode_jabatan', 30)->unique();
             $table->string('nama_jabatan', 150);
+            $table->string('klasifikasi', 50)->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

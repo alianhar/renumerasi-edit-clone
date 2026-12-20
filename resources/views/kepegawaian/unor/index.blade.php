@@ -53,10 +53,10 @@
                     <input id="jenis_unor" name="jenis_unor" type="text" maxlength="80" required placeholder="Contoh: Instansi Induk / Satker Induk / Eselon II / Unit Kerja" class="ds-input">
                 </x-form.field>
                 <x-form.field name="parent_id" label="UNOR Induk (Parent)">
-                    <select id="parent_id" name="parent_id" class="ds-input">
+                    <select id="parent_id" name="parent_id" class="ds-input" aria-describedby="parent_id-error">
                         <option value="">— Tidak ada (Akar) —</option>
                         @foreach ($opsiParent as $p)
-                            <option value="{{ $p->id }}">[Lv.{{ $p->level }}] {{ $p->kode }} — {{ $p->nama }}</option>
+                            <option value="{{ $p->id }}" data-level="{{ $p->level }}">[Lv.{{ $p->level }}] {{ $p->kode }} — {{ $p->nama }}</option>
                         @endforeach
                     </select>
                 </x-form.field>

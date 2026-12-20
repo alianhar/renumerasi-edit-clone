@@ -4,6 +4,7 @@ namespace App\Http\Requests\Master;
 
 use App\Models\UnitKerja;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * Dipakai untuk tambah (POST) dan ubah (PUT {unitKerja}).
@@ -27,12 +28,12 @@ class SimpanUnitKerjaRequest extends FormRequest
         $unit = $this->route('unitKerja');
 
         return [
-            'sub_komponen' => ['nullable', 'string', 'max:4'],
-            'nama_unit' => ['required', 'string', 'max:100'],
-            'nip' => ['nullable', 'string', 'max:50'],
-            'namapejabat' => ['nullable', 'string', 'max:100'],
-            'alamat' => ['nullable', 'string', 'max:200'],
-            'jabatan' => ['nullable', 'string', 'max:50'],
+            'kode_unit' => [
+                'required', 'string', 'max:30',
+                // Termasuk data yang sudah dihapus (soft delete), sesuai unique index di database.
+                Rule::unique('unit_kerja', 'kode_unit')->ignore($unit?->getKey()),
+            ],
+            'nama_unit' => ['required', 'string', 'max:150'],
             // Optimistic lock: nilai updated_at yang dilihat pengguna saat membuka form ubah.
             'updated_at' => $unit ? ['required', 'date'] : ['nullable', 'prohibited'],
         ];
@@ -44,13 +45,11 @@ class SimpanUnitKerjaRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'sub_komponen.max' => 'Sub komponen maksimal 4 karakter.',
+            'kode_unit.required' => 'Kode unit wajib diisi.',
+            'kode_unit.max' => 'Kode unit maksimal 30 karakter.',
+            'kode_unit.unique' => 'Kode unit ini sudah ada (mungkin pada data yang pernah dihapus).',
             'nama_unit.required' => 'Nama unit wajib diisi.',
-            'nama_unit.max' => 'Nama unit maksimal 100 karakter.',
-            'nip.max' => 'NIP maksimal 50 karakter.',
-            'namapejabat.max' => 'Nama pejabat maksimal 100 karakter.',
-            'alamat.max' => 'Alamat maksimal 200 karakter.',
-            'jabatan.max' => 'Jabatan maksimal 50 karakter.',
+            'nama_unit.max' => 'Nama unit maksimal 150 karakter.',
         ];
     }
 
@@ -59,19 +58,12 @@ class SimpanUnitKerjaRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return [
-            'sub_komponen' => 'sub komponen',
-            'nama_unit' => 'nama unit',
-            'nip' => 'NIP',
-            'namapejabat' => 'nama pejabat',
-            'alamat' => 'alamat',
-            'jabatan' => 'jabatan',
-        ];
+        return ['kode_unit' => 'kode unit', 'nama_unit' => 'nama unit'];
     }
 
     protected function prepareForValidation(): void
     {
-        foreach (['sub_komponen', 'nama_unit', 'nip', 'namapejabat', 'alamat', 'jabatan'] as $kolom) {
+        foreach (['kode_unit', 'nama_unit'] as $kolom) {
             if (is_string($this->input($kolom))) {
                 $this->merge([$kolom => trim($this->input($kolom))]);
             }

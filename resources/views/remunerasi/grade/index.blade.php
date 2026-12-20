@@ -5,6 +5,7 @@
         data-grade-remun-page
         data-url-data="{{ route('remunerasi.grade.data') }}"
         data-url-store="{{ route('remunerasi.grade.store') }}"
+        data-url-hapus-banyak="{{ route('remunerasi.grade.hapus-banyak') }}"
         data-url-item="{{ route('remunerasi.grade.update', ['gradeRemunerasi' => '__ID__']) }}">
 
         <x-page-header title="Grade"

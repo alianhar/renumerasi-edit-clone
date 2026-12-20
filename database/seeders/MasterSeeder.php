@@ -3,7 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\Jabatan;
+use App\Models\JenisKepegawaian;
+use App\Models\KategoriPegawai;
 use App\Models\KelompokIndikator;
+use App\Models\PangkatGolongan;
 use App\Models\SasaranIndikator;
 use App\Models\Satuan;
 use App\Models\SifatKomponen;
@@ -23,8 +26,11 @@ class MasterSeeder extends Seeder
 
     /** file JSON => [model, kolom kunci alami] */
     private const SOURCES = [
-        'unit_kerja.json' => [UnitKerja::class, 'sub_komponen'],
-        'jabatan.json' => [Jabatan::class, 'kodejab'],
+        'unit_kerja.json' => [UnitKerja::class, 'kode_unit'],
+        'jabatan.json' => [Jabatan::class, 'kode_jabatan'],
+        'pangkat_golongan.json' => [PangkatGolongan::class, 'kode'],
+        'jenis_kepegawaian.json' => [JenisKepegawaian::class, 'nama'],
+        'kategori_pegawai.json' => [KategoriPegawai::class, 'nama'],
         'satuan.json' => [Satuan::class, 'nama_satuan'],
         'sumber_sistem.json' => [SumberSistem::class, 'nama'],
         'kelompok_indikator.json' => [KelompokIndikator::class, 'nama'],
