@@ -14,6 +14,48 @@
     var form = modal.querySelector('[data-form-unor]');
     var modalTree = document.getElementById('modal-unor-tree');
     var chartEl = document.getElementById('unor-org-chart');
+    var inputLevel = form.elements.level;
+    var selectParent = form.elements.parent_id;
+    var opsiParent = Array.prototype.map.call(selectParent.options, function (opt) {
+      return opt.value ? {
+        value: opt.value,
+        text: opt.textContent.trim(),
+        level: Number(opt.getAttribute('data-level'))
+      } : null;
+    }).filter(Boolean);
+
+    function isiOpsiParent(terpilih) {
+      var level = Number(inputLevel.value || 0);
+      var levelInduk = level > 1 ? level - 1 : 0;
+      var $select = $(selectParent);
+      var modeTerpilih = terpilih !== undefined && terpilih !== null ? terpilih : (selectParent.value || '');
+
+      if ($select.data('select2')) {
+        $select.select2('destroy');
+      }
+
+      selectParent.replaceChildren(new Option(
+        level <= 1 ? '— Tidak ada (Akar) —' : '— Tanpa UNOR induk —',
+        ''
+      ));
+      if (levelInduk > 0) {
+        opsiParent.forEach(function (opsi) {
+          if (opsi.level === levelInduk) {
+            selectParent.add(new Option(opsi.text, opsi.value));
+          }
+        });
+      }
+
+      var adaTerpilih = Array.prototype.some.call(selectParent.options, function (opt) {
+        return opt.value === modeTerpilih;
+      });
+      selectParent.value = adaTerpilih ? modeTerpilih : '';
+
+      if (window.App && App.select && App.select.init) {
+        App.select.init(selectParent);
+      }
+      $select.trigger('change.select2');
+    }
 
     var esc = function (str) {
       return String(str == null ? '' : str)
@@ -46,6 +88,7 @@
       App.form.reset(form);
       form.dataset.mode = 'create';
       delete form.dataset.id;
+      isiOpsiParent('');
       App.modal.open(modal, { title: 'Tambah UNOR', trigger: this });
     });
 
@@ -56,7 +99,12 @@
       App.form.fill(form, row);
       form.dataset.mode = 'edit';
       form.dataset.id = row.id;
+      isiOpsiParent(row.parent_id || '');
       App.modal.open(modal, { title: 'Ubah UNOR: ' + row.kode, trigger: this });
+    });
+
+    $(inputLevel).on('input change', function () {
+      isiOpsiParent('');
     });
 
     $(root).on('click', '[data-action="delete"]', function () {
