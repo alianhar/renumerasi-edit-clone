@@ -22,7 +22,7 @@
   {
     "kode_jabatan": "JB5",
     "nama_jabatan": "Kepala Biro Administrasi Umum Perencanaan Keuangan",
-    "klasifikasi": "Struktural"
+    "klasifikasi": "STRUKTURAL"
   },
   {
     "kode_jabatan": "JB6",
@@ -32,101 +32,101 @@
   {
     "kode_jabatan": "JB7",
     "nama_jabatan": "Dekan",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB8",
     "nama_jabatan": "Wakil Dekan I Bidang Akademik Dan Kerjasama",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB9",
     "nama_jabatan": "Wakil Dekan II Bidang Perencanaan Keuangan Dan Umum",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB11",
     "nama_jabatan": "Kepala Pusat",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB12",
     "nama_jabatan": "Ketua Lembaga",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB13",
     "nama_jabatan": "Kepala Bagian",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB14",
     "nama_jabatan": "Pejabat Pembuat Komitmen",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB15",
     "nama_jabatan": "Koordinator",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB16",
     "nama_jabatan": "Sub Koordinator",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB17",
     "nama_jabatan": "Sekretaris",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB18",
     "nama_jabatan": "Direktur",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB19",
     "nama_jabatan": "Ketua Prodi",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB20",
     "nama_jabatan": "Sekretaris Prodi",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB21",
     "nama_jabatan": "Kepala Bagian Tata Usaha",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB22",
     "nama_jabatan": "Bendahara Penerimaan",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB23",
     "nama_jabatan": "Bendahara Pengeluaran",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB24",
     "nama_jabatan": "Bendahara Pengeluaran Pembantu",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB25",
     "nama_jabatan": "Kuasa Penggunaan Anggaran",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB26",
     "nama_jabatan": "Ppspm",
-    "klasifikasi": "-"
+    "klasifikasi": null
   },
   {
     "kode_jabatan": "JB.27",
     "nama_jabatan": "Perencana",
-    "klasifikasi": "Struktural"
+    "klasifikasi": "STRUKTURAL"
   }
 ]

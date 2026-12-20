@@ -154,6 +154,8 @@ class SeederTest extends TestCase
         $this->assertSame(4, Jabatan::whereNotNull('jv')->count());
         $this->assertSame('3000.0000', Jabatan::where('nama_jabatan', 'Rektor')->value('jv'));
         $this->assertSame('Grade 17', Jabatan::where('nama_jabatan', 'Rektor')->firstOrFail()->gradeRemunerasi->nama);
+        $this->assertSame(6, Jabatan::where('klasifikasi', 'STRUKTURAL')->count());
+        $this->assertSame(0, Jabatan::whereNotNull('klasifikasi')->whereNotIn('klasifikasi', ['STRUKTURAL', 'FUNGSIONAL'])->count());
         $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
     }
 

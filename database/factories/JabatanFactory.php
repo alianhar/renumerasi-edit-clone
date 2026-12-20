@@ -15,7 +15,7 @@ class JabatanFactory extends Factory
         return [
             'kode_jabatan' => 'JBT-'.fake()->unique()->numerify('9###'),
             'nama_jabatan' => 'Jabatan '.fake()->unique()->words(2, true),
-            'klasifikasi' => fake()->randomElement(['Struktural', 'Fungsional', 'Pelaksana']),
+            'klasifikasi' => fake()->randomElement(['STRUKTURAL', 'FUNGSIONAL']),
         ];
     }
 }

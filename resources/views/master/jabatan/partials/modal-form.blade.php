@@ -19,9 +19,14 @@
             </x-form.field>
 
             <x-form.field name="klasifikasi" label="Klasifikasi"
-                helper="Opsional, klasifikasi jabatan maksimal 50 karakter. Contoh: Struktural.">
-                <input id="klasifikasi" name="klasifikasi" type="text" maxlength="50" autocomplete="off"
-                    placeholder="Contoh: Struktural" class="ds-input" aria-describedby="klasifikasi-helper klasifikasi-error">
+                helper="Opsional. Pilih klasifikasi jabatan: STRUKTURAL atau FUNGSIONAL.">
+                <select id="klasifikasi" name="klasifikasi" class="ds-input"
+                    aria-describedby="klasifikasi-helper klasifikasi-error">
+                    <option value="">Tidak diisi (opsional)</option>
+                    @foreach (\App\Enums\KlasifikasiJabatan::cases() as $klasifikasi)
+                        <option value="{{ $klasifikasi->value }}">{{ $klasifikasi->value }}</option>
+                    @endforeach
+                </select>
             </x-form.field>
 
             <x-form.field name="grade_remunerasi_id" label="Grade">

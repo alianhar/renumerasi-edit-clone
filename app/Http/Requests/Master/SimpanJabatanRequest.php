@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Master;
 
+use App\Enums\KlasifikasiJabatan;
 use App\Models\Jabatan;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -34,7 +35,7 @@ class SimpanJabatanRequest extends FormRequest
                 Rule::unique('jabatan', 'kode_jabatan')->ignore($jabatan?->getKey()),
             ],
             'nama_jabatan' => ['required', 'string', 'max:150'],
-            'klasifikasi' => ['nullable', 'string', 'max:50'],
+            'klasifikasi' => ['nullable', Rule::enum(KlasifikasiJabatan::class)],
             'grade_remunerasi_id' => ['nullable', 'uuid', Rule::exists('grade_remunerasi', 'id')->whereNull('deleted_at')],
             'jv' => ['nullable', 'numeric', 'min:0', 'max:100000'],
             // Optimistic lock: nilai updated_at yang dilihat pengguna saat membuka form ubah.
@@ -53,7 +54,7 @@ class SimpanJabatanRequest extends FormRequest
             'kode_jabatan.unique' => 'Kode jabatan ini sudah ada (mungkin pada data yang pernah dihapus).',
             'nama_jabatan.required' => 'Nama jabatan wajib diisi.',
             'nama_jabatan.max' => 'Nama jabatan maksimal 150 karakter.',
-            'klasifikasi.max' => 'Klasifikasi maksimal 50 karakter.',
+            'klasifikasi.enum' => 'Klasifikasi harus STRUKTURAL atau FUNGSIONAL.',
             'grade_remunerasi_id.exists' => 'Grade yang dipilih tidak tersedia.',
             'jv.numeric' => 'Nilai JV harus berupa angka.',
             'jv.min' => 'Nilai JV tidak boleh kurang dari 0.',
