@@ -28,8 +28,12 @@ class SimpanJabatanRequest extends FormRequest
         $jabatan = $this->route('jabatan');
 
         return [
-            'kodejab' => ['nullable', 'string', 'max:5'],
-            'namajab' => ['required', 'string', 'max:100'],
+            'kode_jabatan' => [
+                'required', 'string', 'max:30',
+                // Termasuk data yang sudah dihapus (soft delete), sesuai unique index di database.
+                Rule::unique('jabatan', 'kode_jabatan')->ignore($jabatan?->getKey()),
+            ],
+            'nama_jabatan' => ['required', 'string', 'max:150'],
             'klasifikasi' => ['nullable', 'string', 'max:50'],
             'grade_remunerasi_id' => ['nullable', 'uuid', Rule::exists('grade_remunerasi', 'id')->whereNull('deleted_at')],
             'jv' => ['nullable', 'numeric', 'min:0', 'max:100000'],
@@ -44,9 +48,11 @@ class SimpanJabatanRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'kodejab.max' => 'Kode jabatan maksimal 5 karakter.',
-            'namajab.required' => 'Nama jabatan wajib diisi.',
-            'namajab.max' => 'Nama jabatan maksimal 100 karakter.',
+            'kode_jabatan.required' => 'Kode jabatan wajib diisi.',
+            'kode_jabatan.max' => 'Kode jabatan maksimal 30 karakter.',
+            'kode_jabatan.unique' => 'Kode jabatan ini sudah ada (mungkin pada data yang pernah dihapus).',
+            'nama_jabatan.required' => 'Nama jabatan wajib diisi.',
+            'nama_jabatan.max' => 'Nama jabatan maksimal 150 karakter.',
             'klasifikasi.max' => 'Klasifikasi maksimal 50 karakter.',
             'grade_remunerasi_id.exists' => 'Grade yang dipilih tidak tersedia.',
             'jv.numeric' => 'Nilai JV harus berupa angka.',
@@ -60,16 +66,12 @@ class SimpanJabatanRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return [
-            'kodejab' => 'kode jabatan',
-            'namajab' => 'nama jabatan',
-            'klasifikasi' => 'klasifikasi',
-        ];
+        return ['kode_jabatan' => 'kode jabatan', 'nama_jabatan' => 'nama jabatan', 'klasifikasi' => 'klasifikasi'];
     }
 
     protected function prepareForValidation(): void
     {
-        foreach (['kodejab', 'namajab', 'klasifikasi', 'jv'] as $kolom) {
+        foreach (['kode_jabatan', 'nama_jabatan', 'klasifikasi', 'jv'] as $kolom) {
             if (is_string($this->input($kolom))) {
                 $this->merge([$kolom => trim($this->input($kolom))]);
             }

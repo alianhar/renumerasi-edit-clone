@@ -82,9 +82,9 @@ class SeederTest extends TestCase
     public function test_iku_has_pic_on_three_levels(): void
     {
         $iku = $this->iku('IKU.UINSU.01', 2026);
-        $pic1 = $iku->jabatanPic()->wherePivot('level_pic', LevelPic::Pic1->value)->pluck('namajab');
+        $pic1 = $iku->jabatanPic()->wherePivot('level_pic', LevelPic::Pic1->value)->pluck('nama_jabatan');
 
-        $this->assertSame(['Wakil Rektor Bidang AUPK'], $pic1->all());
+        $this->assertSame(['Wakil Rektor I Bidang Akademik Dan Kerjasama'], $pic1->all());
         $this->assertSame(
             [1, 2, 3],
             IkuJabatan::where('iku_id', $iku->id)->distinct()->orderBy('level_pic')->pluck('level_pic')
@@ -152,8 +152,8 @@ class SeederTest extends TestCase
         $this->assertSame('200.00', $setting->p2_plafon_persen);
         $this->assertSame(7, GradeRemunerasi::count());
         $this->assertSame(4, Jabatan::whereNotNull('jv')->count());
-        $this->assertSame('3000.0000', Jabatan::where('namajab', 'Rektor')->value('jv'));
-        $this->assertSame('Grade 17', Jabatan::where('namajab', 'Rektor')->firstOrFail()->gradeRemunerasi->nama);
+        $this->assertSame('3000.0000', Jabatan::where('nama_jabatan', 'Rektor')->value('jv'));
+        $this->assertSame('Grade 17', Jabatan::where('nama_jabatan', 'Rektor')->firstOrFail()->gradeRemunerasi->nama);
         $this->assertFalse(Schema::hasColumn('rubrik_remunerasi', 'pir'));
     }
 

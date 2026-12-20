@@ -37,7 +37,7 @@ class IkuUnitKerjaService
         return IkuUnitKerja::query()
             ->where('iku_id', $iku->getKey())
             ->select(['id', 'iku_id', 'unit_kerja_id', 'target', 'realisasi', 'catatan', 'updated_at'])
-            ->with('unitKerja:id,sub_komponen,nama_unit')
+            ->with('unitKerja:id,kode_unit,nama_unit')
             ->limit(self::BATAS_BARIS)
             ->get()
             ->sortBy(fn (IkuUnitKerja $baris) => $baris->unitKerja?->nama_unit)
@@ -74,7 +74,7 @@ class IkuUnitKerjaService
             ]);
             $this->audit->catat(AksiAudit::Create, $baris, sesudah: $baris->only(self::AUDIT_KOLOM));
 
-            return $this->keBaris($iku, $baris->load('unitKerja:id,sub_komponen,nama_unit'));
+            return $this->keBaris($iku, $baris->load('unitKerja:id,kode_unit,nama_unit'));
         });
     }
 
@@ -96,7 +96,7 @@ class IkuUnitKerjaService
             $baris->update($this->nilai($data));
             $this->audit->catat(AksiAudit::Update, $baris, $sebelum, $baris->refresh()->only(self::AUDIT_KOLOM));
 
-            return $this->keBaris($iku, $baris->load('unitKerja:id,sub_komponen,nama_unit'));
+            return $this->keBaris($iku, $baris->load('unitKerja:id,kode_unit,nama_unit'));
         });
     }
 
@@ -134,7 +134,7 @@ class IkuUnitKerjaService
         return [
             'id' => $baris->id,
             'unit_kerja_id' => $baris->unit_kerja_id,
-            'sub_komponen' => $baris->unitKerja?->sub_komponen,
+            'kode_unit' => $baris->unitKerja?->kode_unit,
             'nama_unit' => $baris->unitKerja?->nama_unit,
             'target' => $baris->target,
             'realisasi' => $baris->realisasi,

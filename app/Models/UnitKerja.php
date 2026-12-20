@@ -12,11 +12,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-/**
- * Unit kerja (mengikuti struktur simpra.mstunitkerja dengan konvensi Laravel).
- */
 #[Table('unit_kerja')]
-#[Fillable(['sub_komponen', 'nama_unit', 'nip', 'namapejabat', 'alamat', 'jabatan'])]
+#[Fillable(['kode_unit', 'nama_unit'])]
 class UnitKerja extends Model
 {
     /** @use HasFactory<UnitKerjaFactory> */

@@ -10,7 +10,7 @@
     $terkunci = (bool) $tahun->terkunci;
     $v = fn (string $kolom, $bawaan = null) => $iku?->{$kolom} ?? $bawaan;
 
-    $itemJabatan = $opsi['jabatan']->map(fn ($j) => ['id' => $j->id, 'label' => $j->namajab])->all();
+    $itemJabatan = $opsi['jabatan']->map(fn ($j) => ['id' => $j->id, 'label' => $j->nama_jabatan])->all();
     $itemSumber = $opsi['sumber']->map(fn ($s) => ['id' => $s->id, 'label' => $s->nama])->all();
     $itemUnit = $opsi['unit']->map(fn ($u) => ['id' => $u->id, 'label' => $u->nama_unit])->all();
 @endphp

@@ -31,8 +31,8 @@ class JabatanController extends Controller
 
         $rows = $this->service->daftar()->map(fn (Jabatan $j) => [
             'id' => $j->id,
-            'kodejab' => $j->kodejab,
-            'namajab' => $j->namajab,
+            'kode_jabatan' => $j->kode_jabatan,
+            'nama_jabatan' => $j->nama_jabatan,
             'klasifikasi' => $j->klasifikasi,
             'grade_remunerasi_id' => $j->grade_remunerasi_id,
             'grade' => $j->gradeRemunerasi?->nama,
@@ -49,14 +49,14 @@ class JabatanController extends Controller
     {
         $jabatan = $this->service->simpan($request->validated());
 
-        return $this->success("Jabatan \"{$jabatan->namajab}\" berhasil ditambahkan.", ['id' => $jabatan->id], 201);
+        return $this->success("Jabatan \"{$jabatan->nama_jabatan}\" berhasil ditambahkan.", ['id' => $jabatan->id], 201);
     }
 
     public function update(SimpanJabatanRequest $request, Jabatan $jabatan): JsonResponse
     {
         $jabatan = $this->service->ubah($jabatan, $request->validated());
 
-        return $this->success("Perubahan jabatan \"{$jabatan->namajab}\" berhasil disimpan.", ['id' => $jabatan->id]);
+        return $this->success("Perubahan jabatan \"{$jabatan->nama_jabatan}\" berhasil disimpan.", ['id' => $jabatan->id]);
     }
 
     public function hapusBanyak(HapusBanyakRequest $request): JsonResponse
@@ -74,6 +74,6 @@ class JabatanController extends Controller
 
         $this->service->hapus($jabatan);
 
-        return $this->success("Jabatan \"{$jabatan->namajab}\" berhasil dihapus.");
+        return $this->success("Jabatan \"{$jabatan->nama_jabatan}\" berhasil dihapus.");
     }
 }

@@ -101,45 +101,45 @@ class RemunerasiTest extends TestCase
 
     public function test_rubrik_structure_includes_descriptions_for_parent_and_sub_iki_tiers(): void
     {
-        $dosen = Iki::factory()->create([
-            'aktor' => AktorIki::Dosen,
-            'kode' => 'IKI-3',
-            'klaster' => 'Produktivitas Akademik',
-            'bobot' => '20.00',
-        ]);
-        SubIki::factory()->create([
-            'iki_id' => $dosen->id,
-            'aktor' => AktorIki::Dosen,
-            'kode' => 'IKI-3A',
-            'klaster' => 'Publikasi Bereputasi',
-            'bobot' => '20.00',
-            'label_pengukuran_1' => 'T-0',
-            'deskripsi_pengukuran_1' => 'Publikasi pada tahun berjalan.',
-            'nilai_pengukuran_1_min' => '0',
-            'nilai_pengukuran_1_max' => '0',
-            'skor_pengukuran_1' => '20.00',
-        ]);
-        Iki::factory()->create([
-            'aktor' => AktorIki::Tendik,
-            'kode' => 'IKI-2',
-            'klaster' => 'Kedisiplinan',
-            'bobot' => '40.00',
-            'label_pengukuran_1' => 'Kepuasan minimal 80%',
-            'deskripsi_pengukuran_1' => 'Layanan memenuhi ambang kepuasan.',
-            'nilai_pengukuran_1_min' => '80',
-            'nilai_pengukuran_1_max' => '100',
-            'skor_pengukuran_1' => '40.00',
-        ]);
+            $dosen = Iki::factory()->create([
+                'aktor' => AktorIki::Dosen,
+                'kode' => 'IKI-3',
+                'klaster' => 'Produktivitas Akademik',
+                'bobot' => '20.00',
+            ]);
+            SubIki::factory()->create([
+                'iki_id' => $dosen->id,
+                'aktor' => AktorIki::Dosen,
+                'kode' => 'IKI-3A',
+                'klaster' => 'Publikasi Bereputasi',
+                'bobot' => '20.00',
+                'label_pengukuran_1' => 'T-0',
+                'deskripsi_pengukuran_1' => 'Publikasi pada tahun berjalan.',
+                'nilai_pengukuran_1_min' => '0',
+                'nilai_pengukuran_1_max' => '0',
+                'skor_pengukuran_1' => '20.00',
+            ]);
+            Iki::factory()->create([
+                'aktor' => AktorIki::Tendik,
+                'kode' => 'IKI-2',
+                'klaster' => 'Kedisiplinan',
+                'bobot' => '40.00',
+                'label_pengukuran_1' => 'Kepuasan minimal 80%',
+                'deskripsi_pengukuran_1' => 'Layanan memenuhi ambang kepuasan.',
+                'nilai_pengukuran_1_min' => '80',
+                'nilai_pengukuran_1_max' => '100',
+                'skor_pengukuran_1' => '40.00',
+            ]);
 
-        $this->actingAs($this->admin())
-            ->getJson(route('remunerasi.struktur', ['aktor' => AktorIki::Dosen->value]))
-            ->assertOk()
-            ->assertJsonPath('data.klaster.0.sub_iki.0.tiers.0.deskripsi', 'Publikasi pada tahun berjalan.');
+            $this->actingAs($this->admin())
+                ->getJson(route('remunerasi.struktur', ['aktor' => AktorIki::Dosen->value]))
+                ->assertOk()
+                ->assertJsonPath('data.klaster.0.sub_iki.0.tiers.0.deskripsi', 'Publikasi pada tahun berjalan.');
 
-        $this->actingAs($this->admin())
-            ->getJson(route('remunerasi.struktur', ['aktor' => AktorIki::Tendik->value]))
-            ->assertOk()
-            ->assertJsonPath('data.klaster.0.tiers.0.deskripsi', 'Layanan memenuhi ambang kepuasan.');
+            $this->actingAs($this->admin())
+                ->getJson(route('remunerasi.struktur', ['aktor' => AktorIki::Tendik->value]))
+                ->assertOk()
+                ->assertJsonPath('data.klaster.0.tiers.0.deskripsi', 'Layanan memenuhi ambang kepuasan.');
     }
 
     public function test_simulation_uses_linear_p2_formula_and_bkd_status(): void
@@ -388,7 +388,7 @@ class RemunerasiTest extends TestCase
         $tahun = TahunAnggaran::factory()->create(['tahun' => 2026, 'aktif' => true]);
         $grade = GradeRemunerasi::factory()->create(['nama' => 'Grade 17']);
         $jabatan = Jabatan::factory()->create([
-            'namajab' => 'Rektor',
+            'nama_jabatan' => 'Rektor',
             'grade_remunerasi_id' => $grade->id,
             'jv' => '10.0000',
         ]);

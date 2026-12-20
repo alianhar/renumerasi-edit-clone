@@ -16,12 +16,12 @@ class JabatanTarifSeeder extends Seeder
 
             foreach ($this->jabatanTarif() as $row) {
                 $grade = GradeRemunerasi::query()->where('nama', $row['grade'])->firstOrFail();
-                $jabatan = Jabatan::withTrashed()->firstOrNew(['namajab' => $row['namajab']]);
+                $jabatan = Jabatan::withTrashed()->firstOrNew(['nama_jabatan' => $row['nama_jabatan']]);
 
                 if (! $jabatan->exists) {
                     $jabatan->fill([
-                        'kodejab' => $row['kodejab'],
-                        'namajab' => $row['namajab'],
+                        'kode_jabatan' => $row['kode_jabatan'],
+                        'nama_jabatan' => $row['nama_jabatan'],
                         'grade_remunerasi_id' => $grade->id,
                         'jv' => $row['jv'],
                     ])->save();
@@ -42,15 +42,15 @@ class JabatanTarifSeeder extends Seeder
     /**
      * The old tariff rows were split by actor; the unified job master stores each role once.
      *
-     * @return list<array{kodejab: string, namajab: string, grade: string, jv: string}>
+     * @return list<array{kode_jabatan: string, nama_jabatan: string, grade: string, jv: string}>
      */
     private function jabatanTarif(): array
     {
         return [
-            ['kodejab' => 'REKTR', 'namajab' => 'Rektor', 'grade' => 'Grade 17', 'jv' => '3000.0000'],
-            ['kodejab' => 'WREKT', 'namajab' => 'Wakil Rektor', 'grade' => 'Grade 16', 'jv' => '2800.0000'],
-            ['kodejab' => 'KABIR', 'namajab' => 'Kepala Biro', 'grade' => 'Grade 15', 'jv' => '2800.0000'],
-            ['kodejab' => 'J004', 'namajab' => 'Direktur Pascasarjana', 'grade' => 'Grade 14', 'jv' => '2600.0000'],
+            ['kode_jabatan' => 'REM-REKTOR', 'nama_jabatan' => 'Rektor', 'grade' => 'Grade 17', 'jv' => '3000.0000'],
+            ['kode_jabatan' => 'REM-WAKIL-REKTOR', 'nama_jabatan' => 'Wakil Rektor', 'grade' => 'Grade 16', 'jv' => '2800.0000'],
+            ['kode_jabatan' => 'REM-KEPALA-BIRO', 'nama_jabatan' => 'Kepala Biro', 'grade' => 'Grade 15', 'jv' => '2800.0000'],
+            ['kode_jabatan' => 'JBT-004', 'nama_jabatan' => 'Direktur Pascasarjana', 'grade' => 'Grade 14', 'jv' => '2600.0000'],
         ];
     }
 }

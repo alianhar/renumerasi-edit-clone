@@ -31,7 +31,7 @@ class IkuSeeder extends Seeder
             ->get(['id', 'kelompok_indikator_id', 'nama'])
             ->mapWithKeys(fn (SasaranIndikator $s) => ["{$s->kelompok_indikator_id}|{$s->nama}" => $s->id]);
         $satuan = Satuan::query()->pluck('id', 'nama_satuan');
-        $jabatan = Jabatan::query()->pluck('id', 'kodejab');
+        $jabatan = Jabatan::query()->pluck('id', 'kode_jabatan');
         $sumber = SumberSistem::query()->pluck('id', 'nama');
 
         DB::transaction(function () use ($tahun, $kelompok, $sasaran, $satuan, $jabatan, $sumber): void {
