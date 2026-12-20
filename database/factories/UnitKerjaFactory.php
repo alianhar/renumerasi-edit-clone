@@ -13,8 +13,12 @@ class UnitKerjaFactory extends Factory
     public function definition(): array
     {
         return [
-            'kode_unit' => 'UK-'.fake()->unique()->numerify('####'),
+            'sub_komponen' => fake()->unique()->numerify('####'),
             'nama_unit' => 'Unit '.fake()->unique()->words(2, true),
+            'nip' => fake()->numerify('##################'),
+            'namapejabat' => fake()->name(),
+            'alamat' => fake()->streetAddress(),
+            'jabatan' => fake()->randomElement(['Kepala Unit', 'Sekretaris Unit', 'Staf Unit']),
         ];
     }
 }

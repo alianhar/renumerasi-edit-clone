@@ -28,8 +28,12 @@ class UnitKerjaController extends Controller
 
         $rows = $this->service->daftar()->map(fn (UnitKerja $u) => [
             'id' => $u->id,
-            'kode_unit' => $u->kode_unit,
+            'sub_komponen' => $u->sub_komponen,
             'nama_unit' => $u->nama_unit,
+            'nip' => $u->nip,
+            'namapejabat' => $u->namapejabat,
+            'alamat' => $u->alamat,
+            'jabatan' => $u->jabatan,
             'updated_at' => $u->updated_at?->toJSON(),
         ]);
 

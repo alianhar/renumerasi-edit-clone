@@ -39,7 +39,7 @@ class ProfilePegawaiService
                 'pangkatGolongan:id,kode,nama_pangkat',
                 'jenisKepegawaian:id,nama',
                 'kategoriPegawai:id,nama',
-                'unitKerja:id,kode_unit,nama_unit',
+                'unitKerja:id,sub_komponen,nama_unit',
                 'atasan:id,nip,nama,gelar_depan,gelar_belakang',
             ])
             ->when($unorId, fn ($q) => $q->where('unor_id', $unorId))

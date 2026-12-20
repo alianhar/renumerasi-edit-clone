@@ -86,7 +86,7 @@ class KepegawaianSeeder extends Seeder
                 ['nama' => 'Fakultas Sains dan Teknologi (FST)', 'jenis_unor' => 'Eselon II', 'level' => 3, 'parent_id' => $uinsu->id],
             );
 
-            $unitAupk = UnitKerja::query()->where('kode_unit', 'BIRO-AUPK')->first();
+            $unitAupk = UnitKerja::query()->where('sub_komponen', 'AUPK')->first();
             $jabatanKabiro = Jabatan::query()->where('nama_jabatan', 'like', '%Kepala Biro%')->first() ?? Jabatan::query()->first();
             $jabatanPelaksana = Jabatan::query()->where('id', '!=', $jabatanKabiro?->id)->first() ?? $jabatanKabiro;
 

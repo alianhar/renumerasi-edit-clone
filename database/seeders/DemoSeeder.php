@@ -59,7 +59,7 @@ class DemoSeeder extends Seeder
     private function seedIkuTahunAktif(): void
     {
         $tahun = TahunAnggaran::query()->where('tahun', TahunAnggaranSeeder::TAHUN_AKTIF)->firstOrFail();
-        $units = UnitKerja::query()->orderBy('kode_unit')->pluck('id')->values();
+        $units = UnitKerja::query()->orderBy('sub_komponen')->pluck('id')->values();
         $ikus = Iku::query()
             ->where('tahun_anggaran_id', $tahun->id)
             ->orderBy('kode_iku')

@@ -9,7 +9,7 @@
         data-url-item="{{ route('master.unit-kerja.update', ['unitKerja' => '__ID__']) }}">
 
         <x-page-header title="Unit Kerja"
-            description="Unit kerja di lingkungan kampus yang menjadi penanggung jawab target, realisasi, dan verifikasi IKU."
+            description="Data unit kerja di lingkungan kampus meliputi sub komponen, nama unit, pejabat, NIP, alamat, dan jabatan."
             :breadcrumbs="[['label' => 'Data Master'], ['label' => 'Unit Kerja']]">
             <x-slot:actions>
                 <x-button icon="plus" data-action="create">Tambah Unit Kerja</x-button>
@@ -19,8 +19,12 @@
         <x-table-shell id="tabel-unit-kerja" caption="Daftar unit kerja">
             <thead>
                 <tr>
-                    <th>Kode Unit</th>
+                    <th>Sub Komponen</th>
                     <th>Nama Unit</th>
+                    <th>NIP</th>
+                    <th>Nama Pejabat</th>
+                    <th>Alamat</th>
+                    <th>Jabatan</th>
                     <th>Aksi</th>
                 </tr>
             </thead>

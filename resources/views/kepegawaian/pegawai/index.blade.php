@@ -104,7 +104,7 @@
                         <select id="unit_kerja_id" name="unit_kerja_id" class="ds-input">
                             <option value="">— Pilih —</option>
                             @foreach ($opsiUnitKerja as $uk)
-                                <option value="{{ $uk->id }}">{{ $uk->kode_unit }} — {{ $uk->nama_unit }}</option>
+                                <option value="{{ $uk->id }}">{{ $uk->sub_komponen ?? '-' }} — {{ $uk->nama_unit }}</option>
                             @endforeach
                         </select>
                     </x-form.field>

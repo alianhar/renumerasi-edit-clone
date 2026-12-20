@@ -80,7 +80,7 @@ class IkuUnitKerjaTest extends TestCase
         $this->actingAs($this->admin())->getJson(route('iku.unit.data', $this->iku))
             ->assertOk()
             ->assertJsonCount(1, 'data')
-            ->assertJsonStructure(['data' => [['id', 'unit_kerja_id', 'kode_unit', 'nama_unit', 'target', 'realisasi', 'capaian', 'catatan', 'updated_at']]])
+            ->assertJsonStructure(['data' => [['id', 'unit_kerja_id', 'sub_komponen', 'nama_unit', 'target', 'realisasi', 'capaian', 'catatan', 'updated_at']]])
             ->assertJsonPath('data.0.capaian', 80);
     }
 

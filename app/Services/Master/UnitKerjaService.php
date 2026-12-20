@@ -21,7 +21,7 @@ class UnitKerjaService
     public const BATAS_BARIS = 2000;
 
     /** Kolom yang boleh masuk audit_log. */
-    private const AUDIT_KOLOM = ['kode_unit', 'nama_unit'];
+    private const AUDIT_KOLOM = ['sub_komponen', 'nama_unit', 'nip', 'namapejabat', 'alamat', 'jabatan'];
 
     public function __construct(private readonly AuditLogger $audit) {}
 
@@ -31,22 +31,20 @@ class UnitKerjaService
     public function daftar(): Collection
     {
         return UnitKerja::query()
-            ->select(['id', 'kode_unit', 'nama_unit', 'updated_at'])
-            ->orderBy('kode_unit')
+            ->select(['id', 'sub_komponen', 'nama_unit', 'nip', 'namapejabat', 'alamat', 'jabatan', 'updated_at'])
+            ->orderBy('sub_komponen')
+            ->orderBy('nama_unit')
             ->limit(self::BATAS_BARIS)
             ->get();
     }
 
     /**
-     * @param  array{kode_unit: string, nama_unit: string}  $data
+     * @param  array{sub_komponen?: ?string, nama_unit: string, nip?: ?string, namapejabat?: ?string, alamat?: ?string, jabatan?: ?string}  $data
      */
     public function simpan(array $data): UnitKerja
     {
         return DB::transaction(function () use ($data): UnitKerja {
-            $unit = UnitKerja::create([
-                'kode_unit' => $data['kode_unit'],
-                'nama_unit' => $data['nama_unit'],
-            ]);
+            $unit = UnitKerja::create($this->atribut($data));
             $this->audit->catat(AksiAudit::Create, $unit, sesudah: $unit->only(self::AUDIT_KOLOM));
 
             return $unit;
@@ -54,7 +52,7 @@ class UnitKerjaService
     }
 
     /**
-     * @param  array{kode_unit: string, nama_unit: string, updated_at: string}  $data
+     * @param  array{sub_komponen?: ?string, nama_unit: string, nip?: ?string, namapejabat?: ?string, alamat?: ?string, jabatan?: ?string, updated_at: string}  $data
      */
     public function ubah(UnitKerja $unitKerja, array $data): UnitKerja
     {
@@ -66,10 +64,7 @@ class UnitKerjaService
             }
 
             $sebelum = $unit->only(self::AUDIT_KOLOM);
-            $unit->update([
-                'kode_unit' => $data['kode_unit'],
-                'nama_unit' => $data['nama_unit'],
-            ]);
+            $unit->update($this->atribut($data));
             $this->audit->catat(AksiAudit::Update, $unit, $sebelum, $unit->only(self::AUDIT_KOLOM));
 
             return $unit;
@@ -123,5 +118,21 @@ class UnitKerjaService
         $sebelum = $unit->only(self::AUDIT_KOLOM);
         $unit->delete();
         $this->audit->catat(AksiAudit::Delete, $unit, sebelum: $sebelum);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, ?string>
+     */
+    private function atribut(array $data): array
+    {
+        return [
+            'sub_komponen' => $data['sub_komponen'] ?? null,
+            'nama_unit' => $data['nama_unit'],
+            'nip' => $data['nip'] ?? null,
+            'namapejabat' => $data['namapejabat'] ?? null,
+            'alamat' => $data['alamat'] ?? null,
+            'jabatan' => $data['jabatan'] ?? null,
+        ];
     }
 }
