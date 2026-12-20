@@ -24,21 +24,21 @@
     var list = App.table.create('#tabel-unor', {
       url: urls.urlData,
       columns: [
-        { data: 'kode', type: 'string', className: 'font-mono dt-body-left dt-head-left whitespace-nowrap', render: App.table.text, responsivePriority: 2 },
+        { data: 'kode', type: 'string', className: 'font-mono dt-body-center whitespace-nowrap', render: App.table.text, responsivePriority: 2 },
         { data: 'nama', type: 'string', render: App.table.text, responsivePriority: 1 },
         {
           data: 'jenis_unor',
           type: 'string',
-          className: 'whitespace-nowrap',
+          className: 'dt-body-center whitespace-nowrap',
           responsivePriority: 3,
           render: function (v, type, row) {
             if (type !== 'display') { return 'Lv. ' + row.level + ' ' + v; }
-            return '<span class="px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container font-mono text-body-sm font-semibold">Lv. ' + esc(row.level) + '</span> ' + esc(v);
+            return App.table.badge('Lv. ' + row.level, 'primary', 'font-mono') + ' ' + esc(v);
           }
         },
         { data: 'parent_nama', type: 'string', render: App.table.text, responsivePriority: 5 },
-        { data: 'jumlah_pegawai', className: 'font-mono dt-body-left dt-head-left whitespace-nowrap', responsivePriority: 4, render: function (n) { return n + ' Peg'; } },
-        { data: 'id', orderable: false, searchable: false, className: 'whitespace-nowrap', responsivePriority: 2, render: function (id) { return App.table.actions(id, ['edit', 'delete']); } }
+        { data: 'jumlah_pegawai', className: 'font-mono dt-body-center whitespace-nowrap', responsivePriority: 4, render: function (n) { return n + ' Peg'; } },
+        { data: 'id', orderable: false, searchable: false, className: 'dt-body-center whitespace-nowrap', responsivePriority: 2, render: function (id) { return App.table.actions(id, ['edit', 'delete']); } }
       ]
     });
 

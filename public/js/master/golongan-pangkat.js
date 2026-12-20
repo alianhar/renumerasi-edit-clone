@@ -17,8 +17,8 @@
     var list = App.table.create('#tabel-golongan-pangkat', {
       url: urls.urlData,
       columns: [
-        { data: 'kode_golongan', render: App.table.text },
-        { data: 'id', orderable: false, searchable: false, render: function (id) {
+        { data: 'kode_golongan', className: 'font-mono dt-body-center whitespace-nowrap', render: App.table.text },
+        { data: 'id', orderable: false, searchable: false, className: 'dt-body-center whitespace-nowrap', render: function (id) {
           return App.table.actions(id, ['edit', 'delete']);
         } }
       ]

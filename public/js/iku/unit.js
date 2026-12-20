@@ -39,6 +39,7 @@
           responsivePriority: 1,
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return terkunci ? '' : App.table.actions(id, ['edit', 'delete']);
           }

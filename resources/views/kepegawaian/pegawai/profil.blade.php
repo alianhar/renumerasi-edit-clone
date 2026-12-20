@@ -332,11 +332,11 @@
                     <tbody>
                         @foreach ($rekanUnit as $r)
                             <tr class="border-b border-outline-variant/60">
-                                <td class="py-3 pr-4 font-mono text-body-sm">{{ $r->nip }}</td>
+                                <td class="py-3 pr-4 font-mono text-body-sm text-center">{{ $r->nip }}</td>
                                 <td class="py-3 pr-4 font-medium">{{ $r->namaBergelar() }}</td>
                                 <td class="py-3 pr-4">{{ $r->jabatan?->nama_jabatan ?? '-' }}</td>
-                                <td class="py-3 pr-4 font-mono">{{ $r->pangkatGolongan?->kode ?? '-' }}</td>
-                                <td class="py-3">
+                                <td class="py-3 pr-4 font-mono text-center">{{ $r->pangkatGolongan?->kode ?? '-' }}</td>
+                                <td class="py-3 text-center">
                                     <x-button variant="secondary" icon="eye" href="{{ route('kepegawaian.pegawai.profil', ['profilePegawai' => $r->id]) }}">Profil</x-button>
                                 </td>
                             </tr>

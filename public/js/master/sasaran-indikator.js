@@ -23,13 +23,14 @@
       url: urls.urlData,
       bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
-        { data: 'kelompok_nama', responsivePriority: 2, render: App.table.text },
+        { data: 'kelompok_nama', responsivePriority: 2, className: 'dt-body-center', render: App.table.text },
         { data: 'nama', responsivePriority: 1, render: App.table.text },
         {
           data: 'id',
           responsivePriority: 1,
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);
           }

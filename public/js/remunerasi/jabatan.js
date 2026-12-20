@@ -18,11 +18,11 @@
     var list = App.table.create('#tabel-jabatan-remunerasi', {
       url: urls.urlData,
       columns: [
-        { data: 'aktor', responsivePriority: 1, render: renderAktor },
+        { data: 'aktor', responsivePriority: 1, className: 'dt-body-center whitespace-nowrap', render: renderAktor },
         { data: 'nama_jabatan', responsivePriority: 2, render: App.table.text },
         {
           data: 'rubrik_count',
-          className: 'ds-num dt-body-left',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           responsivePriority: 3,
           render: function (jumlah, type) {
             return type === 'display' ? App.table.esc(jumlah + ' tarif') : Number(jumlah);
@@ -32,6 +32,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           responsivePriority: 1,
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);
@@ -109,8 +110,12 @@
 
     function renderAktor(nilai, type) {
       var label = { dosen: 'Dosen', tendik: 'Tendik' }[nilai] || nilai;
+      if (type !== 'display') {
+        return label;
+      }
+      var tone = nilai === 'dosen' ? 'primary' : (nilai === 'tendik' ? 'success' : 'neutral');
 
-      return type === 'display' ? App.table.esc(label) : label;
+      return App.table.badge(label, tone);
     }
   });
 })(window.jQuery);

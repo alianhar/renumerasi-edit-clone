@@ -17,10 +17,10 @@
       url: root.dataset.urlTarif,
       columns: [
         { data: 'nama_jabatan', responsivePriority: 1, render: App.table.text },
-        { data: 'grade', responsivePriority: 2, render: App.table.text },
+        { data: 'grade', responsivePriority: 2, className: 'dt-body-center whitespace-nowrap', render: App.table.text },
         {
           data: 'nilai_jv',
-          className: 'ds-num dt-body-left',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           responsivePriority: 5,
           render: function (nilai, type) {
             return type === 'display' ? App.table.esc(App.format.angka(nilai, 4)) : Number(nilai);
@@ -214,14 +214,15 @@
           {
             data: 'predikat',
             responsivePriority: 1,
+            className: 'dt-body-center whitespace-nowrap',
             render: function (nilai, type, row) {
               return type === 'display'
                 ? '<span class="ds-badge ' + row.badge + '">' + escape(nilai) + '</span>'
                 : nilai;
             }
           },
-          { data: 'rentang', className: 'ds-num dt-body-left', responsivePriority: 2, render: App.table.text },
-          { data: 'pengali', className: 'ds-num dt-body-left', responsivePriority: 3, render: App.table.text },
+          { data: 'rentang', className: 'ds-num dt-body-center whitespace-nowrap', responsivePriority: 2, render: App.table.text },
+          { data: 'pengali', className: 'ds-num dt-body-center whitespace-nowrap', responsivePriority: 3, render: App.table.text },
           { data: 'keterangan', responsivePriority: 4, render: App.table.text }
         ],
         order: [],

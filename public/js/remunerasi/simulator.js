@@ -29,8 +29,8 @@
       url: urls.urlPerbandingan,
       columns: [
         { data: 'nama_skenario', responsivePriority: 1, render: App.table.text },
-        { data: 'tahun', responsivePriority: 7, render: App.table.text },
-        { data: 'aktor', responsivePriority: 6, render: renderAktor },
+        { data: 'tahun', responsivePriority: 7, className: 'dt-body-center whitespace-nowrap', render: App.table.text },
+        { data: 'aktor', responsivePriority: 6, className: 'dt-body-center whitespace-nowrap', render: renderAktor },
         {
           data: null,
           responsivePriority: 2,
@@ -41,19 +41,20 @@
         },
         {
           data: 'total_skor',
-          className: 'ds-num dt-body-left',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           responsivePriority: 3,
           render: function (nilai, type) {
             return type === 'display' ? App.table.esc(App.format.persen(nilai)) : Number(nilai);
           }
         },
-        { data: 'status_bkd', responsivePriority: 5, render: renderStatusBkd },
+        { data: 'status_bkd', responsivePriority: 5, className: 'dt-body-center whitespace-nowrap', render: renderStatusBkd },
         { data: 'p1_tetap_bulanan', className: 'ds-num dt-body-left', responsivePriority: 7, render: renderRupiah },
         { data: 'p2_dibayar', className: 'ds-num dt-body-left', responsivePriority: 8, render: renderRupiah },
         { data: 'total_estimasi', className: 'ds-num dt-body-left', responsivePriority: 4, render: renderRupiah },
         {
           data: 'created_at',
           responsivePriority: 9,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (nilai, type) {
             if (type !== 'display' || !nilai) {
               return nilai;
@@ -65,6 +66,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           responsivePriority: 1,
           render: function (id) {
             return App.table.actions(id, ['delete']);
@@ -93,14 +95,22 @@
         tidak_memenuhi: 'Tidak Memenuhi (TM)',
         belum_diketahui: 'Belum diketahui'
       }[nilai] || 'Belum diketahui';
+      if (type !== 'display') {
+        return label;
+      }
+      var tone = nilai === 'memenuhi' ? 'success' : (nilai === 'tidak_memenuhi' ? 'error' : 'warning');
 
-      return type === 'display' ? App.table.esc(label) : label;
+      return App.table.badge(label, tone, 'whitespace-nowrap');
     }
 
     function renderAktor(nilai, type) {
       var label = { dosen: 'Dosen', tendik: 'Tendik' }[nilai] || nilai;
+      if (type !== 'display') {
+        return label;
+      }
+      var tone = nilai === 'dosen' ? 'primary' : (nilai === 'tendik' ? 'success' : 'neutral');
 
-      return type === 'display' ? App.table.esc(label) : label;
+      return App.table.badge(label, tone);
     }
 
     function muatRubrik() {

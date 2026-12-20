@@ -18,10 +18,10 @@
     var list = App.table.create('#tabel-grade-remunerasi', {
       url: urls.urlData,
       columns: [
-        { data: 'nama', responsivePriority: 1, render: App.table.text },
+        { data: 'nama', responsivePriority: 1, className: 'dt-body-center whitespace-nowrap', render: App.table.text },
         {
           data: 'jabatan_count',
-          className: 'ds-num dt-body-left',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           responsivePriority: 3,
           render: function (jumlah, type) {
             return type === 'display' ? App.table.esc(jumlah + ' jabatan') : Number(jumlah);
@@ -31,6 +31,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           responsivePriority: 1,
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);

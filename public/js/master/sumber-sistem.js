@@ -29,6 +29,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);
           }

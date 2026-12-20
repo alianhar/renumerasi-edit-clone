@@ -48,11 +48,16 @@
         {
           data: 'kategori_nama',
           type: 'string',
-          className: 'whitespace-nowrap',
+          className: 'dt-body-center whitespace-nowrap',
           responsivePriority: 3,
           render: function (v, type, row) {
-            if (type !== 'display') { return v; }
-            return App.table.esc(row.kategori_nama) + ' • ' + App.table.esc(row.jenis_nama);
+            if (type !== 'display') { return (v || '') + ' ' + (row.jenis_nama || ''); }
+            var kategori = row.kategori_nama ? App.table.badge(row.kategori_nama, 'primary') : '';
+            var jenis = row.jenis_nama ? App.table.badge(row.jenis_nama, 'success') : '';
+            if (!kategori && !jenis) {
+              return '<span class="font-body text-body-sm text-on-surface-variant">–</span>';
+            }
+            return kategori + (kategori && jenis ? ' ' : '') + jenis;
           }
         },
         { data: 'pangkat_label', type: 'string', render: App.table.text, responsivePriority: 4 },
@@ -61,7 +66,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
-          className: 'whitespace-nowrap',
+          className: 'dt-body-center whitespace-nowrap',
           responsivePriority: 2,
           render: function (id) {
             var profilUrl = urls.urlProfil.replace('__ID__', encodeURIComponent(id));

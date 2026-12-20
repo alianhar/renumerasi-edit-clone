@@ -23,15 +23,15 @@
     var defaultSampai = form.elements.sampai.value;
 
     function badgeAksi(aksi, label) {
-      var kelas = 'ds-badge-neutral';
+      var tone = 'neutral';
       if (aksi === 'CREATE' || aksi === 'LOGIN') {
-        kelas = 'ds-badge-success';
+        tone = 'success';
       } else if (aksi === 'UPDATE') {
-        kelas = 'ds-badge-primary';
+        tone = 'primary';
       } else if (aksi === 'DELETE' || aksi === 'LOGIN_GAGAL') {
-        kelas = 'ds-badge-error';
+        tone = 'error';
       }
-      return '<span class="ds-badge ' + kelas + '">' + esc(label) + '</span>';
+      return App.table.badge(label, tone);
     }
 
     function formatTanggal(date) {
@@ -72,7 +72,7 @@
         {
           data: 'waktu',
           responsivePriority: 1,
-          className: 'font-mono whitespace-nowrap',
+          className: 'font-mono dt-body-center whitespace-nowrap',
           render: function (val, type, row) {
             return type === 'display' ? esc(val) : (row.waktu_iso || val || '');
           }
@@ -94,6 +94,7 @@
         {
           data: 'aksi_label',
           responsivePriority: 3,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (label, type, row) {
             return type === 'display' ? badgeAksi(row.aksi, label) : label;
           }
@@ -101,6 +102,7 @@
         {
           data: 'entitas_label',
           responsivePriority: 4,
+          className: 'dt-body-center whitespace-nowrap',
           render: App.table.text
         },
         {
@@ -108,6 +110,7 @@
           responsivePriority: 1,
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id, type, row) {
             if (!row.ada_detail) {
               return '<span class="font-body text-body-sm text-on-surface-variant">Tanpa rincian</span>';
@@ -193,7 +196,7 @@
 
       d.perubahan.forEach(function (item) {
         html += '<tr>' +
-          '<td class="px-4 py-3 font-label text-body-md text-on-surface whitespace-nowrap">' + esc(item.kolom) + '</td>' +
+          '<td class="px-4 py-3 font-label text-body-md text-on-surface text-center whitespace-nowrap">' + esc(item.kolom) + '</td>' +
           '<td class="px-4 py-3 font-body text-body-md text-on-surface-variant break-words">' + esc(item.sebelum) + '</td>' +
           '<td class="px-4 py-3 font-body text-body-md text-on-surface break-words">' + esc(item.sesudah) + '</td>' +
           '</tr>';

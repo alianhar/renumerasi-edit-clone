@@ -26,7 +26,7 @@
       if (!items || !items.length) {
         return '<span class="font-body text-body-sm text-on-surface-variant">–</span>';
       }
-      return '<div class="flex flex-wrap gap-1.5">' + items.map(function (item) {
+      return '<div class="flex flex-wrap justify-center gap-1.5">' + items.map(function (item) {
         return '<span class="ds-badge ' + kelasBadge + '">' + esc(item) + '</span>';
       }).join('') + '</div>';
     }
@@ -119,12 +119,13 @@
         {
           data: 'sifat_komponen',
           responsivePriority: 3,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (val, type) {
             if (type !== 'display') {
               return val || '';
             }
             return val
-              ? '<span class="ds-badge ds-badge-primary whitespace-nowrap">' + esc(val) + '</span>'
+              ? App.table.badge(val, 'primary', 'whitespace-nowrap')
               : '<span class="font-body text-body-sm text-on-surface-variant">–</span>';
           }
         },
@@ -142,6 +143,7 @@
         {
           data: 'kode_iku',
           responsivePriority: 5,
+          className: 'dt-body-center',
           render: function (items, type, row) {
             var daftar = Array.isArray(items) ? items : [];
             var ringkas = row.kode_iku_ringkas || '';
@@ -159,6 +161,7 @@
         {
           data: 'sistem_bukti',
           responsivePriority: 7,
+          className: 'dt-body-center',
           render: function (items, type) {
             if (type !== 'display') {
               return (items || []).join(' ');
@@ -169,7 +172,7 @@
         {
           data: 'bobot',
           responsivePriority: 2,
-          className: 'ds-num whitespace-nowrap text-right',
+          className: 'ds-num whitespace-nowrap dt-body-center',
           render: function (v, type, row) {
             if (type !== 'display') {
               return Number(v || 0);
@@ -186,6 +189,7 @@
           responsivePriority: 3,
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (ikiId, type, row) {
             var base = App.table.actions(ikiId, ['view', 'edit', 'delete'], { edit: fill(urls.urlEdit, ikiId) });
             if (row.mendukung_sub !== true) {

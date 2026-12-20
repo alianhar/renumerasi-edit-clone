@@ -19,17 +19,28 @@
     var modal = document.getElementById('modal-jabatan');
     var form = modal.querySelector('[data-form-jabatan]');
 
+    function renderKlasifikasi(nilai, type) {
+      if (type !== 'display') {
+        return nilai || '';
+      }
+      if (!nilai) {
+        return '<span class="font-body text-body-sm text-on-surface-variant">–</span>';
+      }
+      var tone = nilai === 'STRUKTURAL' ? 'primary' : (nilai === 'FUNGSIONAL' ? 'success' : 'neutral');
+      return App.table.badge(nilai, tone);
+    }
+
     var list = App.table.create('#tabel-jabatan', {
       url: urls.urlData,
       bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
-        { data: 'kode_jabatan', render: App.table.text },
+        { data: 'kode_jabatan', className: 'font-mono dt-body-center whitespace-nowrap', render: App.table.text },
         { data: 'nama_jabatan', render: App.table.text },
-        { data: 'klasifikasi', defaultContent: '', render: App.table.text },
-        { data: 'grade', render: App.table.text },
+        { data: 'klasifikasi', className: 'dt-body-center whitespace-nowrap', defaultContent: '', render: renderKlasifikasi },
+        { data: 'grade', className: 'dt-body-center whitespace-nowrap', defaultContent: '–', render: App.table.text },
         {
           data: 'jv',
-          className: 'ds-num dt-body-left',
+          className: 'ds-num dt-body-center whitespace-nowrap',
           render: function (nilai, type) {
             return type === 'display' && nilai !== null
               ? App.table.esc(App.format.angka(nilai, 4))
@@ -40,6 +51,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);
           }

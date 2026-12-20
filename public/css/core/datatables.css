@@ -93,6 +93,13 @@ table.dataTable td.ds-num {
     font-variant-numeric: tabular-nums;
 }
 
+/* Nilai kolom pendek (kode, status, tahun, jumlah, aksi, dsb.) rata tengah. */
+table.dataTable tbody td.dt-body-center,
+table.dataTable tbody td.dt-body-center.dt-type-numeric,
+table.dataTable tbody td.dt-body-center.dt-type-date {
+    text-align: center;
+}
+
 div.dt-container .dt-paging .dt-paging-button {
     min-width: 2.75rem;
     min-height: 2.75rem;
@@ -117,7 +124,7 @@ div.dt-container .dt-empty {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 0.5rem;
 }
 

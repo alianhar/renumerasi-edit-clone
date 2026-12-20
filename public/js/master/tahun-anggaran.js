@@ -20,24 +20,21 @@
     var form = modal.querySelector('[data-form-tahun-anggaran]');
 
     function statusBadge(aktif) {
-      return aktif
-        ? '<span class="ds-badge ds-badge-success">Aktif</span>'
-        : '<span class="ds-badge ds-badge-neutral">Nonaktif</span>';
+      return App.table.badge(aktif ? 'Aktif' : 'Nonaktif', aktif ? 'success' : 'neutral');
     }
 
     function periodeBadge(terkunci) {
-      return terkunci
-        ? '<span class="ds-badge ds-badge-warning">Terkunci</span>'
-        : '<span class="ds-badge ds-badge-success">Terbuka</span>';
+      return App.table.badge(terkunci ? 'Terkunci' : 'Terbuka', terkunci ? 'warning' : 'success');
     }
 
     var list = App.table.create('#tabel-tahun-anggaran', {
       url: urls.urlData,
       bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
-        { data: 'tahun', render: App.table.text },
+        { data: 'tahun', className: 'font-mono dt-body-center whitespace-nowrap', render: App.table.text },
         {
           data: 'aktif',
+          className: 'dt-body-center whitespace-nowrap',
           render: function (aktif, type) {
             if (type !== 'display') {
               return aktif ? 'aktif' : 'nonaktif';
@@ -47,6 +44,7 @@
         },
         {
           data: 'terkunci',
+          className: 'dt-body-center whitespace-nowrap',
           render: function (terkunci, type) {
             if (type !== 'display') {
               return terkunci ? 'terkunci' : 'terbuka';
@@ -58,6 +56,7 @@
           data: 'id',
           orderable: false,
           searchable: false,
+          className: 'dt-body-center whitespace-nowrap',
           render: function (id) {
             return App.table.actions(id, ['edit', 'delete']);
           }
