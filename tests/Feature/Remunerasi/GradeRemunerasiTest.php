@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class GradeRemunerasiTest extends TestCase
@@ -46,7 +47,8 @@ class GradeRemunerasiTest extends TestCase
             ->get(route('remunerasi.grade.index'))
             ->assertOk()
             ->assertViewIs('remunerasi.grade.index')
-            ->assertSee('Tambah Grade');
+            ->assertSee('Tambah Grade')
+            ->assertSee('data-url-hapus-banyak', false);
 
         $this->actingAs($this->admin())
             ->getJson(route('remunerasi.grade.data'))
@@ -188,6 +190,79 @@ class GradeRemunerasiTest extends TestCase
 
         $this->assertSoftDeleted($grade);
         $this->assertDatabaseHas('audit_log', ['entitas_id' => $grade->id, 'aksi' => 'DELETE']);
+    }
+
+    public function test_bulk_delete_requires_admin_and_validates_ids(): void
+    {
+        $grade = GradeRemunerasi::factory()->create();
+
+        $this->deleteJson(route('remunerasi.grade.hapus-banyak'), ['ids' => [$grade->id]])
+            ->assertUnauthorized();
+
+        $pegawai = $this->pegawai();
+        $this->actingAs($pegawai)
+            ->deleteJson(route('remunerasi.grade.hapus-banyak'), ['ids' => [$grade->id]])
+            ->assertForbidden();
+
+        $admin = $this->admin();
+        $this->actingAs($admin)
+            ->deleteJson(route('remunerasi.grade.hapus-banyak'), [])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.ids.0', 'Pilih minimal satu data yang akan dihapus.');
+
+        $this->actingAs($admin)
+            ->deleteJson(route('remunerasi.grade.hapus-banyak'), ['ids' => ['bukan-uuid']])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('ids.0');
+
+        $this->actingAs($admin)
+            ->deleteJson(route('remunerasi.grade.hapus-banyak'), ['ids' => [Str::uuid7()->toString()]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('ids');
+
+        $this->assertNotSoftDeleted($grade);
+    }
+
+    public function test_admin_can_bulk_delete_unused_grades_and_audit_each(): void
+    {
+        $admin = $this->admin();
+        $dihapus = GradeRemunerasi::factory()->create();
+        $tersisa = GradeRemunerasi::factory()->create();
+
+        $this->actingAs($admin)
+            ->deleteJson(route('remunerasi.grade.hapus-banyak'), ['ids' => [$dihapus->id]])
+            ->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('data.jumlah', 1)
+            ->assertJsonPath('message', '1 grade berhasil dihapus.');
+
+        $this->assertSoftDeleted($dihapus);
+        $this->assertNotSoftDeleted($tersisa);
+        $this->assertDatabaseHas('audit_log', [
+            'entitas_id' => $dihapus->id,
+            'aksi' => 'DELETE',
+            'user_id' => $admin->id,
+        ]);
+        $this->assertDatabaseMissing('audit_log', [
+            'entitas_id' => $tersisa->id,
+            'aksi' => 'DELETE',
+        ]);
+    }
+
+    public function test_bulk_delete_is_atomic_when_one_grade_is_used_by_jabatan(): void
+    {
+        $dipakai = GradeRemunerasi::factory()->create(['nama' => 'Grade 13']);
+        $bebas = GradeRemunerasi::factory()->create(['nama' => 'Grade 14']);
+        Jabatan::factory()->create(['grade_remunerasi_id' => $dipakai->id]);
+
+        $this->actingAs($this->admin())
+            ->deleteJson(route('remunerasi.grade.hapus-banyak'), ['ids' => [$dipakai->id, $bebas->id]])
+            ->assertUnprocessable()
+            ->assertJsonPath('message', 'Grade "Grade 13" masih dipakai oleh 1 jabatan, jadi tidak dapat dihapus.');
+
+        $this->assertNotSoftDeleted($dipakai);
+        $this->assertNotSoftDeleted($bebas);
+        $this->assertSame(0, AuditLog::where('aksi', 'DELETE')->count());
     }
 
     public function test_data_endpoint_query_count_does_not_grow_with_rows(): void

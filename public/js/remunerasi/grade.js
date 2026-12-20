@@ -17,6 +17,7 @@
 
     var list = App.table.create('#tabel-grade-remunerasi', {
       url: urls.urlData,
+      bulkDelete: { url: urls.urlHapusBanyak },
       columns: [
         { data: 'nama', responsivePriority: 1, className: 'dt-body-center whitespace-nowrap', render: App.table.text },
         {

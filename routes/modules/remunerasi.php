@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Remunerasi\GradeRemunerasiController;
 use App\Http\Controllers\Remunerasi\AppSettingController;
+use App\Http\Controllers\Remunerasi\GradeRemunerasiController;
 use App\Http\Controllers\Remunerasi\RemunerasiController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,5 +31,6 @@ Route::prefix('remunerasi/grade')->name('remunerasi.grade.')
         Route::get('/data', 'data')->name('data');
         Route::post('/', 'store')->name('store');
         Route::put('/{gradeRemunerasi}', 'update')->whereUuid('gradeRemunerasi')->name('update');
+        Route::delete('/hapus-banyak', 'hapusBanyak')->name('hapus-banyak');
         Route::delete('/{gradeRemunerasi}', 'destroy')->whereUuid('gradeRemunerasi')->name('destroy');
     });
