@@ -23,6 +23,7 @@ return [
         'items' => [
             ['label' => 'Tahun Anggaran', 'icon' => 'calendar-range', 'route' => 'master.tahun-anggaran.index'],
             ['label' => 'Unit Kerja', 'icon' => 'building-2', 'route' => 'master.unit-kerja.index'],
+            ['label' => 'Grade', 'icon' => 'layers-3', 'route' => 'remunerasi.grade.index'],
             ['label' => 'Jabatan', 'icon' => 'briefcase', 'route' => 'master.jabatan.index'],
             ['label' => 'Golongan Pangkat', 'icon' => 'layers-3', 'route' => 'master.golongan-pangkat.index'],
             ['label' => 'Satuan', 'icon' => 'ruler', 'route' => 'master.satuan.index'],
@@ -65,7 +66,6 @@ return [
         'ability' => 'admin',
         'items' => [
             ['label' => 'Pengaturan Remunerasi', 'icon' => 'settings-2', 'route' => 'remunerasi.pengaturan.index'],
-            ['label' => 'Grade', 'icon' => 'layers-3', 'route' => 'remunerasi.grade.index'],
             ['label' => 'Rubrik Remunerasi', 'icon' => 'table-properties', 'route' => 'remunerasi.rubrik.index'],
             ['label' => 'Simulator Remunerasi', 'icon' => 'calculator', 'route' => 'remunerasi.simulator.index'],
         ],
